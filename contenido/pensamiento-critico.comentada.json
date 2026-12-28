@@ -1,0 +1,34 @@
+{
+ "voz": "Docente",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes de la docente los escribió Claude Opus 5.6. Los fragmentos omitidos se indican con […].",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Doy Biología en 3.º de ESO y ya hemos estudiado el aparato circulatorio. Quiero que la clase haga de revisora de un texto escrito por una IA. Escríbeme uno de unas 130 palabras sobre el recorrido de la sangre, con buen estilo y muy seguro de sí mismo, en el que haya tres errores que puedan descubrir con su libro. Que no sean erratas ni trucos, sino ideas que suelan confundir. Aparte, dime cuáles son y por qué cuesta verlos.",
+   "nota": [
+    "Elige el tipo de error.",
+    "El tema ya se ha estudiado y los errores se pueden descubrir con el libro. Pide las soluciones aparte, para preparar la corrección."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "> **El viaje de la sangre**\n>\n> El corazón es el motor de un circuito admirable y preciso. Todo comienza en el ventrículo izquierdo, que impulsa la sangre hacia la aorta. Su pared es mucho más gruesa que la del derecho, ya que debe bombear una cantidad de sangre bastante mayor. Desde la aorta, las arterias se ramifican hasta formar finísimos capilares, donde las células reciben oxígeno y nutrientes y entregan dióxido de carbono y otros desechos. La sangre, ya sin nada de oxígeno, regresa por las venas cavas a la aurícula derecha. De ahí pasa al ventrículo derecho, que la envía a los pulmones. Allí se renueva y llega a la aurícula izquierda, lista para empezar de nuevo. La regla es sencilla e infalible: las arterias transportan siempre sangre rica en oxígeno y las venas, sangre pobre en él.\n\n[…]\n\n**3. «Las arterias transportan siempre sangre rica en oxígeno y las venas, sangre pobre en él».**\nEn la circulación pulmonar ocurre al revés: las arterias pulmonares llevan sangre pobre en oxígeno y las venas pulmonares, sangre rica. Lo que define a una arteria es que **sale del corazón**, y a una vena, que **llega a él**.\n*Por qué cuesta verlo:* la regla se cumple en la circulación general, suena a buen resumen y está al final, como conclusión. Además, el texto no nombra los vasos pulmonares, así que hay que acordarse de ellos.\n\n[…]",
+   "figura": [
+    "circulacion",
+    "Circulación de la sangre. En rojo, la sangre rica en oxígeno; en azul, la que lleva menos. Las arterias que van a los pulmones (arriba) llevan sangre pobre en oxígeno, por lo que la regla del texto es falsa."
+   ]
+  },
+  {
+   "de": "docente",
+   "texto": "El primero y el tercero son perfectos. El segundo lo cambio: algunos libros dicen «sangre sin oxígeno» para simplificar y la clase tendría razón al quejarse. Pon otro sobre el intercambio de gases en los pulmones. Dame solo la frase nueva y dónde va. Después hazme la hoja de revisión: una tabla con seis frases del texto, copiadas tal cual, tres con error y tres verdaderas, y al menos una verdadera que parezca sospechosa. Las otras columnas las rellenan ellos: si es correcta, en qué página del libro se comprueba y cómo la corregirían.",
+   "nota": [
+    "Cambia un error discutible.",
+    "Ha revisado los tres errores antes de llevarlos a clase. Añade frases verdaderas, para que la hoja no se resuelva marcando todo como falso."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "[…]\n\n| Frase del texto | ¿Es correcta? (sí / no) | Página del libro | ¿Cómo la corregirías? |\n|---|---|---|---|\n| «Su pared es mucho más gruesa que la del derecho, ya que debe bombear una cantidad de sangre bastante mayor.» | | | |\n\n[…]\n\n**Para ti:** son erróneas la 1.ª, la 5.ª y la 6.ª. En la 5.ª, el dióxido de carbono no se convierte en oxígeno: pasa de la sangre al aire de los alvéolos, y el oxígeno, que viene del aire inspirado, pasa a la sangre.\n\n[…]"
+  }
+ ]
+}

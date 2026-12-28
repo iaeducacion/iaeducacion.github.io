@@ -61,13 +61,15 @@ def conversacion(clave):
     """La conversación abreviada, con el comentario de cada mensaje; debajo, plegada, la completa sin retocar."""
     c, entera = json.loads(leer(f"contenido/{clave}.comentada.json")), json.loads(leer(f"contenido/{clave}.conversacion.json"))
     comprobar_literal(clave, c["mensajes"], entera["mensajes"])
-    voz = lambda m: "Docente" if m["de"] == "docente" else "Claude"
+    voz = lambda m: c.get("voz", "Docente") if m["de"] == "docente" else "Claude"
     s = []
     for m in c["mensajes"]:
         nota = f'<aside class="nota"><b>{e(m["nota"][0])}</b> {e(m["nota"][1])}</aside>' if "nota" in m else ""
         s.append(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div>{nota}</div>')
         if "figura" in m:
             s.append(f'<figure>{dibujo(m["figura"][0])}<figcaption>{e(m["figura"][1])}</figcaption></figure>')
+    if not any("[…]" in m["texto"] for m in c["mensajes"]):  # ya se ve entera
+        return f'<div class="charla">{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
     toda = "".join(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div></div>' for m in entera["mensajes"])
     return (f'<div class="charla">{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
             f'<details class="entera"><summary>Conversación completa</summary><div class="charla sola">{toda}</div></details>')
@@ -123,6 +125,10 @@ def portada():
 <nav class="laminas" aria-label="Índice de la guía">{filas}</nav></main>''', "es-portada")
 
 
+def figura(nombre, pie):
+    return f'<figure class="suelta">{dibujo(nombre)}<figcaption>{e(pie)}</figcaption></figure>'
+
+
 def siguiente(clave):
     hechas = [(p, n) for a in INDICE for p, n in a["paginas"] if hecha(p)]
     k = [p for p, _ in hechas].index(clave) + 1
@@ -134,6 +140,7 @@ def articulo(ap, clave, nombre):
     entrada, _, resto = md.partition("\n## ")
     partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
     cuerpo = conversacion(clave).join(partes) if len(partes) > 1 else partes[0]
+    cuerpo = re.sub(r"<p>\{\{figura:([a-z]+)\|(.*?)\}\}</p>", lambda m: figura(m.group(1), html.unescape(m.group(2))), cuerpo)
     titulos = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
     pagina(f"{clave}.html", nombre, re.sub(r"\s+", " ", entrada).strip(), f'''<div class="ancho libro s-{ap["id"]}">
 <nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div>{lenguetas("", clave)}</div></details></nav>

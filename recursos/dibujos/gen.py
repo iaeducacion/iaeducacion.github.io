@@ -67,3 +67,44 @@ for y,c,k in M:
     r+=''.join(f'<rect fill="{c if i==k else "var(--p)"}" x="{384+74*i}" y="{y-18}" width="64" height="40" rx="4"/>' for i in range(3))
     r+=f'<path stroke="var(--p)" stroke-width="5" d="m{404+74*k} {y+3} 8 8 15-18"/>'
 s('rubrica','640 250',r)
+
+# Pantalla del aula: el docente maneja el chat y el grupo pregunta
+p='<path fill="var(--suelo)" stroke="none" d="M0 0h640v300H0Z"/>'
+p+=f'<rect {P} x="150" y="18" width="340" height="150" rx="6"/><path {T} d="M296 34h170a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H296a8 8 0 0 1-8-8V42a8 8 0 0 1 8-8Z"/>{lin(302,49,[140,90],13)}'
+p+=f'<path d="M174 90h190a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H174a8 8 0 0 1-8-8V98a8 8 0 0 1 8-8Z"/>{lin(180,106,[170,150,164],15)}'
+p+=f'<path {P} d="M36 210h104v12H36ZM48 222v46M128 222v46"/><path {T} d="M62 180h48l6 30H56Z"/><path {C} d="M150 268c0-74 58-74 58 0Z"/><circle fill="var(--barro)" cx="179" cy="190" r="17"/><path stroke-width="6" stroke="var(--c)" d="M158 232l-38-26"/>'
+for i,x in enumerate((262,342,422,502,582)):
+    c=['var(--c-empezar)','var(--c-preparar)','var(--c-responsable)','var(--c-herramientas)','var(--c-guia)'][i]
+    if i in (1,3): p+=f'<circle fill="{["var(--barro)","var(--sol)"][i%2]}" cx="{x+34}" cy="206" r="8"/><path fill="{c}" d="M{x+8} 268l19-54 14 3-13 72Z"/>'
+    p+=f'<path fill="{c}" d="M{x-30} 300c0-56 60-56 60 0Z"/><circle fill="{["var(--barro)","var(--sol)"][i%2]}" cx="{x}" cy="238" r="17"/>'
+s('pantalla','640 300',p)
+
+# Circulación doble: pulmones arriba, cuerpo abajo; el lado izquierdo del corazón queda a la derecha del dibujo
+R,A='var(--rojo)','var(--azul)'
+q='<path fill="var(--suelo)" stroke="none" d="M0 0h640v440H0Z"/>'
+def tubo(c,d): return f'<path stroke="{c}" stroke-width="15" stroke-linejoin="round" d="{d}"/>'
+def punta(c,x,y,g): return f'<path fill="var(--p)" stroke="none" transform="translate({x} {y}) rotate({g})" d="M-5-6 6 0-5 6Z"/>'
+q+=tubo(A,'M290 250V206H176V72H250')+tubo(R,'M390 72H464V178H350V206')+tubo(R,'M350 262V290H464V382H390')+tubo(A,'M250 382H130V228H266')
+q+=f'<path fill="var(--t2)" d="M316 34c-40-12-74 12-76 72 24 10 58 8 76-6ZM324 34c40-12 74 12 76 72-24 10-58 8-76-6Z"/><path d="M320 18v44"/>'
+q+=f'<rect {P} x="246" y="348" width="148" height="68" rx="14"/><circle fill="var(--barro)" cx="320" cy="366" r="9"/><path fill="var(--barro)" d="M303 404c0-30 34-30 34 0Z"/>'
+q+=f'<path fill="{A}" d="M316 196h-30c-26 0-32 16-32 34v8c0 26 28 50 62 66Z"/><path fill="{R}" d="M324 196h30c26 0 32 16 32 34v8c0 26-28 50-62 66Z"/><path stroke="var(--p)" stroke-width="4" d="M258 236h54M328 236h54"/>'
+q+=punta(A,176,140,-90)+punta(A,206,72,0)+punta(R,430,72,0)+punta(R,464,130,90)+punta(R,410,290,0)+punta(R,464,340,90)+punta(A,190,382,180)+punta(A,130,300,-90)+punta(A,200,228,0)
+s('circulacion','640 440',q)
+
+# Tres veces (7 − 2)
+r='<path fill="var(--suelo)" stroke="none" d="M0 0h640v220H0Z"/>'
+for f in range(3):
+    y=22+62*f
+    r+=f'<path stroke-width="3" d="M112 {y}q-14 24 0 48M528 {y}q14 24 0 48"/>'
+    for k in range(7):
+        x=128+56*k; r+=f'<rect fill="{"var(--p)" if k>4 else "var(--c)"}" x="{x}" y="{y+2}" width="44" height="44" rx="4"/>'
+        if k>4: r+=f'<path stroke="var(--c-preparar)" stroke-width="5" d="m{x+10} {y+12} 24 24m0-24-24 24"/>'
+s('parentesis','640 220',r)
+
+# Notas, borrador y versión final
+b='<path fill="var(--suelo)" stroke="none" d="M0 0h640v230H0Z"/>'
+b+=f'<g transform="rotate(-4 110 115)"><path fill="var(--sol)" d="M40 40h140v140H40Z"/><path d="M58 70h60M58 92h40M58 146h84"/><circle cx="142" cy="96" r="16"/><path d="M126 104l-26 30M150 112l8 26"/></g>'
+b+=f'<path {P} d="M250 26h112l28 28v152H250Z"/><path {T} d="M362 26v28h28Z"/>{lin(268,62,[74,104,96,104,60,104,84],19)}<path stroke="var(--c-preparar)" stroke-width="4" d="M266 100h70M330 138q22-14 44 0M268 176l8 8 14-18"/>'
+b+=f'<path {P} d="M460 26h112l28 28v152H460Z"/><path {C} d="M572 26v28h28Z"/><rect {T} x="478" y="110" width="104" height="44"/><path d="m482 150 26-24 16 14 20-22 34 32"/><path stroke-width="5" d="M478 56h70"/>{lin(478,78,[104,90],15)}{lin(478,174,[104,70],15)}'
+b+=''.join(f'<path stroke-width="4" d="M{x} 116h28m-10-10 10 10-10 10"/>' for x in (202,412))
+s('borradores','640 230',b)

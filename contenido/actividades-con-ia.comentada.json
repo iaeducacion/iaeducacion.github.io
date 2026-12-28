@@ -1,0 +1,46 @@
+{
+ "voz": "Estudiante",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes del estudiante los escribió Claude Opus 5.6.",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Estoy en 2.º de ESO y tengo un examen de ecuaciones. He resuelto 3(x − 2) = 2x + 5 y me sale x = 7, pero en el libro pone 11. No me digas la solución ni el paso que está mal. Hazme una pregunta para que lo encuentre yo.",
+   "nota": [
+    "Pone el límite en el primer mensaje.",
+    "Muestra su resultado y dice qué ayuda quiere. Sin esa condición, lo normal es recibir la ecuación resuelta."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Si sustituyes x por 7 en la ecuación original y calculas cada lado por separado, **¿te da lo mismo en los dos?**\n\nDespués haz la misma prueba con cada línea de tu resolución: ¿cuál es la primera en la que los dos lados dejan de coincidir?"
+  },
+  {
+   "de": "docente",
+   "texto": "En la ecuación original no coinciden: me sale 15 y 19. En mi primera línea, 3x − 2 = 2x + 5, sí: 19 y 19. Entonces me he equivocado al quitar el paréntesis, pero no veo por qué. No me lo digas todavía, dame una pista.",
+   "nota": [
+    "Hace la comprobación y la cuenta.",
+    "Ha localizado el error por su cuenta. Todavía no entiende la causa y pide solo una pista."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Buen trabajo, ya has localizado dónde está.\n\n**Pista:** olvida la x un momento. 3(7 − 2) significa \"3 veces lo que hay dentro del paréntesis\". Escríbelo como una suma, repitiendo el paréntesis las 3 veces, y quita los paréntesis **sin hacer la resta de dentro**.\n\n¿Cuántos sietes te quedan? ¿Y qué pasa con los doses? Compáralo con lo que escribiste en tu primera línea.",
+   "figura": [
+    "parentesis",
+    "Tres veces (7 − 2). En cada fila hay siete cuadros y se tachan dos. En total se tachan seis, por lo que el 3 multiplica también al 2."
+   ]
+  },
+  {
+   "de": "docente",
+   "texto": "¡Ah! El 3 multiplica a todo el paréntesis: 3x − 6 = 2x + 5, y sale 11. Ponme dos parecidas para comprobar que lo he entendido. No me des los resultados; te diré los míos.",
+   "nota": [
+    "Explica la regla con sus palabras.",
+    "Pide dos ecuaciones más para comprobar que la ha entendido y se reserva los resultados."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Exacto: **el 3 multiplica a todo lo que hay dentro del paréntesis**. Lo has descubierto tú.\n\nPrueba con estas dos:\n\n1. **4(x − 3) = 2x + 6**\n2. **5(x + 2) = 3(x + 6)**\n\nEn la segunda hay paréntesis en los dos lados. Antes de decirme tus resultados, sustituye cada uno en su ecuación original, como hiciste antes, para ver si los dos lados coinciden."
+  }
+ ]
+}
