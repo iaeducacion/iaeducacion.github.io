@@ -54,6 +54,10 @@ header .ancho { display: flex; align-items: center; justify-content: space-betwe
 @media (min-width: 62rem) {
   .portada { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
   .presenta { position: sticky; top: 5rem; padding-top: 1.5rem; }
+  /* La portada entera, con el pie, cabe en la ventana desde unos 700 px de alto (en letra normal) */
+  .es-portada .portada { padding-block: .25rem .75rem; }
+  .es-portada .lamina { grid-template-columns: clamp(5rem, 16vh - 2rem, 7.5rem) 1fr; padding-block: clamp(.3rem, 3.2vh - 1.05rem, .85rem); }
+  .es-portada footer { padding-block: .5rem .75rem; } .es-portada footer p { margin: .2rem 0; font-size: .9rem; line-height: 1.4; }
 }
 
 /* Página: índice con lengüetas, hoja y apartados */

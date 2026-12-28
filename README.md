@@ -4,7 +4,7 @@ Guía práctica para el profesorado de primaria y secundaria: cómo preparar cla
 
 **Web:** <https://iaeducacion.github.io/>
 
-Es una adaptación actualizada de [«Inteligencia artificial en educación»](https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/), de Juan José de Haro Ollé, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.
+Es una adaptación actualizada de [«Inteligencia artificial en educación»](https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/), de Juan José de Haro, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.
 
 ## Generar la web
 

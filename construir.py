@@ -115,7 +115,7 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 <button type="button" class="tema" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar entre tema claro y oscuro">{icono("moon")}{icono("sun")}</button></div></header>
 {cuerpo}
 <footer><div class="ancho">
-<p>Adaptación actualizada de <a target="_blank" rel="noopener" href="{ORIGINAL}">«Inteligencia artificial en educación»</a>, de Juan José de Haro Ollé, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
+<p>Adaptación actualizada de <a target="_blank" rel="noopener" href="{ORIGINAL}">«Inteligencia artificial en educación»</a>, de Juan José de Haro, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
 <p>© 2026 <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>. <a href="novedades.html">Versión {NOVEDADES[0]["version"]}, {fecha(NOVEDADES[0]["fecha"])}</a>.</p>
 </div></footer>
 </body></html>

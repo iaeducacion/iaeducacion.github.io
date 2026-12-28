@@ -2,7 +2,7 @@ Esta guía es una adaptación actualizada de «Inteligencia artificial en educac
 
 ## Obra original
 
-De Haro Ollé, J. J. *Inteligencia artificial en educación*. Centro Nacional de Desarrollo Curricular en Sistemas no Propietarios (Cedec), Proyecto EDIA. Licencia CC BY-SA 4.0. <https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/>
+De Haro, J. J. *Inteligencia artificial en educación*. Centro Nacional de Desarrollo Curricular en Sistemas no Propietarios (Cedec), Proyecto EDIA. Licencia CC BY-SA 4.0. <https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/>
 
 El Cedec depende del Ministerio de Educación, Formación Profesional y Deportes a través del INTEF y de la Junta de Extremadura. No ha revisado esta versión ni responde de su contenido.
 
