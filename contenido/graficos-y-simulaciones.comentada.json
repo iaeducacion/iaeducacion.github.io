@@ -1,0 +1,54 @@
+{
+ "voz": "Docente",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes del docente los escribió Claude Opus 5.6.",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Doy Física y Química en 3.º de ESO y quiero proyectar un gráfico interactivo sobre la presión y el volumen de un gas a temperatura constante. Mi alumnado cree que la relación es una recta: que, si el volumen baja un poco, la presión sube siempre lo mismo. Todavía no me hagas el gráfico, primero quiero pensarlo contigo. ¿Qué conviene que se pueda mover y qué conviene que observen para que ese error salga a la luz? Vamos a hablarlo con texto normal y respuestas cortas: sin código, sin recuadros de código y sin dibujos hechos con caracteres.",
+   "nota": [
+    "Explica el error de partida.",
+    "Cuenta qué cree su alumnado y pregunta qué conviene mover y observar para que ese error salga a la luz. Como pide pensar antes de hacer el gráfico, la conversación se centra en lo que debe aprender la clase."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Dejaría que se mueva **solo el volumen**, con un émbolo que avance **a saltos iguales**, por ejemplo de 2 en 2 litros. Temperatura y cantidad de gas, fijas y a la vista.\n\nLo que deben observar es **cuánto sube la presión en cada salto**. Con P·V = 24 atm·L, al bajar de 12 a 2 litros las subidas son 0,4, 0,6, 1, 2 y 6 atm. El mismo recorte de volumen cada vez tiene un efecto muy distinto, y eso choca de frente con la idea de la recta.\n\nPara que el error salga a la luz, haría que **apuesten antes**: tras ver los dos primeros puntos, que predigan la presión a 2 litros. Siguiendo la recta dirán unas 4 atm, y saldrán 12.\n\nDos cuidados: que el rango de volúmenes sea amplio, porque en un tramo corto la curva parece casi recta, y que los puntos aparezcan uno a uno, sin la curva dibujada de antemano.\n\n¿Quieres que descubran también que P·V es constante, o en esta sesión te basta con desmontar la recta?"
+  },
+  {
+   "de": "docente",
+   "texto": "En esta sesión me basta con desmontar la recta; lo de que P·V es constante lo veremos otro día. Me quedo con un solo control, el volumen, con la temperatura fija y escrita en pantalla: si cambian dos cosas a la vez, no sabrán a cuál se debe la subida. Tampoco quiero que el gráfico explique nada, porque leerían la respuesta en vez de pensarla; eso lo comentamos después en clase. Me gusta lo de predecir, pero que lo contesten en papel antes de mover nada, así que los puntos de 12 y 10 litros tienen que estar ya puestos al abrirlo. ¿Cómo redactarías esa pregunta para 3.º de ESO, en una o dos frases y sin dar pistas de que la recta falla?",
+   "nota": [
+    "Decide y da sus razones.",
+    "Elige lo que le sirve, descarta lo que deja para otro día y explica por qué quiere un solo control. Con esos límites claros, la IA puede redactar una pregunta ajustada al curso y sin pistas."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "«Con 12 L, el gas está a 2 atm, y con 10 L, a 2,4 atm. Sin mover nada todavía, ¿qué presión crees que tendrá con 2 L? Explica cómo lo has calculado.»\n\nPedir la explicación te permitirá ver quién ha sumado 0,4 atm por cada 2 litros (le saldrán 4 atm) y quién ha razonado de otra forma. En pantalla, dejaría los dos puntos **sin unir**, porque un segmento entre ellos ya sugiere una recta."
+  },
+  {
+   "de": "docente",
+   "texto": "Me quedo con la pregunta tal cual, y los dos puntos irán sin unir, que no había caído en que el segmento ya da una pista. Antes de pedir el gráfico quiero tener con qué comprobarlo, porque no voy a proyectar algo que no haya revisado. Dame tres parejas de volumen y presión, con sus unidades, distintas de las de 12 y 10 litros. Que una sea la de 2 litros, que es la de la pregunta, y las otras dos de la zona intermedia. Ponme al lado la cuenta de cada una, en texto normal, para que pueda repasarla a mano.",
+   "nota": [
+    "Prepara la comprobación.",
+    "Antes de pedir el gráfico, consigue tres parejas de valores con su cuenta para repasarlas a mano. Así tendrá datos fiables con los que revisarlo antes de proyectarlo."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "La cuenta parte del punto inicial: 12 L × 2 atm = 24 atm·L. En cada caso se divide 24 entre el volumen.\n\n- **2 L, 12 atm:** 24 entre 2 es 12. Comprobación: 2 × 12 = 24.\n- **8 L, 3 atm:** 24 entre 8 es 3. Comprobación: 8 × 3 = 24.\n- **4 L, 6 atm:** 24 entre 4 es 6. Comprobación: 4 × 6 = 24.\n\nEl punto de 10 L que ya tienes también encaja: 10 × 2,4 = 24."
+  },
+  {
+   "de": "docente",
+   "texto": "He repasado las tres cuentas y salen: 2 por 12, 8 por 3 y 4 por 6 dan 24, igual que el punto de partida. Con esas tres parejas comprobaré el gráfico antes de proyectarlo. Ahora escríbeme el prompt definitivo, breve, para el chat que vaya a crearlo. Que recoja lo que hemos decidido: el volumen como único control, de 12 a 2 litros y de 2 en 2; la temperatura fija y escrita en pantalla; los puntos de 12 y 10 litros ya puestos y sin unir; los demás, uno a uno al mover el volumen; la pregunta tal cual, visible desde el principio; y ninguna explicación ni pista de que la recta falla. No incluyas las tres parejas, que me las guardo para revisarlo. Escríbemelo como un párrafo corriente de tu respuesta, nunca dentro de un bloque de código, porque quiero leerlo y retocarlo antes de usarlo.",
+   "nota": [
+    "Reúne todo lo decidido.",
+    "Repasa las cuentas y pide un prompt breve con la lista de decisiones, para que no se pierda ninguna. Se guarda las tres parejas para la revisión y quiere leer y retocar el texto antes de usarlo."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Crea un gráfico interactivo para proyectar en una clase de 3.º de ESO, con la presión de un gas (en atm, eje vertical) frente a su volumen (en L, eje horizontal), a temperatura constante. El único control será el volumen, de 12 a 2 litros y de 2 en 2, y la temperatura aparecerá fija y escrita en pantalla: 20 °C. Calcula las presiones con la ley de Boyle a partir de 2 atm a 12 L, sin mostrar la ley ni el cálculo. Al abrirlo estarán ya puestos los puntos de 12 L y 10 L, con el control en 10 L; los demás aparecerán uno a uno al mover el volumen y permanecerán en pantalla. Cada punto llevará escritos su volumen y su presión, y no se unirán con líneas ni curvas. Los ejes serán fijos desde el principio, de 0 a 14 L y de 0 a 14 atm. Desde el inicio se verá esta pregunta, tal cual: «Con 12 L, el gas está a 2 atm, y con 10 L, a 2,4 atm. Sin mover nada todavía, ¿qué presión crees que tendrá con 2 L? Explica cómo lo has calculado.» No añadas explicaciones, conclusiones, ayudas ni ninguna pista sobre la forma de la relación. Letra y puntos grandes, legibles desde el fondo del aula, y decimales con coma.\n\nRevisa lo del eje vertical: al llegar hasta 14 atm, alguien puede sospechar antes de tiempo que la presión subirá mucho. A cambio, los puntos no cambian de sitio al mover el volumen y se comparan mejor las subidas."
+  }
+ ]
+}

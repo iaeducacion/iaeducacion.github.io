@@ -282,6 +282,70 @@
    "dato": "Deber de comunicación del docente",
    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347",
    "cita": "de forma inmediata a los servicios sociales competentes"
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Explicaciones interactivas de ChatGPT en todos los planes",
+   "url": "https://openai.com/es-ES/index/new-ways-to-learn-math-and-science-in-chatgpt/",
+   "cita": "Estas experiencias están disponibles en todos los planes en todo el mundo."
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Elementos interactivos en las respuestas de ChatGPT",
+   "url": "https://help.openai.com/es-es/articles/20001598-intelligent-ui-in-chatgpt",
+   "cita": "La interfaz inteligente permite a ChatGPT combinar texto, elementos visuales e interactivos en tus conversaciones."
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Gráficos de Claude para todas las cuentas, en versión de prueba",
+   "url": "https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork",
+   "cita": "disponibles para todos los usuarios de Claude en web y escritorio"
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Gráficos de Claude, sin aplicación para móvil",
+   "url": "https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork",
+   "cita": "No se renderizan en Claude para iOS o Claude para Android."
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Gráficos de Claude, no se guardan solos",
+   "url": "https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork",
+   "cita": "Los elementos visuales personalizados son efímeros por defecto."
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Simulaciones de Gemini, modelo Pro en cuentas personales",
+   "url": "https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/",
+   "cita": "select the Pro model in the prompt bar"
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Simulaciones de Gemini en Google Workspace",
+   "url": "https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html",
+   "cita": "Available to all Google Workspace customers"
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Límites de uso de las simulaciones de Gemini",
+   "url": "https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html",
+   "cita": "Usage limits apply"
   }
  ]
 }

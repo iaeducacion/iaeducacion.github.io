@@ -55,6 +55,8 @@ El *vibe coding* consiste en crear programas explicando a la IA lo que se quiere
 
 El resultado se prueba en el ordenador y en el móvil, con respuestas correctas e incorrectas, antes de llevarlo a clase. Una aplicación guardada en un archivo no necesita que el alumnado tenga cuenta en ningún servicio de IA.
 
+Para mostrar una sola idea en la pantalla del aula puede bastar con [un gráfico interactivo creado en el chat](graficos-y-simulaciones.html).
+
 La guía [Vibe coding en marcha](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/index.html) explica cómo crear la primera aplicación, corregir los fallos y publicarla.
 
 ## Agentes

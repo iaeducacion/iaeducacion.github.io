@@ -30,6 +30,8 @@ Una respuesta del chat se puede copiar en cualquier procesador de textos. Alguno
 
 Para que la ficha se pueda fotocopiar, se indica desde el principio: una cara, en blanco y negro, con espacio para escribir y con las soluciones en otra hoja.
 
+Para la pantalla del aula se puede pedir un gráfico con controles que cambian los valores. Se explica en [Gráficos y simulaciones en el chat](graficos-y-simulaciones.html).
+
 ## Comprobaciones antes de repartirla
 
 - **Resolver todos los ejercicios.** Las soluciones de la IA también pueden estar mal, sobre todo en los cálculos de varios pasos.
