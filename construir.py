@@ -11,6 +11,7 @@ ORIGINAL = "https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/intel
 VCER = "https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&p=100&f=2026-12&v=1.0&t=Inteligencia%20artificial%20en%20educaci%C3%B3n&u=https%3A%2F%2Fiaeducacion.github.io%2F"
 INDICE = json.loads((RAIZ / "datos/indice.json").read_text(encoding="utf-8"))
 FUENTES = json.loads((RAIZ / "datos/fuentes.json").read_text(encoding="utf-8"))
+BUSQUEDA = json.loads((RAIZ / "datos/busqueda.json").read_text(encoding="utf-8"))
 NOVEDADES = json.loads((RAIZ / "datos/novedades.json").read_text(encoding="utf-8"))["novedades"]
 WEB = "https://iaeducacion.github.io/"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
@@ -114,12 +115,15 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header><div class="ancho"><a class="sitio" href="{r}index.html"><img src="{r}recursos/logo.svg" alt="" width="34" height="34"><span>{TITULO}</span></a>
-<button type="button" class="tema" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar entre tema claro y oscuro">{icono("moon")}{icono("sun")}</button></div></header>
+<div class="utiles"><button type="button" class="abre-buscar" title="Buscar en la guía" aria-keyshortcuts="Control+K /">{icono("search")}<span>Buscar</span></button>
+<button type="button" class="tema" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar entre tema claro y oscuro">{icono("moon")}{icono("sun")}</button></div></div></header>
 {cuerpo}
 <footer><div class="ancho">
 <p>Adaptación actualizada de <a target="_blank" rel="noopener" href="{ORIGINAL}">«Inteligencia artificial en educación»</a>, de Juan José de Haro, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
 <p>© 2026 <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>. <a target="_blank" rel="noopener" href="{e(VCER)}">Evaluación VCER de la versión 1.0: Recomendable (100 %), diciembre de 2026</a>. <a href="novedades.html">Versión {NOVEDADES[0]["version"]}, {fecha(NOVEDADES[0]["fecha"])}</a>.</p>
 </div></footer>
+<dialog id="buscar" aria-label="Buscar en la guía" data-indice="recursos/indice.js?v=" data-motor="recursos/buscador.js?v={huella("recursos/buscador.js")}"><form role="search">{icono("search")}<input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar en la guía" placeholder="¿Qué se busca?"><button type="button" class="cerrar" aria-label="Cerrar el buscador">{icono("x")}</button></form>
+<div class="hallazgos"><div class="sugerencias"><p>Por ejemplo:</p>{"".join(f'<button type="button">{e(x)}</button>' for x in BUSQUEDA["ejemplos"])}</div><p class="parecido" hidden>No hay nada exacto. Lo más parecido:</p><p class="nada" hidden>No se ha encontrado nada. Se puede probar con otras palabras.</p><p class="fallo" hidden>El buscador no se ha podido cargar. Se puede volver a intentar.</p><ol></ol></div><p class="oculto cuantos" role="status"></p></dialog>
 </body></html>
 ''', encoding="utf-8")
 
@@ -157,6 +161,24 @@ def novedades():
 NOMBRES = {p: n for a in INDICE for p, n in a["paginas"]}
 
 
+def limpio(h):
+    h = re.sub(r"<svg.*?</svg>|<details class=\"entera\">.*</details>|<span class=\"voz\">.*?</span>", " ", h, flags=re.S)
+    h = re.sub(r"</t[dh]>(?=\s*<t[dh])", " · ", h); h = re.sub(r"(?<![.:;!?])</(tr|li)>", ". ", h)
+    return re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"</?(a|em|strong|code|b)\b[^>]*>", "", h))))).strip()
+
+
+def indexar(ap, clave, nombre, entrada, cuerpo):
+    """Lo que encuentra el buscador: un elemento por página y otro por apartado, con su color, su título y su texto."""
+    pon = lambda a, n, t: SITIOS.append({"p": f"{clave}.html", "a": a, "n": n, "t": t, "g": nombre, "c": ap["id"], **({"b": b} if (b := BUSQUEDA["preguntas"].get(f"{clave}#{a}")) else {})})
+    pon("", nombre, limpio(entrada))
+    if clave == "novedades": return      # repite las palabras de todas las demás
+    for a, n, t in re.findall(r'<h[23] id="([^"]+)">(.*?)</h[23]>(.*?)(?=<h[23] id=|\Z)', cuerpo, re.S):
+        if a != "referencias" and limpio(t): pon(a, limpio(n), limpio(t))
+
+
+SITIOS = []
+
+
 def articulo(ap, clave, nombre):
     md = novedades() if clave == "novedades" else leer(f"contenido/{clave}.md")
     md = md.replace("{{comprobado}}", fecha(FUENTES["comprobado"])).replace("{{web}}", WEB)
@@ -164,6 +186,7 @@ def articulo(ap, clave, nombre):
     partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
     cuerpo = conversacion(clave).join(partes) if len(partes) > 1 else partes[0]
     cuerpo = re.sub(r"<p>\{\{figura:([a-z]+)\|(.*?)\}\}</p>", lambda m: figura(m.group(1), html.unescape(m.group(2))), cuerpo)
+    indexar(ap, clave, nombre, pandoc(entrada), cuerpo)
     titulos = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
     pagina(f"{clave}.html", nombre, re.sub(r"\s+", " ", entrada).strip(), f'''<div class="ancho libro s-{ap["id"]}">
 <nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div>{lenguetas("", clave)}</div></details></nav>
@@ -176,6 +199,12 @@ portada()
 for a in INDICE:
     for p, n in a["paginas"]:
         if hecha(p): articulo(a, p, n)
+# El índice del buscador lleva su huella en la dirección, para que el navegador no guarde uno viejo
+texto = "window.INDICE=" + json.dumps(SITIOS, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.IGUALES=" + json.dumps(BUSQUEDA["iguales"], ensure_ascii=False) + ";\n"
+(RAIZ / "recursos/indice.js").write_text(texto, encoding="utf-8")
+for f in [RAIZ / "index.html", *(RAIZ / x["p"] for x in SITIOS if not x["a"])]:
+    f.write_text(f.read_text(encoding="utf-8").replace('"recursos/indice.js?v="', f'"recursos/indice.js?v={huella("recursos/indice.js")}"'), encoding="utf-8")
+if perdidas := set(BUSQUEDA["preguntas"]) - {f'{x["p"][:-5]}#{x["a"]}' for x in SITIOS}: print("datos/busqueda.json habla de apartados que ya no existen:", ", ".join(sorted(perdidas)))
 # Una página retirada sigue llevando a la que la sustituye, para que no se rompan los enlaces de otras webs
 RETIRADAS = json.loads(leer("datos/retiradas.json")) if (RAIZ / "datos/retiradas.json").exists() else {}
 for vieja, nueva in RETIRADAS.items():

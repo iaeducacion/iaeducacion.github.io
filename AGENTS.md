@@ -16,4 +16,5 @@
 - **Redacción**: impersonal, frases de unas veinte palabras, títulos que describen el contenido. Cada dato, con su fuente enlazada y en español si existe.
 - **Imágenes**: una página nueva lleva al menos un dibujo y una infografía (criterio de Juan José de Haro). Los hace el dibujante de `guia-ia` como SVG sueltos en `recursos/dibujos/`; los primeros salen de su `gen.py`.
 - **Dibujos**: `recursos/dibujos/gen.py`. Usan los colores del tema; solo llevan texto si sin él no se entienden (`prediccion`, `fracciones`).
+- **Buscador** (ADR 2): el índice sale solo de las páginas. En `datos/busqueda.json` están los sinónimos y, por apartado, cómo lo preguntaría quien no sabe el título; si un apartado cambia de título, `construir.py` avisa. `node herramientas/busquedas.mjs --fallos` lo mide.
 - **Antes de dar un cambio por bueno**: `probar-web <página>.html -t ambos -c` y mirar las capturas.

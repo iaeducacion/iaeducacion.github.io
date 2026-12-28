@@ -31,6 +31,8 @@ header { position: sticky; top: 0; z-index: 5; background: var(--fondo); transit
 header .ancho { display: flex; align-items: center; justify-content: space-between; min-height: 3.6rem; gap: 1rem; }
 .sitio { display: flex; align-items: center; gap: .65rem; font-weight: 700; text-decoration: none; }
 .es-portada .sitio span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.utiles { display: flex; align-items: center; gap: .6rem; }
+.abre-buscar { display: none; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 1.1rem 0 .9rem; border: 1px solid var(--raya); border-radius: 99px; background: var(--p); color: inherit; font: inherit; font-weight: 650; cursor: pointer; } .js .abre-buscar { display: inline-flex; } .abre-buscar:hover { border-color: currentColor; }
 .tema { display: none; border: 1px solid var(--raya); border-radius: 50%; width: 2.75rem; height: 2.75rem; place-items: center; background: var(--p); color: inherit; cursor: pointer; } .js .tema { display: grid; }
 .tema:hover { border-color: currentColor; }
 .tema .icono + .icono { display: none; }
@@ -131,3 +133,18 @@ article > blockquote { max-width: 66ch; margin: 1.1rem 0; padding: .8rem 1.3rem;
 footer { padding-block: 1.4rem 2rem; color: var(--suave); } footer p { margin: .4rem 0; font-size: .97rem; }
 footer .ancho { border-top: 0; }
 @media (prefers-reduced-motion: reduce) { *, ::details-content { transition: none !important; } html { scroll-behavior: auto; } }
+
+/* El buscador: un cuadro encima de la página; en el móvil, la pantalla entera */
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+mark { background: var(--sol); color: #12332f; padding: 0 .1em; border-radius: 3px; }
+#buscar { width: min(46rem, calc(100vw - 2rem)); max-width: none; max-height: min(44rem, 84dvh); margin: 8dvh auto auto; padding: 0; border: 1px solid var(--raya); border-radius: 10px; background: var(--p); color: var(--tinta); overflow: hidden; } #buscar[open] { display: flex; flex-direction: column; } #buscar::backdrop { background: rgb(5 20 18 / .55); }
+#buscar form { display: flex; align-items: center; gap: .7rem; padding: .6rem .6rem .6rem 1.1rem; border-bottom: 1px solid var(--raya); } #buscar form:focus-within { box-shadow: inset 0 -2px 0 var(--tinta); } #buscar form .icono { flex: none; }
+#buscar input { flex: 1; min-width: 0; padding: .55rem .2rem; border: 0; background: none; color: inherit; font: inherit; font-size: 1.2rem; outline: none; appearance: none; } #buscar input::placeholder { color: var(--suave); opacity: 1; } #buscar input::-webkit-search-cancel-button { display: none; }
+.cerrar { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; } .cerrar:hover { background: var(--fondo); }
+.hallazgos { overflow-y: auto; overscroll-behavior: contain; padding: .6rem; } .hallazgos > p { margin: .5rem .7rem .7rem; }
+.sugerencias { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem .7rem .7rem; } .sugerencias[hidden] { display: none; } .sugerencias p { flex-basis: 100%; margin: 0; } .sugerencias p, .parecido { color: var(--suave); }
+.sugerencias button { min-height: 2.5rem; padding: .3rem 1rem; border: 1px solid var(--raya); border-radius: 99px; background: var(--fondo); color: inherit; font: inherit; cursor: pointer; } .sugerencias button:hover { border-color: currentColor; }
+#buscar ol { list-style: none; margin: 0; padding: 0; } #buscar li a { display: grid; gap: .1rem; margin-bottom: .3rem; padding: .6rem .9rem; border-left: .5rem solid var(--c); border-radius: 4px; text-decoration: none; } #buscar li a:hover, #buscar li a:focus-visible { background: var(--t); } #buscar li a:focus-visible { outline-offset: -3px; }
+#buscar li b { color: var(--c); font-size: 1.08rem; } #buscar li small { color: var(--suave); font-size: .95rem; } #buscar li small:empty { display: none; }
+@media (max-width: 40rem) { .abre-buscar { padding: 0; width: 2.75rem; justify-content: center; } .abre-buscar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #buscar { width: 100vw; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; } }
+@media print { .utiles { display: none; } }

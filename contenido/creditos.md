@@ -43,4 +43,4 @@ El programa que genera la web tiene licencia AGPL 3.0 o posterior. La letra es [
 
 ## Privacidad
 
-Esta web no utiliza cookies, no recoge datos y no carga nada de otros servicios. El tema claro u oscuro se recuerda solo mientras la pestaña está abierta. La aloja GitHub, que registra la dirección IP de las visitas por seguridad ([GitHub, 2026](https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)).
+Esta web no utiliza cookies, no recoge datos y no carga nada de otros servicios. Lo que se escribe en el buscador no sale del navegador. El tema claro u oscuro se recuerda solo mientras la pestaña está abierta. La aloja GitHub, que registra la dirección IP de las visitas por seguridad ([GitHub, 2026](https://docs.github.com/es/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)).
