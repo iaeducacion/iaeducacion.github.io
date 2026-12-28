@@ -24,12 +24,14 @@ Las conversaciones de ejemplo son reales y se reproducen sin retoques. En cada u
 
 ## Mantenimiento
 
-La guía se revisa cada semana de forma automática:
+Los datos y los enlaces se revisan cada semana de forma automática:
 
 1. Un programa comprueba los enlaces y los datos que cambian con frecuencia, como las edades mínimas.
 2. Un agente de IA lee cinco páginas y propone cambios, cada uno con su fuente.
 3. Otro agente, que no ha participado en la propuesta, los acepta o los rechaza.
 4. Los cambios aceptados se publican juntos y aparecen en [Novedades](novedades.html). Juan José de Haro recibe un informe y puede corregirlos.
+
+La guía también crece con lo que va apareciendo. Cada semana, otros agentes buscan en la web y en lo que se comenta en comunidades de docentes usos nuevos de la IA que puedan servir en clase, aunque no se pensaran para la educación. Juan José de Haro elige los que se incorporan. Un agente los escribe con sus fuentes y otro los examina. Las páginas nuevas, además, las lee él antes de publicarse.
 
 ## Licencia
 

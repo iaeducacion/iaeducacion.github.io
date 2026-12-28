@@ -175,5 +175,9 @@ portada()
 for a in INDICE:
     for p, n in a["paginas"]:
         if hecha(p): articulo(a, p, n)
+# Una página retirada sigue llevando a la que la sustituye, para que no se rompan los enlaces de otras webs
+RETIRADAS = json.loads(leer("datos/retiradas.json")) if (RAIZ / "datos/retiradas.json").exists() else {}
+for vieja, nueva in RETIRADAS.items():
+    (RAIZ / f"{vieja}.html").write_text(f'<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>{e(TITULO)}</title><meta http-equiv="refresh" content="0; url={nueva}.html"><link rel="canonical" href="{WEB}{nueva}.html"></head><body><p>Esta página se ha unido a <a href="{nueva}.html">{e(NOMBRES[nueva])}</a>.</p></body></html>\n', encoding="utf-8")
 (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{WEB}{x}</loc></url>\n" for x in ["", *(f"{p}.html" for p in NOMBRES)]) + "</urlset>\n", encoding="utf-8")
 (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {WEB}sitemap.xml\n", encoding="utf-8")
