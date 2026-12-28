@@ -1,0 +1,14 @@
+{
+ "modelo": "Claude Sonnet 5.6",
+ "fecha": "2026-12-28",
+ "prompts": [
+  "Crea una página web en un solo archivo HTML para que mi alumnado de 1.º de ESO practique la clasificación de triángulos.\n\nMuestra un triángulo dibujado a escala, con la medida de sus tres lados y de sus tres ángulos. Pide clasificarlo por sus lados (equilátero, isósceles o escaleno) y por sus ángulos (acutángulo, rectángulo u obtusángulo), con botones grandes y un botón para comprobar.\n\nSi hay un error, da una pista sobre qué medidas hay que mirar, sin decir la solución. Muestra la solución explicada solo después de dos intentos fallidos. Si la respuesta es correcta, explica en una frase por qué.\n\nPrepara diez triángulos y cambia el orden cada vez que se empiece. Tienen que aparecer las siete combinaciones posibles de lados y ángulos, y los triángulos deben estar girados de distintas formas, no siempre apoyados en la base. Comprueba que las medidas corresponden al dibujo, que los ángulos suman 180 grados y que el redondeo no hace dudar de la respuesta.\n\nIndica por qué triángulo se va y, al terminar, cuántos se han acertado a la primera, con un botón para volver a empezar.\n\nDebe verse bien en el móvil y proyectado en clase, con letra grande y buen contraste, y poder manejarse con el teclado. No uses solo el color para indicar si la respuesta es correcta. No pidas nombres ni guardes datos. Entrégalo en un único archivo HTML que funcione sin conexión, sin cargar nada de Internet.",
+  "Lo he probado y hay que corregir esto: con 285 píxeles de ancho mide 1108 de alto: es demasiado largo, tiene que ser más compacto; con 420 píxeles de ancho mide 1141 de alto: es demasiado largo, tiene que ser más compacto; con 599 píxeles de ancho mide 1300 de alto: es demasiado largo, tiene que ser más compacto; con 704 píxeles de ancho mide 1139 de alto: es demasiado largo, tiene que ser más compacto. Dame otra vez el archivo HTML completo."
+ ],
+ "altos": [
+  526,
+  526,
+  658,
+  436
+ ]
+}

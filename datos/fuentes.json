@@ -498,6 +498,38 @@
    "dato": "Horario del 024",
    "url": "https://www.sanidad.gob.es/linea024/home.htm",
    "cita": "gratuito, confidencial y disponible las 24 horas del día, los 365 días del año"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Edad mínima de Google AI Studio",
+   "url": "https://aistudio.google.com/docs/terms?hl=es",
+   "cita": "You must be 18 years of age or older to use the APIs."
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "API de Gemini y Google AI Studio en aplicaciones para menores de 18 años",
+   "url": "https://aistudio.google.com/docs/terms?hl=es",
+   "cita": "is directed towards or is likely to be accessed by individuals under the age of 18"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Número de recomendaciones de Vibe coding responsable",
+   "url": "https://vibe-coding-educativo.github.io/",
+   "cita": "Diez recomendaciones para publicar de forma responsable y ética los materiales creados con IA"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Cómo se hace la evaluación VCER",
+   "url": "https://vibe-coding-educativo.github.io/vibe-responsable/es/vcer.html",
+   "cita": "La evaluación la hace una IA a partir de un archivo de instrucciones que se descarga de la guía."
   }
  ]
 }

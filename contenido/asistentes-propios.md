@@ -47,9 +47,9 @@ Los documentos que se añaden pueden acabar a la vista de las personas que lo ut
 
 ## Aplicaciones con vibe coding
 
-El *vibe coding* consiste en crear programas explicando a la IA lo que se quiere. Un docente puede obtener así un juego de repaso, un simulador o un temporizador, y mejorarlo con mensajes sucesivos:
+El *vibe coding* consiste en crear programas explicando a la IA lo que se quiere. Un docente puede obtener así un juego de repaso, un simulador o un temporizador, y mejorarlo con mensajes sucesivos. Esta aplicación sirve para practicar la clasificación de triángulos en 1.º de ESO:
 
-> Crea una página web en un solo archivo HTML para practicar la clasificación de triángulos en 1.º de ESO. Muestra un triángulo y pide clasificarlo por sus lados y por sus ángulos. Si hay un error, da una pista. Debe funcionar en el móvil, con el teclado y sin conexión. No pidas nombres ni guardes datos.
+{{interactivo:triangulos|Clasificación de triángulos por sus lados y por sus ángulos, con una pista cuando hay un error.}}
 
 {{figura:aplicacion|De la petición a la aplicación. Se explica la idea en el chat, la IA escribe el programa y el docente lo prueba y pide cambios.}}
 
@@ -67,7 +67,35 @@ Drive no carga las imágenes ni los programas que estén fuera del archivo ([Goo
 
 Para mostrar una sola idea en la pantalla del aula puede bastar con [un gráfico interactivo creado en el chat](graficos-y-simulaciones.html).
 
-La guía [Vibe coding en marcha](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/index.html) explica cómo crear la primera aplicación, corregir los fallos y publicarla.
+## Guías para crear y publicar aplicaciones
+
+[Vibe Coding Educativo](https://vibe-coding-educativo.github.io/) es una comunidad de docentes que crean recursos conversando con la IA, sin necesidad de saber programar. Entre sus guías gratuitas hay dos que acompañan todo el proceso. *Vibe coding en marcha* explica cómo se crea una aplicación, paso a paso ([De Haro, 2026a](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/index.html)). *Vibe coding responsable* reúne diez recomendaciones para publicarla ([De Haro, 2026b](https://vibe-coding-educativo.github.io/vibe-responsable/es/index.html)).
+
+| Qué se necesita | Dónde se explica |
+|---|---|
+| Crear la primera aplicación en un chat, sin instalar nada | [Paso 1](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/paso-1.html) |
+| Hacer una aplicación con varias pantallas desde el navegador | [Paso 2](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/paso-2.html), con Google AI Studio, para [mayores de 18 años](https://aistudio.google.com/docs/terms?hl=es) |
+| Encontrar una idea para una materia y una edad | [Ideas](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/ideas.html) |
+| Arreglar una página en blanco o un botón que no responde | [Si algo falla](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/si-algo-falla.html) |
+| Dar al alumnado un enlace o subirla al aula virtual | [Dónde publicar](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/publicar.html) |
+| Saber qué debe cumplir antes de publicarla | [Las diez recomendaciones](https://vibe-coding-educativo.github.io/vibe-responsable/es/guia.html) |
+
+Si la aplicación es para el alumnado, se pide en el prompt que funcione sin IA en su interior. Una aplicación puede utilizar la IA de Gemini mediante su interfaz de programación (API). Las condiciones de Google no lo permiten si está dirigida a menores de 18 años o es probable que accedan a ella ([Google, 2026h](https://aistudio.google.com/docs/terms?hl=es)). Esto afecta también a las aplicaciones creadas con Google AI Studio que llevan IA dentro ([De Haro, 2026a](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/publicar.html)). El prompt de ejemplo del paso 2 ya pide que la aplicación funcione «sin utilizar ninguna IA ni claves» ([De Haro, 2026a](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/paso-2.html)).
+
+Las diez recomendaciones se agrupan en cuatro fases ([De Haro, 2026b](https://vibe-coding-educativo.github.io/vibe-responsable/es/guia.html)):
+
+- **Proteger al alumnado.** El docente revisa el contenido y comprueba que la aplicación no pide nombres ni otros datos que identifiquen a una persona. También pregunta a la IA si envía información a algún servidor. En la de los triángulos, mira además que cada solución corresponde al dibujo.
+- **Construir el material.** Se entiende qué hace la aplicación, no depende de servicios que puedan desaparecer y la puede utilizar cualquier persona.
+- **Documentar el trabajo.** Se cita lo ajeno, se anotan las decisiones y se declara el uso de la IA, como se explica en [Ética y derechos de autor](etica-y-derechos.html).
+- **Compartir el material.** Se publica con una licencia libre a la vista y se ofrece el código para que otros docentes lo adapten.
+
+{{figura:viberesponsable|Las diez recomendaciones de «Vibe coding responsable», en cuatro fases: proteger al alumnado, construir, documentar y compartir.}}
+
+La segunda guía incluye también una evaluación, llamada VCER por las iniciales de «vibe coding educativo responsable». La hace una IA con un [archivo de instrucciones](https://vibe-coding-educativo.github.io/vibe-responsable/es/vcer.html) que se descarga de la guía. Es preferible que no sea la misma IA que creó la aplicación o, al menos, que se haga en una conversación nueva. Se adjuntan ese archivo y el HTML de la aplicación, y se escribe el prompt que propone *Vibe coding en marcha* ([De Haro, 2026a](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/evaluar.html)):
+
+> Lee el archivo evaluacion-vibe-responsable.md y sigue sus instrucciones para evaluar esta aplicación. No la corrijas: dame solo el informe, con el resultado, la puntuación de cada punto y las tres mejoras más importantes. Si algo no lo puedes comprobar, dilo.
+
+El informe la considera recomendable, mejorable o no recomendable. En este último caso, no conviene utilizarla con el alumnado ni publicarla hasta corregirla. Después se decide qué mejoras interesan y se piden de una en una en la conversación en la que se creó la aplicación. Tras cada cambio se vuelve a probar y a evaluar ([De Haro, 2026a](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/evaluar.html)). La IA puede pasar por alto un error o señalar uno que no existe. Por eso, según *Vibe coding responsable*, la puntuación «es orientativa y no sustituye a la revisión de una persona» ([De Haro, 2026b](https://vibe-coding-educativo.github.io/vibe-responsable/es/vcer.html)).
 
 ## Agentes
 
@@ -76,6 +104,10 @@ Un agente es una IA que realiza varios pasos sin que se le indique cada uno. Pue
 ## Referencias
 
 ::: referencias
+De Haro, J. J. (2026a). *Vibe coding en marcha*. Vibe Coding Educativo. <https://vibe-coding-educativo.github.io/vibe-en-marcha/es/index.html>
+
+De Haro, J. J. (2026b). *Vibe coding responsable: guía para publicar materiales educativos creados con vibe coding*. Vibe Coding Educativo. <https://vibe-coding-educativo.github.io/vibe-responsable/es/index.html>
+
 Google. (2026a). *Crear y gestionar habilidades para las aplicaciones de Gemini*. <https://support.google.com/gemini/answer/17094296?hl=es>
 
 Google. (2026b). *Acerca de la transición de los Gems a las habilidades*. <https://support.google.com/gemini/answer/18560919?hl=es>
@@ -89,6 +121,8 @@ Google. (2026e). *Subir archivos y carpetas a Google Drive*. Ayuda de Google Dri
 Google. (2026f). *Compartir y gestionar el acceso a archivos y carpetas en Google Drive*. Ayuda de Google Drive. <https://support.google.com/drive/answer/2494822?hl=es>
 
 Google. (2026g). *Comentar archivos de Microsoft Office, PDFs, imágenes y otros archivos*. Ayuda de Google Drive. <https://support.google.com/drive/answer/7650301?hl=es>
+
+Google. (2026h). *Gemini API Additional Terms of Service*. <https://aistudio.google.com/docs/terms?hl=es>
 
 OpenAI. (2026). *Creación de un GPT*. OpenAI Help Center. <https://help.openai.com/es-es/articles/8554397-creating-a-gpt>
 :::

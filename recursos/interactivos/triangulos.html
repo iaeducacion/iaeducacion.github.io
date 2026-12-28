@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clasifica triángulos · 1.º ESO</title>
+<style>
+  :root { color-scheme: light; --tinta:#111; --azul:#003a70; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { font-size: clamp(16px, 1.7vw, 28px); }
+  body {
+    margin: 0; padding: 6px; background: #fff; color: var(--tinta);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.25;
+  }
+  main { max-width: 1600px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; margin-bottom: 6px; }
+  h1, h2 { font-size: 1.05rem; margin: 0; }
+  p { margin: .25rem 0; }
+
+  .zona { display: grid; gap: 6px 8px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+  figure { margin: 0; border: 2px solid var(--tinta); border-radius: 10px; }
+  svg { display: block; width: 100%; height: 230px; }
+  @media (min-width: 560px) {
+    .zona { grid-template-columns: minmax(0, 45fr) minmax(0, 55fr); }
+    svg { height: 300px; }
+  }
+  @media (min-width: 1000px) {
+    svg { height: max(320px, min(70vh, 42vw)); }
+  }
+
+  /* Los dos apartados, uno al lado del otro; sus tres opciones, en vertical */
+  .grupos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { font-weight: 800; padding: 0; margin-bottom: 3px; }
+  .opciones { display: grid; gap: 5px; }
+  .opciones label { position: relative; display: flex; }
+  .opciones input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .opciones span {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    min-width: 0; min-height: 2.9rem; padding: 2px; text-align: center; cursor: pointer;
+    border: 3px solid var(--azul); border-radius: 9px; background: #fff;
+    font-weight: 700; font-size: min(1rem, 5.2vw); line-height: 1.15; overflow-wrap: anywhere;
+  }
+  .opciones b::before { content: "○ "; }
+  .opciones input:checked + span { background: var(--azul); color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+  .opciones input:checked + span b::before { content: "● "; }
+  .opciones input:focus-visible + span { outline: 4px solid #d35400; outline-offset: 1px; }
+  .opciones input:disabled + span { cursor: default; }
+  .opciones small { font-size: .8em; }
+  .opciones small:empty { display: none; }
+
+  button {
+    font: inherit; font-weight: 800; width: 100%; min-height: 3rem; cursor: pointer;
+    background: var(--tinta); color: #fff; border: 3px solid var(--tinta); border-radius: 9px;
+  }
+  button:focus-visible { outline: 4px solid #d35400; outline-offset: 2px; }
+  h2:focus { outline: none; }
+  h2:focus-visible { outline: 3px solid #d35400; }
+
+  #mensaje:not(:empty) { margin-bottom: 6px; padding: 5px 8px; border-radius: 9px; font-size: .95rem; }
+  #mensaje.bien  { border: 4px solid #0b5d1e; background: #eaf6ec; }
+  #mensaje.pista { border: 3px dashed #7a4a00; background: #fff6df; }
+  #mensaje.solu  { border: 6px double #8b0000; background: #fdeeee; }
+  #mensaje strong { display: block; font-size: 1.05rem; }
+
+  #final { text-align: center; max-width: 30rem; margin: 1rem auto; border: 3px solid var(--tinta); border-radius: 12px; padding: .8rem; }
+  #nota { font-size: 1.4rem; font-weight: 800; margin: .8rem 0; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Clasifica triángulos</h1>
+    <h2 id="progreso" tabindex="-1"></h2>
+  </header>
+  <noscript><p>Para usar esta actividad hay que activar JavaScript.</p></noscript>
+  <p id="fallo" role="alert" hidden></p>
+
+  <section id="ejercicio" class="zona">
+    <figure><svg id="dibujo" role="img"></svg></figure>
+
+    <form id="formulario" autocomplete="off" novalidate>
+      <div class="grupos">
+        <fieldset>
+          <legend>Lados</legend>
+          <div class="opciones">
+            <label><input type="radio" name="lados" value="equilátero"><span><b>Equilátero</b><small></small></span></label>
+            <label><input type="radio" name="lados" value="isósceles"><span><b>Isósceles</b><small></small></span></label>
+            <label><input type="radio" name="lados" value="escaleno"><span><b>Escaleno</b><small></small></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Ángulos</legend>
+          <div class="opciones">
+            <label><input type="radio" name="angulos" value="acutángulo"><span><b>Acutángulo</b><small></small></span></label>
+            <label><input type="radio" name="angulos" value="rectángulo"><span><b>Rectángulo</b><small></small></span></label>
+            <label><input type="radio" name="angulos" value="obtusángulo"><span><b>Obtusángulo</b><small></small></span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div id="mensaje" role="status"></div>
+      <button type="submit" id="comprobar">Comprobar</button>
+      <button type="button" id="siguiente" hidden></button>
+    </form>
+  </section>
+
+  <section id="final" hidden>
+    <h2 id="tituloFinal" tabindex="-1">Has terminado</h2>
+    <p id="nota"></p>
+    <button type="button" id="reiniciar">Volver a empezar</button>
+  </section>
+</main>
+
+<script>
+"use strict";
+
+/* Cada triángulo: sus tres ángulos (en grados) y la longitud del lado mayor (en cm).
+   Los otros lados se calculan con estos datos, y con ellos se hace el dibujo. */
+const TRIANGULOS = [
+  { ang: [60, 60, 60],  mayor: 7  },
+  { ang: [70, 70, 40],  mayor: 8  },
+  { ang: [50, 50, 80],  mayor: 8  },
+  { ang: [45, 45, 90],  mayor: 9  },
+  { ang: [30, 30, 120], mayor: 10 },
+  { ang: [50, 60, 70],  mayor: 9  },
+  { ang: [37, 53, 90],  mayor: 10 },
+  { ang: [30, 60, 90],  mayor: 9  },
+  { ang: [25, 40, 115], mayor: 10 },
+  { ang: [30, 45, 105], mayor: 10 }
+];
+const GIROS = [0, 25, 55, 90, 135, 180, 205, 250, 295, 335];
+
+const rad = g => g * Math.PI / 180;
+const num = x => x.toFixed(1).replace(".", ",");
+const $ = id => document.getElementById(id);
+
+/* Calcula lados y clasificación */
+for (const t of TRIANGULOS) {
+  const k = t.mayor / Math.sin(rad(Math.max(...t.ang)));
+  t.lados = t.ang.map(a => k * Math.sin(rad(a)));   // lado i: opuesto al ángulo i
+  const distintos = new Set(t.lados.map(num)).size;
+  t.porLados = distintos === 1 ? "equilátero" : distintos === 2 ? "isósceles" : "escaleno";
+  const max = Math.max(...t.ang);
+  t.porAngulos = max === 90 ? "rectángulo" : max > 90 ? "obtusángulo" : "acutángulo";
+}
+
+/* Revisión automática de los datos (útil si se cambian los triángulos) */
+function revisarDatos() {
+  const errores = [];
+  TRIANGULOS.forEach((t, i) => {
+    const n = i + 1;
+    if (t.ang[0] + t.ang[1] + t.ang[2] !== 180) errores.push("Triángulo " + n + ": los ángulos no suman 180°.");
+    const max = Math.max(...t.ang);
+    if (max !== 90 && Math.abs(max - 90) < 10) errores.push("Triángulo " + n + ": ángulo demasiado cercano a 90°.");
+    for (let a = 0; a < 3; a++) {
+      for (let b = a + 1; b < 3; b++) {
+        if (t.ang[a] !== t.ang[b] && Math.abs(t.lados[a] - t.lados[b]) < 0.5) {
+          errores.push("Triángulo " + n + ": lados distintos demasiado parecidos.");
+        }
+      }
+    }
+  });
+  if (new Set(TRIANGULOS.map(t => t.porLados + "+" + t.porAngulos)).size !== 7) {
+    errores.push("No aparecen las siete combinaciones.");
+  }
+  if (errores.length) {
+    $("fallo").textContent = "Aviso para el profesorado: " + errores.join(" ");
+    $("fallo").hidden = false;
+  }
+}
+
+/* ---------- Dibujo (en píxeles reales, para que la letra no encoja) ---------- */
+const suma  = (p, q, k = 1) => [p[0] + q[0] * k, p[1] + q[1] * k];
+const resta = (p, q) => [p[0] - q[0], p[1] - q[1]];
+const unit  = v => { const m = Math.hypot(v[0], v[1]); return [v[0] / m, v[1] / m]; };
+const pt    = p => p[0].toFixed(2) + "," + p[1].toFixed(2);
+
+/* Calcula vértices y etiquetas para una escala dada (píxeles por cm) */
+function componer(t, giro, escala, letra) {
+  const A = t.ang[0], b = t.lados[1], c = t.lados[2], g = rad(giro);
+  const V = [[0, 0], [c, 0], [b * Math.cos(rad(A)), b * Math.sin(rad(A))]].map(([x, y]) => [
+    (x * Math.cos(g) - y * Math.sin(g)) * escala,
+    (x * Math.sin(g) + y * Math.cos(g)) * escala
+  ]);
+
+  const etiquetas = [];
+  function etiqueta(tipo, origen, u, texto) {
+    const w = texto.length * letra * 0.6, h = letra;
+    const d = 6 + Math.abs(u[0]) * w / 2 + Math.abs(u[1]) * h / 2;
+    const p = suma(origen, u, d);
+    etiquetas.push({ tipo, x: p[0], y: p[1], w, h, u, texto });
+  }
+
+  for (let i = 0; i < 3; i++) {
+    const P = V[i], Q = V[(i + 1) % 3], R = V[(i + 2) % 3];
+    const v1 = unit(resta(Q, P)), v2 = unit(resta(R, P));
+    const bis = unit(suma(v1, v2));
+    etiqueta("angulo", P, [-bis[0], -bis[1]], t.ang[i] + "°");
+
+    const medio = [(Q[0] + R[0]) / 2, (Q[1] + R[1]) / 2];
+    const e = unit(resta(R, Q));
+    let n = [-e[1], e[0]];
+    const haciaP = resta(P, medio);
+    if (n[0] * haciaP[0] + n[1] * haciaP[1] > 0) n = [-n[0], -n[1]];
+    etiqueta("lado", medio, n, num(t.lados[i]) + " cm");
+  }
+
+  /* Si dos etiquetas se pisan, se alejan del triángulo hasta separarse */
+  for (let vuelta = 0; vuelta < 300; vuelta++) {
+    let movido = false;
+    for (let i = 0; i < etiquetas.length; i++) {
+      for (let j = i + 1; j < etiquetas.length; j++) {
+        const p = etiquetas[i], q = etiquetas[j];
+        if (Math.abs(p.x - q.x) < (p.w + q.w) / 2 + 2 && Math.abs(p.y - q.y) < (p.h + q.h) / 2 + 2) {
+          const mover = p.tipo === q.tipo ? [p, q] : [p.tipo === "lado" ? p : q];
+          mover.forEach(m => { m.x += m.u[0] * 2; m.y += m.u[1] * 2; });
+          movido = true;
+        }
+      }
+    }
+    if (!movido) break;
+  }
+
+  const xs = V.map(p => p[0]), ys = V.map(p => p[1]);
+  etiquetas.forEach(m => {
+    xs.push(m.x - m.w / 2, m.x + m.w / 2);
+    ys.push(m.y - m.h / 2, m.y + m.h / 2);
+  });
+  const x1 = Math.min(...xs), x2 = Math.max(...xs), y1 = Math.min(...ys), y2 = Math.max(...ys);
+  return { V, etiquetas, ancho: x2 - x1, alto: y2 - y1, cx: (x1 + x2) / 2, cy: (y1 + y2) / 2 };
+}
+
+function dibujar() {
+  const el = $("dibujo");
+  const { width: W, height: H } = el.getBoundingClientRect();
+  if (!W || !H) return;
+
+  const t = TRIANGULOS[orden[actual]], giro = giros[actual];
+  const letra = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.05;
+
+  /* Busca la mayor escala con la que todo cabe */
+  let min = 1, max = 300;
+  for (let i = 0; i < 25; i++) {
+    const med = (min + max) / 2;
+    const prueba = componer(t, giro, med, letra);
+    if (prueba.ancho <= W - 8 && prueba.alto <= H - 8) min = med; else max = med;
+  }
+  const { V, etiquetas, cx, cy } = componer(t, giro, min, letra);
+
+  const menor = Math.min(...t.lados) * min;
+  const r = Math.min(letra * 1.1, menor * 0.25);
+  let svg = `<polygon points="${V.map(pt).join(" ")}" fill="#dcecff" stroke="#111" stroke-width="3" stroke-linejoin="round"/>`;
+
+  for (let i = 0; i < 3; i++) {
+    const P = V[i];
+    const v1 = unit(resta(V[(i + 1) % 3], P)), v2 = unit(resta(V[(i + 2) % 3], P));
+    if (t.ang[i] === 90) {
+      const s = r * 0.8;
+      svg += `<polyline points="${pt(suma(P, v1, s))} ${pt(suma(suma(P, v1, s), v2, s))} ${pt(suma(P, v2, s))}" fill="none" stroke="#111" stroke-width="2"/>`;
+    } else {
+      const barrido = v1[0] * v2[1] - v1[1] * v2[0] > 0 ? 1 : 0;
+      svg += `<path d="M ${pt(suma(P, v1, r))} A ${r} ${r} 0 0 ${barrido} ${pt(suma(P, v2, r))}" fill="none" stroke="#111" stroke-width="2"/>`;
+    }
+  }
+
+  const textos = etiquetas.map(m =>
+    `<text x="${m.x.toFixed(2)}" y="${m.y.toFixed(2)}" dy="0.35em" text-anchor="middle">${m.texto}</text>`).join("");
+
+  el.setAttribute("viewBox", `${cx - W / 2} ${cy - H / 2} ${W} ${H}`);
+  el.innerHTML = svg + `<g font-size="${letra}" font-weight="700" fill="#111">${textos}</g>`;
+  el.setAttribute("aria-label",
+    "Triángulo. Lados: " + t.lados.map(x => num(x) + " cm").join(", ") +
+    ". Ángulos: " + t.ang.map(x => x + " grados").join(", ") + ".");
+}
+
+/* ---------- Juego ---------- */
+const form = $("formulario");
+const radios = [...form.querySelectorAll("input")];
+
+let orden = [], giros = [], actual = 0, aciertos = 0, fallos = 0, ultimoFallo = "", resuelto = false;
+
+function barajar(lista) {
+  const a = [...lista];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function empezar() {
+  const anterior = orden.join();
+  do { orden = barajar(TRIANGULOS.map((_, i) => i)); } while (orden.join() === anterior);
+  giros = barajar(GIROS);
+  actual = 0;
+  aciertos = 0;
+  $("final").hidden = true;
+  $("ejercicio").hidden = false;
+  $("progreso").hidden = false;
+  mostrar();
+}
+
+function mostrar() {
+  fallos = 0; ultimoFallo = ""; resuelto = false;
+  form.reset();
+  radios.forEach(r => { r.disabled = false; r.parentElement.querySelector("small").textContent = ""; });
+  mensaje("", "", "");
+  $("progreso").textContent = `Triángulo ${actual + 1} de ${orden.length}`;
+  $("comprobar").hidden = false;
+  $("siguiente").hidden = true;
+  dibujar();
+}
+
+function mensaje(clase, titulo, texto) {
+  const m = $("mensaje");
+  m.className = clase;
+  m.innerHTML = titulo ? `<strong>${titulo}</strong>${texto}` : "";
+}
+
+function razonLados(t) {
+  if (t.porLados === "equilátero") return `sus tres lados son iguales (${num(t.lados[0])} cm)`;
+  if (t.porLados === "isósceles") {
+    const textos = t.lados.map(num);
+    const repetido = textos.find((x, i) => textos.indexOf(x) !== i);
+    return `tiene exactamente dos lados iguales (los dos de ${repetido} cm)`;
+  }
+  return "sus tres lados tienen longitudes distintas";
+}
+
+function razonAngulos(t) {
+  const max = Math.max(...t.ang);
+  if (t.porAngulos === "rectángulo") return "tiene un ángulo recto (de 90°)";
+  if (t.porAngulos === "obtusángulo") return `tiene un ángulo de ${max}°, que es mayor que 90°`;
+  return "sus tres ángulos miden menos de 90°";
+}
+
+function cerrar(t) {
+  resuelto = true;
+  radios.forEach(r => {
+    r.disabled = true;
+    const correcta = r.value === t.porLados || r.value === t.porAngulos;
+    r.parentElement.querySelector("small").textContent =
+      correcta ? "✔ Correcta" : r.checked ? "✘ Tu respuesta" : "";
+  });
+  $("comprobar").hidden = true;
+  const s = $("siguiente");
+  s.textContent = actual === orden.length - 1 ? "Ver resultado" : "Siguiente triángulo →";
+  s.hidden = false;
+  s.focus({ preventScroll: true });
+  s.scrollIntoView({ block: "nearest" });
+}
+
+form.addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (resuelto) return;
+  const t = TRIANGULOS[orden[actual]];
+  const l = form.querySelector('input[name="lados"]:checked');
+  const a = form.querySelector('input[name="angulos"]:checked');
+
+  if (!l || !a) {
+    mensaje("pista", "☝ Falta una respuesta", "Elige una opción en cada apartado.");
+    return;
+  }
+  const okL = l.value === t.porLados, okA = a.value === t.porAngulos;
+
+  if (okL && okA) {
+    if (fallos === 0) aciertos++;
+    mensaje("bien", "✔ ¡Correcto!",
+      `Es ${t.porLados} porque ${razonLados(t)}, y es ${t.porAngulos} porque ${razonAngulos(t)}.`);
+    cerrar(t);
+    return;
+  }
+
+  const respuesta = l.value + "|" + a.value;
+  if (respuesta === ultimoFallo) {
+    mensaje("pista", "☝ Es la misma respuesta de antes", "Cambia alguna opción y vuelve a comprobar.");
+    return;
+  }
+  ultimoFallo = respuesta;
+  fallos++;
+
+  if (fallos === 1) {
+    const pistas = [];
+    if (!okL) pistas.push("<p><b>Lados:</b> compara las tres medidas en cm. ¿Cuántas son iguales entre sí?</p>");
+    if (!okA) pistas.push("<p><b>Ángulos:</b> compara el ángulo más grande con 90°. ¿Es menor, igual o mayor?</p>");
+    mensaje("pista", "✘ Todavía no. Te queda otro intento.", pistas.join(""));
+    $("comprobar").scrollIntoView({ block: "nearest" });
+  } else {
+    mensaje("solu", `✘ Solución: ${t.porLados} y ${t.porAngulos}`,
+      `<p><b>Lados:</b> es ${t.porLados} porque ${razonLados(t)}.</p>` +
+      `<p><b>Ángulos:</b> es ${t.porAngulos} porque ${razonAngulos(t)}.</p>`);
+    cerrar(t);
+  }
+});
+
+$("siguiente").addEventListener("click", () => {
+  actual++;
+  if (actual < orden.length) {
+    mostrar();
+    $("progreso").focus();
+    window.scrollTo(0, 0);
+  } else {
+    $("ejercicio").hidden = true;
+    $("progreso").hidden = true;
+    $("final").hidden = false;
+    $("nota").textContent = `Has acertado a la primera ${aciertos} de ${orden.length}.`;
+    $("tituloFinal").focus();
+    window.scrollTo(0, 0);
+  }
+});
+
+$("reiniciar").addEventListener("click", () => {
+  empezar();
+  $("progreso").focus();
+});
+
+/* Evita saltarse pantallas al dejar pulsada la tecla Intro */
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Enter" && ev.repeat) ev.preventDefault();
+});
+
+/* Redibuja si cambia el tamaño de la pantalla o se gira el móvil */
+window.addEventListener("resize", () => { if (actual < orden.length) dibujar(); });
+
+revisarDatos();
+empezar();
+</script>
+</body>
+</html>

@@ -1,6 +1,16 @@
 {
  "novedades": [
   {
+   "version": "1.6",
+   "fecha": "2026-12-28",
+   "cambios": [
+    {
+     "pagina": "asistentes-propios",
+     "texto": "Dos guías de la comunidad Vibe Coding Educativo para crear y publicar aplicaciones, con una tabla para encontrar lo que se necesita, las diez recomendaciones y la forma de evaluar una aplicación antes de publicarla; además, el ejemplo de los triángulos se puede probar en la propia página."
+    }
+   ]
+  },
+  {
    "version": "1.5",
    "fecha": "2026-12-28",
    "cambios": [
