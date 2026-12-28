@@ -19,7 +19,7 @@
    ],
    "dato": "Edad mínima de Gemini",
    "url": "https://support.google.com/gemini/answer/13278668?hl=es",
-   "cita": "Tienes que ser mayor de 13 años (o de la edad estipulada en tu país ) para usar Gemini con una cuenta de Google personal o de centro educativo y mayor de 18 años para usar Gemini con una cuenta de trabajo"
+   "cita": "Tienes que ser mayor de 13 años"
   },
   {
    "paginas": [
@@ -46,14 +46,6 @@
    "dato": "Entrenamiento en Mistral",
    "url": "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training",
    "cita": "users are not opted out by default and can opt out at any time in their settings"
-  },
-  {
-   "paginas": [
-    "asistentes"
-   ],
-   "dato": "Entrenamiento en Copilot",
-   "url": "https://support.microsoft.com/es-es/microsoft-copilot/privacy-faq-for-microsoft-copilot",
-   "cita": "Puede optar por no usar la actividad de conversación para el entrenamiento de modelos en cualquier momento"
   },
   {
    "paginas": [
@@ -224,6 +216,31 @@
    "dato": "Privacidad de Gemini con cuentas educativas",
    "url": "https://support.google.com/gemini/answer/14620100?hl=es&co=DASHER._Family%3DEducation",
    "cita": "no los examinarán revisores humanos ni se usarán para mejorar modelos de IA generativa"
+  },
+  {
+   "paginas": [
+    "asistentes",
+    "asistentes-propios"
+   ],
+   "dato": "Edad mínima de las habilidades de Gemini",
+   "url": "https://support.google.com/gemini/answer/17094296?hl=es",
+   "cita": "Ser mayor de 18 años."
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Fin de los Gems en las cuentas personales",
+   "url": "https://support.google.com/gemini/answer/18560919?hl=es",
+   "cita": "17 de diciembre del 2026: los Gems se eliminarán de las aplicaciones de Gemini"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Fin de los Gems en las cuentas de centro educativo",
+   "url": "https://support.google.com/gemini/answer/18560919?hl=es",
+   "cita": "Junio del 2027: cuentas de centro educativo de Workspace"
   }
  ]
 }

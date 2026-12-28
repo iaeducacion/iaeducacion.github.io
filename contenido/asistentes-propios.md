@@ -6,11 +6,13 @@ Compensa crearlo cuando se repite a menudo la misma tarea: preparar actividades 
 
 | Servicio | Opción disponible | Condiciones |
 |---|---|---|
-| Gemini | [Gems](https://support.google.com/gemini/answer/15236321?hl=es) | Se pueden compartir como un archivo de Google Drive |
+| Gemini | [Habilidades](https://support.google.com/gemini/answer/17094296?hl=es), antes Gems | Mayores de 18 años; se comparten desde la versión web |
 | ChatGPT | [Proyectos](https://help.openai.com/es-es/articles/10169521-using-projects-in-chatgpt) | Agrupan conversaciones, archivos e instrucciones |
 | Claude | [Proyectos](https://support.claude.com/en/articles/9517075-what-are-projects) | Hasta cinco en el plan gratuito; mayores de 18 años |
 
 *Datos comprobados el {{comprobado}}.*
+
+En las cuentas personales de personas adultas, las habilidades de Gemini sustituyen a los Gems, eliminados el 17 de diciembre de 2026. En las cuentas de centro educativo, el cambio está previsto para junio de 2027 ([Google, 2026b](https://support.google.com/gemini/answer/18560919?hl=es)).
 
 OpenAI ha retirado los GPT personalizados. Las cuentas personales ya no pueden crearlos, y la retirada general se produjo el 11 de diciembre de 2026 ([OpenAI, 2026](https://help.openai.com/es-es/articles/8554397-creating-a-gpt)). Los enlaces a un GPT que aparezcan en materiales antiguos pueden haber dejado de funcionar.
 
@@ -62,7 +64,9 @@ Un agente es una IA que realiza varios pasos sin que se le indique cada uno. Pue
 ## Referencias
 
 ::: referencias
-Google. (2026). *Empezar a usar Gems en las aplicaciones de Gemini*. <https://support.google.com/gemini/answer/15236321?hl=es>
+Google. (2026a). *Crear y gestionar habilidades para las aplicaciones de Gemini*. <https://support.google.com/gemini/answer/17094296?hl=es>
+
+Google. (2026b). *Acerca de la transición de los Gems a las habilidades*. <https://support.google.com/gemini/answer/18560919?hl=es>
 
 OpenAI. (2026). *Creación de un GPT*. OpenAI Help Center. <https://help.openai.com/es-es/articles/8554397-creating-a-gpt>
 :::
