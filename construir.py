@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Genera la web de la guía a partir de contenido/ y datos/. Uso: python3 construir.py (necesita pandoc)."""
+import hashlib, html, json, re, subprocess
+from pathlib import Path
+
+RAIZ = Path(__file__).parent
+TITULO, LEMA = "Inteligencia artificial en educación", "Guía práctica para el profesorado"
+ORIGINAL = "https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/"
+INDICE = json.loads((RAIZ / "datos/indice.json").read_text(encoding="utf-8"))
+e = html.escape
+
+
+def leer(r): return (RAIZ / r).read_text(encoding="utf-8")
+def huella(r): return hashlib.sha256((RAIZ / r).read_bytes()).hexdigest()[:8]
+def hecha(p): return (RAIZ / f"contenido/{p}.md").exists()
+def dibujo(n): return leer(f"recursos/dibujos/{n}.svg").strip().replace("<svg ", '<svg class="dibujo" aria-hidden="true" ', 1)
+
+
+def icono(n):
+    s = re.sub(r"<!--.*?-->", "", leer(f"recursos/iconos/{n}.svg"), flags=re.S)
+    return ('<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+            + re.search(r"<svg[^>]*>(.*)</svg>", s, re.S).group(1).strip() + "</svg>")
+
+
+def pandoc(md):
+    h = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--wrap=none"], input=md, capture_output=True, text=True, check=True).stdout.strip()
+    h = re.sub(r"<table[^>]*>", '<div class="tabla"><table>', h).replace("</table>", "</table></div>")
+    h = re.sub(r"<colgroup>.*?</colgroup>", "", h, flags=re.S)
+    return re.sub(r'<a href="(https?://[^"]+)"', r'<a target="_blank" rel="noopener" href="\1"', h)
+
+
+def conversacion():
+    """La conversación abreviada, con el comentario de cada mensaje; debajo, plegada, la completa sin retocar."""
+    c, entera = json.loads(leer("contenido/conversacion-comentada.json")), json.loads(leer("contenido/conversacion-judias.json"))
+    s = []
+    for m in c["mensajes"]:
+        q = "Docente" if m["de"] == "docente" else "Claude"
+        nota = f'<aside class="nota"><b>{e(m["nota"][0])}</b> {e(m["nota"][1])}</aside>' if "nota" in m else ""
+        s.append(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{q}</span>{pandoc(m["texto"])}</div>{nota}</div>')
+        if "figura" in m:
+            s.append(f'<figure>{dibujo(m["figura"][0])}<figcaption>{e(m["figura"][1])}</figcaption></figure>')
+    toda = "".join(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{"Docente" if m["de"] == "docente" else "Claude"}</span>{pandoc(re.sub(r"_{4,}", "…", m["texto"]))}</div></div>' for m in entera["mensajes"])
+    return (f'<div class="charla">{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
+            f'<details class="entera"><summary>Conversación completa</summary><div class="charla sola">{toda}</div></details>')
+
+
+def enlace(p, nombre, raiz, actual=None):
+    if p == actual: return f'<a href="{p}.html" aria-current="page">{e(nombre)}</a>'
+    return f'<a href="{raiz}{p}.html">{e(nombre)}</a>' if hecha(p) else f'<span class="pendiente">{e(nombre)}</span>'
+
+
+def lenguetas(raiz, actual):
+    """El índice lateral: una lengüeta de color por apartado, como en el canto de una guía de campo."""
+    s = ""
+    for a in INDICE:
+        aqui = any(p == actual for p, _ in a["paginas"])
+        s += (f'<details class="s-{a["id"]}" name="indice"{" open" if aqui else ""}><summary>{e(a["nombre"])}</summary><ul>'
+              + "".join(f"<li>{enlace(p, n, raiz, actual)}</li>" for p, n in a["paginas"]) + "</ul></details>")
+    return s
+
+
+def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
+    r = ""
+    t = TITULO if titulo is None else f"{titulo} | {TITULO}"
+    (RAIZ / archivo).write_text(f'''<!DOCTYPE html>
+<html lang="es" class="{clase}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(t)}</title><meta name="description" content="{e(descripcion)}">
+<link rel="icon" href="{r}recursos/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{r}recursos/estilos.css?v={huella("recursos/estilos.css")}">
+<script src="{r}recursos/guia.js?v={huella("recursos/guia.js")}"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header><div class="ancho"><a class="sitio" href="{r}index.html"><img src="{r}recursos/logo.svg" alt="" width="34" height="34"><span>{TITULO}</span></a>
+<button type="button" class="tema" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar entre tema claro y oscuro">{icono("moon")}{icono("sun")}</button></div></header>
+{cuerpo}
+<footer><div class="ancho">
+<p>Adaptación actualizada de <a target="_blank" rel="noopener" href="{ORIGINAL}">«Inteligencia artificial en educación»</a>, de Juan José de Haro Ollé, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
+<p><a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>.</p>
+</div></footer>
+</body></html>
+''', encoding="utf-8")
+
+
+def portada():
+    intro = leer("contenido/portada.md").strip()
+    filas = "".join(f'<section class="lamina s-{a["id"]}">{dibujo(a["id"])}<div><h2>{e(a["nombre"])}</h2><ul>'
+                    + "".join(f"<li>{enlace(p, n, '')}</li>" for p, n in a["paginas"]) + "</ul></div></section>" for a in INDICE)
+    pagina("index.html", None, intro, f'''<main id="contenido" class="ancho portada">
+<div class="presenta"><h1>{TITULO}</h1><p class="lema">{LEMA}</p>{pandoc(intro)}
+<p><a class="boton" href="hablar-con-la-ia.html">Empezar por hablar con la IA</a></p></div>
+<nav class="laminas" aria-label="Índice de la guía">{filas}</nav></main>''', "es-portada")
+
+
+def articulo(ap, clave, nombre):
+    md = leer(f"contenido/{clave}.md")
+    entrada, _, resto = md.partition("\n## ")
+    partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
+    cuerpo = conversacion().join(partes) if len(partes) > 1 else partes[0]
+    titulos = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
+    pagina(f"{clave}.html", nombre, re.sub(r"\s+", " ", entrada).strip(), f'''<div class="ancho libro s-{ap["id"]}">
+<nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div>{lenguetas("", clave)}</div></details></nav>
+<main id="contenido"><div class="cabeza">{dibujo(ap["id"])}<div><h1>{e(nombre)}</h1><div class="entrada">{pandoc(entrada)}</div></div></div>
+<nav class="aqui" aria-label="Apartados de esta página"><ul>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in titulos if i != "referencias")}</ul></nav>
+<article>{cuerpo}</article></main></div>''')
+
+
+portada()
+for a in INDICE:
+    for p, n in a["paginas"]:
+        if hecha(p): articulo(a, p, n)

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "empezar",
+  "nombre": "Empezar",
+  "paginas": [
+   [
+    "que-es-la-ia",
+    "Qué es la IA y qué no hace bien"
+   ],
+   [
+    "hablar-con-la-ia",
+    "Hablar con la IA"
+   ]
+  ]
+ },
+ {
+  "id": "preparar",
+  "nombre": "Preparar clases",
+  "paginas": [
+   [
+    "situaciones-y-proyectos",
+    "Situaciones de aprendizaje y proyectos"
+   ],
+   [
+    "actividades-y-materiales",
+    "Actividades y materiales"
+   ],
+   [
+    "diversidad-y-dua",
+    "Diversidad y DUA"
+   ],
+   [
+    "evaluacion",
+    "Evaluación"
+   ]
+  ]
+ },
+ {
+  "id": "alumnado",
+  "nombre": "Con el alumnado",
+  "paginas": [
+   [
+    "ia-en-clase",
+    "Llevar la IA a clase"
+   ],
+   [
+    "pensamiento-critico",
+    "Pensamiento crítico y errores de la IA"
+   ],
+   [
+    "actividades-con-ia",
+    "Actividades para el aula"
+   ],
+   [
+    "autoria-y-plagio",
+    "Autoría y plagio"
+   ]
+  ]
+ },
+ {
+  "id": "responsable",
+  "nombre": "Uso responsable",
+  "paginas": [
+   [
+    "privacidad-y-normativa",
+    "Privacidad, edades y normativa"
+   ],
+   [
+    "etica-y-derechos",
+    "Ética y derechos de autor"
+   ]
+  ]
+ },
+ {
+  "id": "herramientas",
+  "nombre": "Herramientas",
+  "paginas": [
+   [
+    "asistentes",
+    "Comparación de asistentes"
+   ],
+   [
+    "imagen-audio-y-video",
+    "Imagen, audio y vídeo"
+   ],
+   [
+    "buscar-y-documentos",
+    "Buscar información y trabajar con documentos"
+   ],
+   [
+    "asistentes-propios",
+    "Asistentes propios y vibe coding"
+   ],
+   [
+    "software-libre",
+    "Software libre"
+   ]
+  ]
+ },
+ {
+  "id": "guia",
+  "nombre": "Sobre la guía",
+  "paginas": [
+   [
+    "novedades",
+    "Novedades"
+   ],
+   [
+    "creditos",
+    "Créditos y mantenimiento"
+   ]
+  ]
+ }
+]

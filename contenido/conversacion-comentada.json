@@ -1,0 +1,57 @@
+{
+ "origen": "Conversación mantenida con Claude Sonnet 5.6 el 28 de diciembre de 2026 para esta guía, a partir de un ejemplo de la edición original. Los fragmentos omitidos se indican con […].",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Soy docente de Biología en 1.º de Bachillerato. Acabo de explicar el diseño experimental y quiero una actividad de una hora para el aula, sin laboratorio. Son 20, en grupos de 4, con un ordenador por grupo. Les cuesta sobre todo una cosa: cuando diseñan un experimento cambian dos variables a la vez y no se dan cuenta. Dame tres ideas breves, sin desarrollarlas todavía, y pregúntame lo que necesites saber.",
+   "nota": [
+    "Explica la situación.",
+    "Indica el grupo, el tiempo y los medios, y sobre todo la dificultad concreta. Pide ideas breves para elegir antes de desarrollar ninguna."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "1. **El abogado del diablo.** Cada grupo diseña un experimento sobre una pregunta dada y lo pasa a otro grupo, que busca una explicación alternativa para el resultado esperado. […]\n\n2. **Laboratorio simulado con presupuesto.** […]\n\n3. **El caso del estudio fallido.** Reciben informes breves de experimentos con conclusiones convincentes pero con variables confundidas […].\n\nPara desarrollar la que elijas, necesito saber: […] ¿Qué pesa más? ¿Que detecten el error en diseños ajenos o que lo eviten en los suyos? […]"
+  },
+  {
+   "de": "docente",
+   "texto": "La tercera, porque quiero que primero lo vean en experimentos de otros. Pero la idea de que otro grupo busque el fallo me gusta: ¿se pueden juntar las dos en una hora? Nada de simulador. No la voy a evaluar. De momento dame solo el reparto del tiempo y un caso de ejemplo, para ver si el nivel es el adecuado.",
+   "nota": [
+    "Elige y combina.",
+    "Descarta una idea, une otras dos y pide solo una muestra. Así comprueba el nivel sin tener que leer una actividad entera."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Sí, encajan bien: cada grupo corrige un experimento ajeno y después otro grupo busca fallos en esa corrección. […]\n\n**Caso de ejemplo: las judías de Lucía**\n\n> Lucía quiere saber si un abono líquido hace crecer más las plantas de judía. Planta 20 semillas iguales en macetas iguales con la misma tierra. Coloca 10 en la repisa de la ventana y, cada lunes, les añade 50 mL de abono disuelto en agua. Las otras 10 las pone en una estantería al fondo del aula. Riega las 20 macetas con 100 mL de agua los lunes y los jueves. A las tres semanas, las plantas abonadas miden de media 18 cm y las otras, 11 cm. Lucía concluye que el abono hace crecer más las judías.\n\n[…] **Fallo evidente:** la ubicación, que cambia la luz y quizá la temperatura. **Fallo menos evidente:** las plantas abonadas reciben 50 mL más de líquido cada semana. […]",
+   "figura": [
+    "judias",
+    "El experimento de Lucía. Las plantas con abono están junto a la ventana y las demás, al fondo del aula, por lo que no se puede saber si han crecido más por el abono, por la luz o por el agua añadida."
+   ]
+  },
+  {
+   "de": "docente",
+   "texto": "El caso de Lucía me sirve tal cual: el fallo de la ventana les dará confianza y el del agua les hará pensar. El reparto del tiempo no me convence. Entre que entran y se sientan, me quedan 50 minutos, y cinco grupos no ponen nada en común en 15. ¿Qué quitarías? Y dime con franqueza si juntar las dos actividades ha sido mala idea.",
+   "nota": [
+    "No acepta la propuesta tal como está.",
+    "Dice qué le sirve y qué no, con el motivo. Después pide una opinión sincera sobre su propia idea."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Quitaría los **cinco casos distintos** y **el turno de cada grupo** en la puesta en común. Todos trabajan con las judías de Lucía y lo que intercambian son los rediseños. […]\n\nJuntar las dos actividades no me parece mala idea, pero como te la planteé, con cinco casos, estaba demasiado cargada: cada grupo tenía que entender un segundo caso al revisar, y en la puesta en común nadie conocía los de los demás. […]"
+  },
+  {
+   "de": "docente",
+   "texto": "Así sí. Escribe la hoja que repartiré a cada grupo: el caso de Lucía, la pregunta y el espacio para el rediseño con quién, dónde, cuándo y cuánto. Que quepa en una cara y sin pistas sobre los fallos. Y aparte, dime qué debería comprobar yo antes de llevarla a clase.",
+   "nota": [
+    "Encarga el material al final.",
+    "La hoja se pide cuando la actividad ya está decidida. También pregunta qué debe comprobar antes de utilizarla."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "[…] **Antes de llevarla a clase, comprueba:**\n\n- **Que cabe en una cara** […].\n- **Qué otras objeciones vas a aceptar.** El texto no dice cómo se reparten las semillas, quién mide ni cómo se mide la altura. Son críticas válidas, aunque no sean los dos fallos previstos. […]"
+  }
+ ]
+}

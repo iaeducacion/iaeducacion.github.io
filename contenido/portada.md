@@ -1,0 +1,1 @@
+Cómo preparar clases con inteligencia artificial, cómo utilizarla con el alumnado y qué precauciones conviene tener. Está pensada para el profesorado de primaria y secundaria, también para las personas que todavía no la han usado.
