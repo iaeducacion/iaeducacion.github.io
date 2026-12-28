@@ -1,6 +1,24 @@
 {
  "novedades": [
   {
+   "version": "1.5",
+   "fecha": "2026-12-28",
+   "cambios": [
+    {
+     "pagina": "voz-y-camara",
+     "texto": "página nueva sobre las conversaciones habladas y el uso de la cámara, con los pasos para empezar, ejemplos por materias y una sesión de lengua extranjera en la que el alumnado participa sin cuentas privadas."
+    },
+    {
+     "pagina": "privacidad-y-normativa",
+     "texto": "se añaden las condiciones de Cataluña sobre la edad, la autorización y las herramientas que se pueden utilizar, como ejemplo de normas autonómicas."
+    },
+    {
+     "pagina": "actividades-con-ia",
+     "texto": "Una sesión de tutoría de 50 minutos, sin pantallas, sobre los chatbots que se usan como amigos o confidentes, con los servicios de ayuda y un mensaje para las familias."
+    }
+   ]
+  },
+  {
    "version": "1.4",
    "fecha": "2026-12-28",
    "cambios": [

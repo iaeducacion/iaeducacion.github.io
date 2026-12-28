@@ -394,6 +394,110 @@
    "dato": "Cómo se comentan otros archivos en Google Drive",
    "url": "https://support.google.com/drive/answer/7650301?hl=es",
    "cita": "los comentarios solo estarán disponibles en Google Drive"
+  },
+  {
+   "paginas": [
+    "privacidad-y-normativa"
+   ],
+   "dato": "Edad y autorización para la IA generativa en Cataluña",
+   "url": "https://web.gencat.cat/ca/inici/actualitat/aquest-curs-al-dia/digitalitzacio-responsable/us-intel-ligencia-artificial",
+   "cita": "Entre els 14 i els 18 anys cal una autorització per utilitzar-les"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Validación de Gemini for Education en Cataluña",
+   "url": "https://projectes.xtec.cat/ia/competencia-digital-docent-intelligencia-artificial/d1-comprensio-us-segur-ia/d1-etapa-basica/1-a-3-2-utilitza-eines-dia-segures-validades-per-la-institucio-educativa-de-referencia/",
+   "cita": "en procés (data prevista gener de 2027)"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Valoración en Cataluña de la versión personal gratuita de ChatGPT",
+   "url": "https://projectes.xtec.cat/ia/competencia-digital-docent-intelligencia-artificial/d1-comprensio-us-segur-ia/d1-etapa-basica/1-a-3-2-utilitza-eines-dia-segures-validades-per-la-institucio-educativa-de-referencia/",
+   "cita": "molt probable que no superin una AIPD"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Gemini Live en cuentas educativas de menores de 18 años",
+   "url": "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=es",
+   "cita": "Funciones disponibles para usuarios menores de 18 años"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Cámara y pantalla de Gemini Live, gratuitas",
+   "url": "https://blog.google/products/gemini/gemini-app-updates-io-2025/",
+   "cita": "is now free on Android and iOS for everyone"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Voz de ChatGPT",
+   "url": "https://help.openai.com/es-es/articles/20001274-chatgpt-voice",
+   "cita": "Free y Go solo admiten audio"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Borrado de los clips de voz de ChatGPT",
+   "url": "https://help.openai.com/es-es/articles/20001274-chatgpt-voice",
+   "cita": "también eliminamos los clips de audio y vídeo asociados en un plazo de 30 días"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Pantalla compartida en Gemini Live",
+   "url": "https://support.google.com/gemini/answer/15274899?hl=es",
+   "cita": "tienes que activar las notificaciones de Gemini Live en tu dispositivo"
+  },
+  {
+   "paginas": [
+    "voz-y-camara"
+   ],
+   "dato": "Conservación de las conversaciones de Gemini con el historial desactivado",
+   "url": "https://support.google.com/gemini/answer/13594961?hl=es",
+   "cita": "las conversaciones futuras se seguirán guardando durante unos 2 meses"
+  },
+  {
+   "paginas": [
+    "actividades-con-ia"
+   ],
+   "dato": "Número del Teléfono ANAR",
+   "url": "https://www.anar.org/actualidad/noticias/fundacion-anar-ofrece-el-telefono-de-ayuda-a-ninos-as-y-adolescentes-116-111-y-900-20-20-10-en-la-dificil-situacion-que-esta-viviendo-la-comunitat-valenciana/",
+   "cita": "Teléfono de Ayuda a Niños/as y Adolescentes, 116 111 y 900 20 20 10"
+  },
+  {
+   "paginas": [
+    "actividades-con-ia"
+   ],
+   "dato": "El 017 es gratuito y confidencial",
+   "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
+   "cita": "servicio nacional, gratuito, confidencial y personalizado"
+  },
+  {
+   "paginas": [
+    "actividades-con-ia"
+   ],
+   "dato": "Horario del 017",
+   "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
+   "cita": "de 8 de la mañana a 11 de la noche, los 365 días del año"
+  },
+  {
+   "paginas": [
+    "actividades-con-ia"
+   ],
+   "dato": "Horario del 024",
+   "url": "https://www.sanidad.gob.es/linea024/home.htm",
+   "cita": "gratuito, confidencial y disponible las 24 horas del día, los 365 días del año"
   }
  ]
 }

@@ -31,6 +31,8 @@ La primera respuesta es un borrador. OpenAI, la empresa de ChatGPT, también rec
 
 Pedir los inconvenientes es especialmente útil, porque los asistentes tienden a dar la razón a la persona con la que hablan, como se comprobó en 2023 en un estudio con cinco de ellos ([Sharma et al., 2023](https://arxiv.org/abs/2310.13548)). Cuando la conversación cambia de tema o se ha enredado, es preferible empezar otra, ya que los mensajes anteriores influyen en las respuestas.
 
+También se puede [conversar por voz y con la cámara](voz-y-camara.html), con algunas precauciones.
+
 ## Datos que no deben escribirse
 
 En la conversación no se escriben nombres, calificaciones, informes ni ningún otro dato que permita identificar al alumnado. La guía del Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF) advierte de que «cualquier detalle compartido puede ser almacenado, tratado o reutilizado según las condiciones del servicio» ([INTEF, 2026, p. 10](https://www.libreria.educacion.gob.es/libro/guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo_187146/)). Para adaptar una actividad basta con describir la dificultad: «una parte del grupo lee con lentitud».

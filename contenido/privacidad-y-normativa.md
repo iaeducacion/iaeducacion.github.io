@@ -37,6 +37,8 @@ En España, una persona puede autorizar el tratamiento de sus datos a partir de 
 
 Cumplir la edad no basta para utilizar el servicio en clase, porque también se necesita la autorización del centro. La AEPD añade que no deberían exigirse tareas que obliguen a crear cuentas personales en servicios externos ([AEPD, 2026, p. 87](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)).
 
+Las comunidades autónomas pueden fijar además sus propias condiciones. En Cataluña, por ejemplo, los centros no permiten que los menores de 14 años utilicen por su cuenta la IA generativa de propósito general. Entre los 14 y los 18 años se necesita una autorización ([Generalitat de Catalunya, s. f.](https://web.gencat.cat/ca/inici/actualitat/aquest-curs-al-dia/digitalitzacio-responsable/us-intel-ligencia-artificial)). Las orientaciones de 2026 recomiendan que el centro la pida a la familia o a los tutores ([Mira, 2026](https://naciodigital.cat/societat/educacio-concreta-la-resposta-a-la-ia-a-les-aules-orientacions-pels-alumnes-i-autoritzacio-de-les-families.html)). Las normas de protección de datos de los centros piden también el uso exclusivo de herramientas autorizadas, lo que descarta que el alumnado entre con cuentas privadas en otros servicios ([Departament d'Educació i Formació Professional, 2026, p. 52](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/GEST_Proteccio_dades.pdf)).
+
 ## Entrenamiento con las conversaciones
 
 Muchos servicios utilizan las conversaciones de las cuentas personales para mejorar sus modelos. Se puede desactivar en los ajustes de privacidad o de control de datos. Existen también conversaciones temporales, que no quedan en el historial. Desactivar estas opciones reduce el riesgo, pero no permite escribir datos del alumnado.
@@ -71,6 +73,10 @@ Esta página resume la normativa y no sustituye las instrucciones de cada Admini
 ::: referencias
 Agencia Española de Protección de Datos. (2026). *Guía sobre protección de datos personales en el ámbito educativo*. <https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf>
 
+Departament d'Educació i Formació Professional. (2026). *Protecció de dades personals*. Documents per a l'organització i la gestió dels centres. Generalitat de Catalunya. <https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/GEST_Proteccio_dades.pdf>
+
+Generalitat de Catalunya. (s. f.). *L'ús de la intel·ligència artificial*. <https://web.gencat.cat/ca/inici/actualitat/aquest-curs-al-dia/digitalitzacio-responsable/us-intel-ligencia-artificial>
+
 Google. (2026a). *Usar las aplicaciones de Gemini con una cuenta de trabajo o de centro educativo*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/14620100?hl=es&co=DASHER._Family%3DEducation>
 
 Google. (2026b). *Centro de Privacidad de las Aplicaciones de Gemini*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/13594961?hl=es>
@@ -78,6 +84,8 @@ Google. (2026b). *Centro de Privacidad de las Aplicaciones de Gemini*. Ayuda de 
 Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. *Boletín Oficial del Estado*, 294. <https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673>
 
 Ministerio para la Transformación Digital y de la Función Pública. (2026). *Mañana entra en vigor la prohibición europea de generar deepfakes sexuales y pornografía infantil con inteligencia artificial*. <https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/12/manana-entra-en-vigor-la-prohibicion-europea-de-generar-deepfake>
+
+Mira, G. (2026, 10 de diciembre). *Educació concreta la resposta a la IA a les aules: orientacions pels alumnes i autorització de les famílies*. Nació Digital. <https://naciodigital.cat/societat/educacio-concreta-la-resposta-a-la-ia-a-les-aules-orientacions-pels-alumnes-i-autoritzacio-de-les-families.html>
 
 Reglamento (UE) 2024/1689, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial. Texto consolidado de 27 de julio de 2026. <https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727>
 :::

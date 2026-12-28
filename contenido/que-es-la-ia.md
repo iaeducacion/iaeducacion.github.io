@@ -36,7 +36,7 @@ Otra característica es que la misma pregunta puede recibir respuestas distintas
 
 ## Una conversación no es una persona
 
-Los asistentes escriben con amabilidad y en primera persona, lo que puede hacer pensar que comprenden o sienten. Conviene explicar al alumnado que habla con un programa. Ante un problema personal o de salud, debe acudir a una persona adulta de confianza.
+Los asistentes escriben con amabilidad y en primera persona, lo que puede hacer pensar que comprenden o sienten. Conviene explicar al alumnado que habla con un programa. Ante un problema personal o de salud, debe acudir a una persona adulta de confianza. En [Actividades para el aula](actividades-con-ia.html) hay una sesión de tutoría sobre los chatbots que se usan como amigos o confidentes.
 
 ## Vocabulario básico
 
