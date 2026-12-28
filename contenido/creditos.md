@@ -18,6 +18,8 @@ El Cedec depende del Ministerio de Educación, Formación Profesional y Deportes
 
 La guía es obra de [Juan José de Haro](https://jjdeharo.github.io/), autor también de la original. Esta versión se ha elaborado con Claude, de Anthropic, que ha buscado las fuentes, ha redactado los textos y ha creado los dibujos y el programa que genera la web. El uso de la IA corresponde al [nivel 4 del MIAE](https://jjdeharo.github.io/miae/?nivel=4), cocreación.
 
+Juan José de Haro ha decidido el enfoque, la estructura y qué se retiraba de la guía original, ha aprobado el estilo a partir de unas páginas de muestra y ha comprobado la portada. Los datos, las citas y los enlaces los ha comprobado la IA con las fuentes enlazadas en cada página.
+
 Las conversaciones de ejemplo son reales y se reproducen sin retoques. En cada una se indica qué modelo escribió los mensajes.
 
 ## Mantenimiento

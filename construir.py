@@ -7,6 +7,8 @@ from pathlib import Path
 RAIZ = Path(__file__).parent
 TITULO, LEMA = "Inteligencia artificial en educación", "Guía práctica para el profesorado"
 ORIGINAL = "https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/"
+# Resultado de la evaluación VCER: solo se cambia, con su texto en el pie, al repetir la evaluación
+VCER = "https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&p=100&f=2026-12&v=1.0&t=Inteligencia%20artificial%20en%20educaci%C3%B3n&u=https%3A%2F%2Fiaeducacion.github.io%2F"
 INDICE = json.loads((RAIZ / "datos/indice.json").read_text(encoding="utf-8"))
 FUENTES = json.loads((RAIZ / "datos/fuentes.json").read_text(encoding="utf-8"))
 NOVEDADES = json.loads((RAIZ / "datos/novedades.json").read_text(encoding="utf-8"))["novedades"]
@@ -116,7 +118,7 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 {cuerpo}
 <footer><div class="ancho">
 <p>Adaptación actualizada de <a target="_blank" rel="noopener" href="{ORIGINAL}">«Inteligencia artificial en educación»</a>, de Juan José de Haro, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
-<p>© 2026 <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>. <a href="novedades.html">Versión {NOVEDADES[0]["version"]}, {fecha(NOVEDADES[0]["fecha"])}</a>.</p>
+<p>© 2026 <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>. <a target="_blank" rel="noopener" href="{e(VCER)}">Evaluación VCER de la versión 1.0: Recomendable (100 %), diciembre de 2026</a>. <a href="novedades.html">Versión {NOVEDADES[0]["version"]}, {fecha(NOVEDADES[0]["fecha"])}</a>.</p>
 </div></footer>
 </body></html>
 ''', encoding="utf-8")
