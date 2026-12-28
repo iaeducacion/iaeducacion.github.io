@@ -104,6 +104,11 @@ figure { margin: .4rem 0; } figcaption { color: var(--suave); margin-top: .5rem;
 article > blockquote { max-width: 66ch; margin: 1.1rem 0; padding: .8rem 1.3rem; background: var(--t); border-radius: 4px 14px 14px 14px; } article > blockquote > :first-child { margin-top: 0; } article > blockquote > :last-child { margin-bottom: 0; }
 .suelta { max-width: 44rem; margin: 1.6rem 0; } .suelta.alta { max-width: 30rem; }
 .origen { color: var(--suave); }
+.interactivo { container-type: inline-size; max-width: 44rem; margin: 1.6rem 0; } .interactivo iframe { display: block; width: 100%; height: calc(var(--h0) + 6px); border: 2px solid var(--c); border-radius: 8px; background: #fff; color-scheme: light; }
+@container (min-width: 350px) { .interactivo iframe { height: calc(var(--h1) + 6px); } } @container (min-width: 420px) { .interactivo iframe { height: calc(var(--h2) + 6px); } } @container (min-width: 600px) { .interactivo iframe { height: calc(var(--h3) + 6px); } }
+.hacer { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .5rem 0 0; font-weight: 650; }
+.interactivo blockquote { margin: .4rem 0 .8rem; padding: .6rem 1.1rem; background: var(--t); border-radius: 4px 14px 14px 14px; } article pre { max-height: 26rem; overflow: auto; margin: .6rem 0; padding: .9rem 1rem; background: var(--suelo); border: 1px solid var(--raya); border-radius: 6px; font-size: .88rem; line-height: 1.45; tab-size: 2; }
+.copiar { font: inherit; font-weight: 650; padding: .4rem .9rem; border: 1px solid var(--c); border-radius: 5px; background: transparent; color: var(--c); cursor: pointer; } .copiar:hover { background: var(--c); color: var(--sobre); }
 .entera > summary { cursor: pointer; font-weight: 650; padding: .6rem 0; width: fit-content; } .entera > summary:hover { color: var(--c); }
 @media (min-width: 48rem) {
   .turno { grid-template-columns: minmax(0, 1fr) 15.5rem; align-items: start; }

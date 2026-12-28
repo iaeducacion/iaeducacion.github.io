@@ -143,6 +143,18 @@ def figura(nombre, pie):
     return f'<figure class="suelta{" alta" if alta else ""}" data-dibujo="{nombre}">{dibujo(nombre)}<figcaption>{e(pie)}</figcaption></figure>'
 
 
+def interactivo(nombre, pie):
+    """Un ejemplo que funciona, tal como lo devolvió la IA (ADR 3). Va en un recuadro aislado: no puede leer ni cambiar la página.
+    Cada alto es el medido para un tramo de anchos: hasta 350 píxeles, hasta 420, hasta 600 y más."""
+    f = f"recursos/interactivos/{nombre}.html"; x = json.loads(leer(f"recursos/interactivos/{nombre}.json")); n = len(x["prompts"]); v = f"{f}?v={huella(f)}"
+    hecho = f'Lo ha hecho {e(x["modelo"])} el {fecha(x["fecha"])}' + (" con el prompt que se muestra debajo." if n == 1 else f", en {n} mensajes que se muestran debajo.")
+    pide = "".join(f'<blockquote>{pandoc(p, True)}</blockquote>' for p in x["prompts"])
+    return (f'<figure class="interactivo" data-interactivo="{nombre}"><iframe src="{v}" title="{e(pie)}" sandbox="allow-scripts" loading="lazy" style="{";".join(f"--h{i}:{h}px" for i, h in enumerate(x["altos"]))}"></iframe>'
+            f'<figcaption>{e(pie)} {hecho}</figcaption><p class="hacer"><a href="{f}" target="_blank" rel="noopener">Abrir en grande</a><a href="{f}" download="{nombre}.html">Descargar</a></p>'
+            f'<details class="entera"><summary>{"Prompt completo" if n == 1 else "Todos los mensajes"}</summary>{pide}</details>'
+            f'<details class="entera"><summary>Código completo</summary><button type="button" class="copiar">Copiar el código</button><pre tabindex="0"><code>{e(leer(f))}</code></pre></details></figure>')
+
+
 def siguiente(clave):
     hechas = [(p, n) for a in INDICE for p, n in a["paginas"] if hecha(p)]
     k = [p for p, _ in hechas].index(clave) + 1
@@ -162,6 +174,7 @@ NOMBRES = {p: n for a in INDICE for p, n in a["paginas"]}
 
 
 def limpio(h):
+    h = re.sub(r'<figure class="interactivo".*?<figcaption>(.*?)</figcaption>.*?</figure>', r" \1 ", h, flags=re.S)
     h = re.sub(r"<svg.*?</svg>|<details class=\"entera\">.*</details>|<span class=\"voz\">.*?</span>", " ", h, flags=re.S)
     h = re.sub(r"</t[dh]>(?=\s*<t[dh])", " · ", h); h = re.sub(r"(?<![.:;!?])</(tr|li)>", ". ", h)
     return re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"</?(a|em|strong|code|b)\b[^>]*>", "", h))))).strip()
@@ -186,6 +199,7 @@ def articulo(ap, clave, nombre):
     partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
     cuerpo = conversacion(clave).join(partes) if len(partes) > 1 else partes[0]
     cuerpo = re.sub(r"<p>\{\{figura:([a-z]+)\|(.*?)\}\}</p>", lambda m: figura(m.group(1), html.unescape(m.group(2))), cuerpo)
+    cuerpo = re.sub(r"<p>\{\{interactivo:([a-z]+)\|(.*?)\}\}</p>", lambda m: interactivo(m.group(1), html.unescape(m.group(2))), cuerpo)
     indexar(ap, clave, nombre, pandoc(entrada), cuerpo)
     titulos = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
     pagina(f"{clave}.html", nombre, re.sub(r"\s+", " ", entrada).strip(), f'''<div class="ancho libro s-{ap["id"]}">

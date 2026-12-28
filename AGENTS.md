@@ -12,6 +12,7 @@
 - **Evaluación VCER**: la mención del pie es de la versión que nombra; no se actualiza sin repetir la evaluación. En los créditos, lo que ha comprobado Juan José de Haro solo se cambia cuando él lo diga.
 - **Sin biblioteca de prompts**: se enseña a conversar. Los ejemplos son conversaciones que han tenido lugar, con el modelo y la fecha; se abrevian con «[…]», no se retocan, y la completa queda en la página. Cada una tiene dos archivos: `PÁGINA.conversacion.json` (completa) y `PÁGINA.comentada.json` (fragmentos y notas); `construir.py` se detiene si un fragmento no es literal. No se enlazan conversaciones compartidas en un chat, porque caducan.
 - **Dibujo suelto en una página**: `{{figura:nombre|Pie.}}` en un párrafo propio.
+- **Ejemplo que se mueve** (ADR 3): `{{interactivo:nombre|Pie.}}`, con `nombre.html` y `nombre.json` en `recursos/interactivos/`. Es lo que devolvió la IA y no se retoca. Los ejemplos que se pueda se muestran completos, sobre todo los de insertar código (criterio de Juan José de Haro).
 - **Datos del alumnado**: ningún ejemplo invita a dárselos a la IA ni a calificar con ella.
 - **Redacción**: impersonal, frases de unas veinte palabras, títulos que describen el contenido. Cada dato, con su fuente enlazada y en español si existe.
 - **Imágenes**: una página nueva lleva al menos un dibujo y una infografía (criterio de Juan José de Haro). Los hace el dibujante de `guia-ia` como SVG sueltos en `recursos/dibujos/`; los primeros salen de su `gen.py`.

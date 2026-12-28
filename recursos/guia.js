@@ -67,6 +67,12 @@
     // En el móvil, el índice empieza plegado; en el ordenador, siempre a la vista.
     const i = document.querySelector('.plegable'), ancha = matchMedia('(min-width: 62rem)');
     if (i) { const pon = () => i.open = ancha.matches; pon(); ancha.addEventListener('change', pon); }
+    document.querySelectorAll('.copiar').forEach(b => b.onclick = async () => {
+      const c = b.parentElement.querySelector('code'), rotulo = 'Copiar el código';
+      try { await navigator.clipboard.writeText(c.textContent); b.textContent = 'Copiado'; }
+      catch (_) { getSelection().selectAllChildren(c); b.textContent = 'Seleccionado: cópialo con Ctrl+C'; }
+      setTimeout(() => b.textContent = rotulo, 2500);
+    });
     buscador();
   });
 })();
