@@ -26,3 +26,44 @@ v+=f'<path {P} d="M390 200h228v12H390ZM390 84h228v10H390Z"/><path d="M398 94v106
 v+=maceta(440,174,46,3,0)+maceta(504,174,52,3,0)+maceta(568,174,44,3,0)
 v+=''.join(f'<path {f} d="M{x} {84-h}h{w}v{h}h-{w}Z"/>' for x,w,h,f in [(410,14,46,C),(424,18,52,P),(442,12,40,T),(454,20,48,P),(520,16,50,T),(536,13,42,C)])
 s('judias','640 250',v)
+
+# Grupos: cinco grupos de un color que se reorganizan en cinco equipos con uno de cada
+COL=['var(--c-empezar)','var(--c-preparar)','var(--c-alumnado)','var(--c-responsable)','var(--c-herramientas)']
+def persona(x,y,k): return f'<path fill="{COL[k]}" d="M{x-10} {y+22}c0-17 20-17 20 0Z"/><circle fill="{COL[k]}" cx="{x}" cy="{y}" r="7"/>'
+def corro(cx,cy,ks): return f'<circle {P} cx="{cx}" cy="{cy}" r="46"/>'+''.join(persona(cx+dx,cy+dy,k) for (dx,dy),k in zip([(0,-32),(-26,-13),(26,-13),(-14,12),(14,12)],ks))
+g='<path fill="var(--suelo)" stroke="none" d="M0 0h640v270H0Z"/>'
+for i in range(5): g+=corro(72+124*i,62,[i]*5)+corro(72+124*i,208,range(5))
+g+=''.join(f'<path stroke-width="3" d="M{x} 118v28m-8-9 8 10 8-10"/>' for x in (196,320,444))
+s('grupos','640 270',g)
+
+# Fracciones: arriba, sumar 1; abajo, multiplicar
+def frac(x,y,n,d,w=22,h=16): return f'<g fill="var(--l)" stroke="none" font-family="Atkinson, sans-serif" font-weight="700" font-size="19" text-anchor="middle"><text x="{x}" y="{y-5}">{n}</text><text x="{x}" y="{y+18}">{d}</text></g><path d="M{x-11} {y}h22"/>'
+def barra(x,y,n,d,W,c): return f'<rect {P} x="{x}" y="{y}" width="{W}" height="24"/><rect fill="{c}" x="{x}" y="{y}" width="{W*n/d:.1f}" height="24"/>'+''.join(f'<path stroke-width="1.500" d="M{x+W*i/d:.1f} {y}v24"/>' for i in range(1,d))
+f='<path fill="var(--suelo)" stroke="none" d="M0 0h640v420H0Z"/>'
+for i,(n,d) in enumerate([(1,2),(2,3),(3,4),(4,5),(5,6)]): f+=frac(48,38+48*i,n,d)+barra(90,26+48*i,n,d,520,C[6:-1])
+for i,(n,d) in enumerate([(1,2),(2,4),(3,6)]): f+=frac(48,294+48*i,n,d)+barra(90,282+48*i,n,d,520,'var(--c-alumnado)')
+f+='<path stroke-dasharray="3 7" d="M24 254h592"/>'
+s('fracciones','640 420',f)
+
+# Planta: entra agua y dióxido de carbono; sale oxígeno
+def flecha(x1,y1,x2,y2,c):
+    import math
+    a=math.atan2(y2-y1,x2-x1); p=lambda t:f'{x2-15*math.cos(a+t):.0f} {y2-15*math.sin(a+t):.0f}'
+    return f'<path stroke="{c}" stroke-width="6" d="M{x1} {y1}L{x2} {y2}M{p(.55)}L{x2} {y2}L{p(-.55)}"/>'
+def hoja(x,y,k,t=1): return f'<path fill="var(--hoja)" stroke="var(--verde)" d="M{x} {y}c{20*k*t:.0f}-{42*t:.0f} {74*k*t:.0f}-{46*t:.0f} {104*k*t:.0f}-{24*t:.0f}c{-14*k*t:.0f} {34*t:.0f} {-62*k*t:.0f} {46*t:.0f} {-104*k*t:.0f} {24*t:.0f}Z"/><path stroke="var(--verde)" d="M{x} {y}q{42*k*t:.0f}-{26*t:.0f} {80*k*t:.0f}-{22*t:.0f}"/>'
+l='<path fill="var(--cielo)" stroke="none" d="M0 0h640v232H0Z"/><path fill="var(--barro)" stroke="none" d="M0 232h640v88H0Z"/><path d="M0 232h640"/>'
+l+='<circle fill="var(--sol)" cx="78" cy="62" r="30"/>'+''.join(f'<path stroke="var(--sol)" stroke-width="5" d="M{a} {b}l{c} {d}"/>' for a,b,c,d in [(118,76,30,11),(110,92,24,20),(94,103,12,28)])
+l+='<path stroke="var(--verde)" stroke-width="7" d="M320 234C316 180 326 120 320 56"/>'+hoja(319,196,1)+hoja(319,168,-1)+hoja(321,118,1,.8)+hoja(321,96,-1,.7)+hoja(320,62,1,.45)+hoja(320,62,-1,.45)
+l+='<path stroke="var(--p)" stroke-width="4" d="M320 234v62M320 246c-14 16-32 18-52 34M320 250c14 14 34 18 54 32M320 268c-8 10-16 14-22 26M320 268c8 10 16 14 24 24"/>'
+l+=flecha(196,292,250,284,'var(--azul)')+flecha(444,292,390,284,'var(--azul)')+flecha(112,196,200,172,'var(--azul)')+flecha(436,160,530,112,'var(--naranja)')
+s('planta','640 320',l)
+
+# Rúbrica: tres partes del texto llevan a su casilla
+r='<path fill="var(--suelo)" stroke="none" d="M0 0h640v250H0Z"/>'+f'<path {P} d="M40 22h200l26 26v184H40Z"/><path {T} d="M240 22v26h26Z"/>'
+M=[(62,'var(--c-empezar)',0),(122,'var(--c-preparar)',2),(182,'var(--c-alumnado)',1)]
+for y,c,k in M:
+    r+=f'<rect fill="{c}" stroke="none" opacity=".3" x="56" y="{y-8}" width="150" height="17" rx="3"/>'+lin(62,y,[138,170,120],13)
+    r+=f'<path stroke="{c}" stroke-width="3" stroke-dasharray="2 7" d="M212 {y}H372"/>'
+    r+=''.join(f'<rect fill="{c if i==k else "var(--p)"}" x="{384+74*i}" y="{y-18}" width="64" height="40" rx="4"/>' for i in range(3))
+    r+=f'<path stroke="var(--p)" stroke-width="5" d="m{404+74*k} {y+3} 8 8 15-18"/>'
+s('rubrica','640 250',r)

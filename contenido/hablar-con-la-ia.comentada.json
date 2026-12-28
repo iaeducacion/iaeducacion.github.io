@@ -1,5 +1,5 @@
 {
- "origen": "Conversación mantenida con Claude Sonnet 5.6 el 28 de diciembre de 2026 para esta guía, a partir de un ejemplo de la edición original. Los fragmentos omitidos se indican con […].",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes de la docente los escribió Claude Opus 5.6, a partir de ejemplos de la edición original. Los fragmentos omitidos se indican con […].",
  "mensajes": [
   {
    "de": "docente",
@@ -11,7 +11,7 @@
   },
   {
    "de": "ia",
-   "texto": "1. **El abogado del diablo.** Cada grupo diseña un experimento sobre una pregunta dada y lo pasa a otro grupo, que busca una explicación alternativa para el resultado esperado. […]\n\n2. **Laboratorio simulado con presupuesto.** […]\n\n3. **El caso del estudio fallido.** Reciben informes breves de experimentos con conclusiones convincentes pero con variables confundidas […].\n\nPara desarrollar la que elijas, necesito saber: […] ¿Qué pesa más? ¿Que detecten el error en diseños ajenos o que lo eviten en los suyos? […]"
+   "texto": "1. **El abogado del diablo.** Cada grupo diseña un experimento sobre una pregunta dada y lo pasa a otro grupo, que busca una explicación alternativa para el resultado esperado. […]\n\n2. **Laboratorio simulado con presupuesto.** […]\n\n3. **El caso del estudio fallido.** Reciben informes breves de experimentos con conclusiones convincentes pero con variables confundidas […].\n\nPara desarrollar la que elijas, necesito saber:\n\n- **¿Qué pesa más?** ¿Que detecten el error en diseños ajenos o que lo eviten en los suyos?\n\n[…]"
   },
   {
    "de": "docente",
@@ -23,7 +23,7 @@
   },
   {
    "de": "ia",
-   "texto": "Sí, encajan bien: cada grupo corrige un experimento ajeno y después otro grupo busca fallos en esa corrección. […]\n\n**Caso de ejemplo: las judías de Lucía**\n\n> Lucía quiere saber si un abono líquido hace crecer más las plantas de judía. Planta 20 semillas iguales en macetas iguales con la misma tierra. Coloca 10 en la repisa de la ventana y, cada lunes, les añade 50 mL de abono disuelto en agua. Las otras 10 las pone en una estantería al fondo del aula. Riega las 20 macetas con 100 mL de agua los lunes y los jueves. A las tres semanas, las plantas abonadas miden de media 18 cm y las otras, 11 cm. Lucía concluye que el abono hace crecer más las judías.\n\n[…] **Fallo evidente:** la ubicación, que cambia la luz y quizá la temperatura. **Fallo menos evidente:** las plantas abonadas reciben 50 mL más de líquido cada semana. […]",
+   "texto": "Sí, encajan bien: cada grupo corrige un experimento ajeno y después otro grupo busca fallos en esa corrección. […]\n\n**Caso de ejemplo: las judías de Lucía**\n\n> Lucía quiere saber si un abono líquido hace crecer más las plantas de judía. Planta 20 semillas iguales en macetas iguales con la misma tierra. Coloca 10 en la repisa de la ventana y, cada lunes, les añade 50 mL de abono disuelto en agua. Las otras 10 las pone en una estantería al fondo del aula. Riega las 20 macetas con 100 mL de agua los lunes y los jueves. A las tres semanas, las plantas abonadas miden de media 18 cm y las otras, 11 cm. Lucía concluye que el abono hace crecer más las judías.\n\n[…]\n\n- **Fallo evidente:** la ubicación, que cambia la luz y quizá la temperatura.\n- **Fallo menos evidente:** las plantas abonadas reciben 50 mL más de líquido cada semana. […]",
    "figura": [
     "judias",
     "El experimento de Lucía. Las plantas con abono están junto a la ventana y las demás, al fondo del aula, por lo que no se puede saber si han crecido más por el abono, por la luz o por el agua añadida."

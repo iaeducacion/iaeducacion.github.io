@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es" class="">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación | Inteligencia artificial en educación</title><meta name="description" content="La IA puede ayudar a preparar rúbricas, preguntas y ejemplos para practicar. En esta guía no se propone para calificar ni para corregir los trabajos del alumnado.">
+<link rel="icon" href="recursos/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="recursos/estilos.css?v=2eb1f16c">
+<script src="recursos/guia.js?v=bfe20c7d"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header><div class="ancho"><a class="sitio" href="index.html"><img src="recursos/logo.svg" alt="" width="34" height="34"><span>Inteligencia artificial en educación</span></a>
+<button type="button" class="tema" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar entre tema claro y oscuro"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg></button></div></header>
+<div class="ancho libro s-preparar">
+<nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div><details class="s-empezar" name="indice"><summary>Empezar</summary><ul><li><span class="pendiente">Qué es la IA y qué no hace bien</span></li><li><a href="hablar-con-la-ia.html">Hablar con la IA</a></li></ul></details><details class="s-preparar" name="indice" open><summary>Preparar clases</summary><ul><li><a href="situaciones-y-proyectos.html">Situaciones de aprendizaje y proyectos</a></li><li><a href="actividades-y-materiales.html">Actividades y materiales</a></li><li><a href="diversidad-y-dua.html">Diversidad y DUA</a></li><li><a href="evaluacion.html" aria-current="page">Evaluación</a></li></ul></details><details class="s-alumnado" name="indice"><summary>Con el alumnado</summary><ul><li><span class="pendiente">Llevar la IA a clase</span></li><li><span class="pendiente">Pensamiento crítico y errores de la IA</span></li><li><span class="pendiente">Actividades para el aula</span></li><li><span class="pendiente">Autoría y plagio</span></li></ul></details><details class="s-responsable" name="indice"><summary>Uso responsable</summary><ul><li><span class="pendiente">Privacidad, edades y normativa</span></li><li><span class="pendiente">Ética y derechos de autor</span></li></ul></details><details class="s-herramientas" name="indice"><summary>Herramientas</summary><ul><li><span class="pendiente">Comparación de asistentes</span></li><li><span class="pendiente">Imagen, audio y vídeo</span></li><li><span class="pendiente">Buscar información y trabajar con documentos</span></li><li><span class="pendiente">Asistentes propios y vibe coding</span></li><li><span class="pendiente">Software libre</span></li></ul></details><details class="s-guia" name="indice"><summary>Sobre la guía</summary><ul><li><span class="pendiente">Novedades</span></li><li><span class="pendiente">Créditos y mantenimiento</span></li></ul></details></div></details></nav>
+<main id="contenido"><div class="cabeza"><svg class="dibujo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><g stroke="var(--l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect fill="var(--p)" x="16" y="14" width="78" height="66" rx="4"/><path fill="var(--c)" d="M16 28V18a4 4 0 0 1 4-4h70a4 4 0 0 1 4 4v10Z"/><path d="M42 28v52M68 28v52M16 45h78M16 62h78"/><path fill="var(--t2)" d="M42 45h26v17H42zM68 28h26v17H68zM16 62h26v18H20a4 4 0 0 1-4-4Z"/><path d="M30 8v11M55 8v11M80 8v11"/><path fill="var(--t2)" d="m72 74 28-36 9 7-28 36-12 5Z"/><path fill="var(--c)" d="m100 38 4-5a3 3 0 0 1 4-1l4 4a3 3 0 0 1 1 4l-4 5Z"/><path d="m72 74 9 7"/></g></svg><div><h1>Evaluación</h1><div class="entrada"><p>La IA puede ayudar a preparar rúbricas, preguntas y ejemplos para practicar. En esta guía no se propone para calificar ni para corregir los trabajos del alumnado.</p></div></div></div>
+<nav class="aqui" aria-label="Apartados de esta página"><ul><li><a href="#usos-recomendados-y-usos-que-se-evitan">Usos recomendados y usos que se evitan</a></li><li><a href="#una-rúbrica-que-se-entiende">Una rúbrica que se entiende</a></li><li><a href="#preguntas-de-examen">Preguntas de examen</a></li><li><a href="#repaso-a-partir-de-los-errores-de-la-clase">Repaso a partir de los errores de la clase</a></li></ul></nav>
+<article><h2 id="usos-recomendados-y-usos-que-se-evitan">Usos recomendados y usos que se evitan</h2>
+<div class="tabla fichas"><table>
+
+<thead>
+<tr>
+<th>Con la IA</th>
+<th>Sin la IA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-t="Con la IA">Redactar una rúbrica y ponerla a prueba con textos inventados</td>
+<td data-t="Sin la IA">Poner o proponer la nota de un trabajo</td>
+</tr>
+<tr>
+<td data-t="Con la IA">Preparar preguntas y sus soluciones</td>
+<td data-t="Sin la IA">Subir exámenes, redacciones o grabaciones del alumnado</td>
+</tr>
+<tr>
+<td data-t="Con la IA">Crear ejercicios de repaso sobre un error frecuente en la clase</td>
+<td data-t="Sin la IA">Hacer informes o perfiles de una persona</td>
+</tr>
+</tbody>
+</table></div>
+<p>El Reglamento europeo de IA incluye entre los sistemas de alto riesgo los destinados a «evaluar los resultados del aprendizaje» (<a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727">Reglamento (UE) 2024/1689, anexo III</a>). Las obligaciones de estos sistemas se aplicarán, con carácter general, desde el 2 de diciembre de 2027 (<a target="_blank" rel="noopener" href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf">AEPD, 2026, p. 85</a>).</p>
+<p>El reglamento no prohíbe evaluar con IA. La guía del Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF) contempla incluso los borradores de corrección, si se cumplen los requisitos legales (<a target="_blank" rel="noopener" href="https://www.libreria.educacion.gob.es/libro/guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo_187146/">INTEF, 2026, p. 39</a>). La Agencia Española de Protección de Datos (AEPD) exige una herramienta autorizada, una evaluación de impacto previa, información a las familias y supervisión humana (<a target="_blank" rel="noopener" href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf">AEPD, 2026, p. 85</a>). Un docente no puede reunir esas condiciones por su cuenta con un chat de uso general.</p>
+<h2 id="una-rúbrica-que-se-entiende">Una rúbrica que se entiende</h2>
+<p>En 3.º de ESO, la clase va a escribir un texto argumentativo. La primera rúbrica parece correcta, pero usa expresiones que cada persona puede interpretar a su manera.</p>
+<div class="charla"><div class="turno docente"><div class="mensaje"><span class="voz">Docente</span><p>Doy Lengua en 3.º de ESO. El alumnado va a escribir un texto argumentativo de una página sobre si el instituto debería prohibir los móviles en el recreo. Quiero una rúbrica con cuatro aspectos y tres niveles, que pueda entender el alumnado y que me sirva para explicar qué falta en cada texto. No pongas puntuación: la nota la decido yo. Dámela en una tabla, con frases cortas.</p></div><aside class="nota"><b>Explica para qué la quiere.</b> Indica el texto que se va a escribir, el tamaño de la rúbrica y a quién va dirigida. Deja claro que la nota la pone la docente.</aside></div><div class="turno ia"><div class="mensaje"><span class="voz">Claude</span><div class="tabla fichas"><table>
+
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Lo consigo</th>
+<th>Voy por buen camino</th>
+<th>Todavía me falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-t="Aspecto"><strong>Tesis</strong> (mi opinión)</td>
+<td data-t="Lo consigo">Digo claramente si estoy a favor o en contra. La mantengo hasta el final.</td>
+<td data-t="Voy por buen camino">Se entiende mi opinión, pero es poco clara o dudo en algún momento.</td>
+<td data-t="Todavía me falta">No se sabe qué opino o me contradigo.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Argumentos</strong> (mis razones)</td>
+<td data-t="Lo consigo">Doy al menos dos razones distintas y las explico con ejemplos. Respondo a una opinión contraria.</td>
+<td data-t="Voy por buen camino">Doy razones, pero alguna se repite o está poco explicada. Falta responder bien a la opinión contraria.</td>
+<td data-t="Todavía me falta">Doy una sola razón o solo opino, sin explicar por qué.</td>
+</tr>
+</tbody>
+</table></div>
+<p>[…]</p></div></div><div class="turno docente"><div class="mensaje"><span class="voz">Docente</span><p>Los aspectos me valen, pero «poco clara», «floja» o «se entiende bien» no le dicen a nadie qué tiene que cambiar, y dos profesores no pondrían lo mismo. Reescribe la rúbrica para que cada casilla se pueda comprobar señalando algo en el texto. Y añade debajo un texto inventado de unas 120 palabras, con fallos en dos aspectos, para que la clase practique con la rúbrica antes de escribir el suyo. Dime aparte cuáles son los fallos.</p></div><aside class="nota"><b>Señala las palabras vagas.</b> Cita las expresiones que no sirven y dice cómo debe ser cada casilla. El texto para practicar es inventado, sin trabajos del alumnado.</aside></div><div class="turno ia"><div class="mensaje"><span class="voz">Claude</span><div class="tabla fichas"><table>
+
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Lo consigo</th>
+<th>Voy por buen camino</th>
+<th>Todavía me falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-t="Aspecto"><strong>Tesis</strong></td>
+<td data-t="Lo consigo">La introducción dice sí o no a la prohibición. La conclusión dice lo mismo.</td>
+<td data-t="Voy por buen camino">Digo sí o no sin contradecirme, pero falta en la introducción o en la conclusión.</td>
+<td data-t="Todavía me falta">Ninguna frase dice sí o no, o hay frases que defienden lo contrario.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Argumentos</strong></td>
+<td data-t="Lo consigo">Hay dos razones distintas, cada una con un ejemplo. Hay una opinión contraria y le respondo.</td>
+<td data-t="Voy por buen camino">Hay dos razones distintas, pero falta algún ejemplo, la opinión contraria o la respuesta.</td>
+<td data-t="Todavía me falta">Hay una sola razón o ninguna. Repetirla con otras palabras no cuenta.</td>
+</tr>
+</tbody>
+</table></div>
+<p>[…]</p>
+<p><strong>Solución para el profesorado</strong></p>
+<ul>
+<li><strong>Argumentos: Todavía me falta.</strong> Solo hay una razón (el móvil impide relacionarse), repetida varias veces. Tampoco hay opinión contraria.</li>
+<li><strong>Lenguaje y corrección: Voy por buen camino.</strong> Hay tres tildes ausentes (<em>estan, Ademas, asi</em>) y dos expresiones coloquiales (<em>pasa un montón de, es un rollo</em>).</li>
+</ul>
+<p>[…]</p></div></div><figure><svg class="dibujo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250"><g stroke="var(--l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="var(--suelo)" stroke="none" d="M0 0h640v250H0Z"/><path fill="var(--p)" d="M40 22h200l26 26v184H40Z"/><path fill="var(--t2)" d="M240 22v26h26Z"/><rect fill="var(--c-empezar)" stroke="none" opacity=".3" x="56" y="54" width="150" height="17" rx="3"/><path d="M62 62h138"/><path d="M62 75h170"/><path d="M62 88h120"/><path stroke="var(--c-empezar)" stroke-width="3" stroke-dasharray="2 7" d="M212 62H372"/><rect fill="var(--c-empezar)" x="384" y="44" width="64" height="40" rx="4"/><rect fill="var(--p)" x="458" y="44" width="64" height="40" rx="4"/><rect fill="var(--p)" x="532" y="44" width="64" height="40" rx="4"/><path stroke="var(--p)" stroke-width="5" d="m404 65 8 8 15-18"/><rect fill="var(--c-preparar)" stroke="none" opacity=".3" x="56" y="114" width="150" height="17" rx="3"/><path d="M62 122h138"/><path d="M62 135h170"/><path d="M62 148h120"/><path stroke="var(--c-preparar)" stroke-width="3" stroke-dasharray="2 7" d="M212 122H372"/><rect fill="var(--p)" x="384" y="104" width="64" height="40" rx="4"/><rect fill="var(--p)" x="458" y="104" width="64" height="40" rx="4"/><rect fill="var(--c-preparar)" x="532" y="104" width="64" height="40" rx="4"/><path stroke="var(--p)" stroke-width="5" d="m552 125 8 8 15-18"/><rect fill="var(--c-alumnado)" stroke="none" opacity=".3" x="56" y="174" width="150" height="17" rx="3"/><path d="M62 182h138"/><path d="M62 195h170"/><path d="M62 208h120"/><path stroke="var(--c-alumnado)" stroke-width="3" stroke-dasharray="2 7" d="M212 182H372"/><rect fill="var(--p)" x="384" y="164" width="64" height="40" rx="4"/><rect fill="var(--c-alumnado)" x="458" y="164" width="64" height="40" rx="4"/><rect fill="var(--p)" x="532" y="164" width="64" height="40" rx="4"/><path stroke="var(--p)" stroke-width="5" d="m478 185 8 8 15-18"/></g></svg><figcaption>Uso de la rúbrica. Cada nivel se justifica señalando una parte concreta del texto.</figcaption></figure></div><p class="origen">Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes de la docente los escribió Claude Opus 5.6, a partir de ejemplos de la edición original. Los fragmentos omitidos se indican con […].</p><details class="entera"><summary>Conversación completa</summary><div class="charla sola"><div class="turno docente"><div class="mensaje"><span class="voz">Docente</span><p>Doy Lengua en 3.º de ESO. El alumnado va a escribir un texto argumentativo de una página sobre si el instituto debería prohibir los móviles en el recreo. Quiero una rúbrica con cuatro aspectos y tres niveles, que pueda entender el alumnado y que me sirva para explicar qué falta en cada texto. No pongas puntuación: la nota la decido yo. Dámela en una tabla, con frases cortas.</p></div></div><div class="turno ia"><div class="mensaje"><span class="voz">Claude</span><p><strong>Rúbrica: ¿Debe el instituto prohibir los móviles en el recreo?</strong></p>
+<div class="tabla fichas"><table>
+
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Lo consigo</th>
+<th>Voy por buen camino</th>
+<th>Todavía me falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-t="Aspecto"><strong>Tesis</strong> (mi opinión)</td>
+<td data-t="Lo consigo">Digo claramente si estoy a favor o en contra. La mantengo hasta el final.</td>
+<td data-t="Voy por buen camino">Se entiende mi opinión, pero es poco clara o dudo en algún momento.</td>
+<td data-t="Todavía me falta">No se sabe qué opino o me contradigo.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Argumentos</strong> (mis razones)</td>
+<td data-t="Lo consigo">Doy al menos dos razones distintas y las explico con ejemplos. Respondo a una opinión contraria.</td>
+<td data-t="Voy por buen camino">Doy razones, pero alguna se repite o está poco explicada. Falta responder bien a la opinión contraria.</td>
+<td data-t="Todavía me falta">Doy una sola razón o solo opino, sin explicar por qué.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Organización</strong></td>
+<td data-t="Lo consigo">Hay introducción, desarrollo y conclusión. Uso conectores para unir las ideas.</td>
+<td data-t="Voy por buen camino">Se distinguen las partes, pero alguna está floja. Uso pocos conectores o los repito.</td>
+<td data-t="Todavía me falta">Las ideas están mezcladas. No se ve dónde empieza cada parte.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Lenguaje y corrección</strong></td>
+<td data-t="Lo consigo">Escribo con un tono formal y palabras precisas. Casi no hay errores.</td>
+<td data-t="Voy por buen camino">Se entiende bien, pero hay algunas expresiones coloquiales, repeticiones o errores.</td>
+<td data-t="Todavía me falta">Los errores o el lenguaje coloquial dificultan la lectura.</td>
+</tr>
+</tbody>
+</table></div></div></div><div class="turno docente"><div class="mensaje"><span class="voz">Docente</span><p>Los aspectos me valen, pero «poco clara», «floja» o «se entiende bien» no le dicen a nadie qué tiene que cambiar, y dos profesores no pondrían lo mismo. Reescribe la rúbrica para que cada casilla se pueda comprobar señalando algo en el texto. Y añade debajo un texto inventado de unas 120 palabras, con fallos en dos aspectos, para que la clase practique con la rúbrica antes de escribir el suyo. Dime aparte cuáles son los fallos.</p></div></div><div class="turno ia"><div class="mensaje"><span class="voz">Claude</span><p><strong>Rúbrica: ¿Debe el instituto prohibir los móviles en el recreo?</strong></p>
+<div class="tabla fichas"><table>
+
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Lo consigo</th>
+<th>Voy por buen camino</th>
+<th>Todavía me falta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-t="Aspecto"><strong>Tesis</strong></td>
+<td data-t="Lo consigo">La introducción dice sí o no a la prohibición. La conclusión dice lo mismo.</td>
+<td data-t="Voy por buen camino">Digo sí o no sin contradecirme, pero falta en la introducción o en la conclusión.</td>
+<td data-t="Todavía me falta">Ninguna frase dice sí o no, o hay frases que defienden lo contrario.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Argumentos</strong></td>
+<td data-t="Lo consigo">Hay dos razones distintas, cada una con un ejemplo. Hay una opinión contraria y le respondo.</td>
+<td data-t="Voy por buen camino">Hay dos razones distintas, pero falta algún ejemplo, la opinión contraria o la respuesta.</td>
+<td data-t="Todavía me falta">Hay una sola razón o ninguna. Repetirla con otras palabras no cuenta.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Organización</strong></td>
+<td data-t="Lo consigo">Introducción, desarrollo y conclusión van en párrafos separados. Uso tres conectores distintos o más.</td>
+<td data-t="Voy por buen camino">Falla una cosa: los párrafos o los tres conectores.</td>
+<td data-t="Todavía me falta">Fallan las dos cosas: los párrafos y los conectores.</td>
+</tr>
+<tr>
+<td data-t="Aspecto"><strong>Lenguaje y corrección</strong></td>
+<td data-t="Lo consigo">Hay 2 faltas como máximo y ninguna expresión coloquial.</td>
+<td data-t="Voy por buen camino">Hay de 3 a 6 faltas, o 1 o 2 expresiones coloquiales.</td>
+<td data-t="Todavía me falta">Hay 7 faltas o más, o 3 expresiones coloquiales o más.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Faltas: ortografía, tildes, puntuación y concordancia. Si las faltas y las expresiones coloquiales caen en niveles distintos, cuenta el más bajo.</em></p>
+<p><strong>Texto para practicar</strong></p>
+<blockquote>
+<p>En muchos institutos se discute si hay que prohibir los móviles en el recreo. En mi opinión, sí se deberían prohibir.</p>
+<p>En primer lugar, con el móvil la gente pasa un montón de hablar con los demás. Por ejemplo, en mi clase hay grupos que estan sentados juntos, pero cada uno mira su pantalla y casi no se dicen nada. Ademas, cuando todos miran el teléfono, no conversan con sus compañeros. Y asi nadie charla ni conoce a gente nueva, y eso es un rollo. El recreo tendría que servir para relacionarse.</p>
+<p>En conclusión, el instituto debería prohibir los móviles en el recreo, porque de esa manera los alumnos volverían a hablar entre ellos.</p>
+</blockquote>
+<hr />
+<p><strong>Solución para el profesorado</strong></p>
+<ul>
+<li><strong>Argumentos: Todavía me falta.</strong> Solo hay una razón (el móvil impide relacionarse), repetida varias veces. Tampoco hay opinión contraria.</li>
+<li><strong>Lenguaje y corrección: Voy por buen camino.</strong> Hay tres tildes ausentes (<em>estan, Ademas, asi</em>) y dos expresiones coloquiales (<em>pasa un montón de, es un rollo</em>).</li>
+<li><strong>Tesis y Organización: Lo consigo.</strong></li>
+</ul>
+<p>Los límites de faltas son una propuesta para un texto de una página; ajústalos al nivel de tu grupo.</p></div></div></div></details>
+<p>La diferencia se ve en la casilla intermedia de cada aspecto:</p>
+<div class="tabla fichas"><table>
+
+<thead>
+<tr>
+<th>Primera versión</th>
+<th>Versión corregida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-t="Primera versión">«Se entiende mi opinión, pero es poco clara o dudo en algún momento.»</td>
+<td data-t="Versión corregida">«Digo sí o no sin contradecirme, pero falta en la introducción o en la conclusión.»</td>
+</tr>
+<tr>
+<td data-t="Primera versión">«Se distinguen las partes, pero alguna está floja.»</td>
+<td data-t="Versión corregida">«Falla una cosa: los párrafos o los tres conectores.»</td>
+</tr>
+</tbody>
+</table></div>
+<p>Contar faltas o conectores facilita el acuerdo, pero no mide si el texto convence. Esa parte se valora leyendo.</p>
+<h2 id="preguntas-de-examen">Preguntas de examen</h2>
+<p>Para obtener buenas preguntas se indica qué se ha trabajado en clase y qué debe demostrar el alumnado. Después se pueden pedir mejoras:</p>
+<ul>
+<li>«Estas preguntas se contestan de memoria. Cámbialas para que haya que aplicar la idea a un caso nuevo.»</li>
+<li>«En las de opción múltiple, haz que cada respuesta falsa corresponda a un error real.»</li>
+<li>«Di qué pregunta puede entenderse de dos maneras.»</li>
+</ul>
+<p>Cada pregunta se contesta antes de utilizarla, sin mirar la solución que da la IA.</p>
+<h2 id="repaso-a-partir-de-los-errores-de-la-clase">Repaso a partir de los errores de la clase</h2>
+<p>Después de corregir, el profesorado sabe qué ha fallado. Ese resumen se puede escribir en el chat, porque describe al grupo sin identificar a nadie: «Más de la mitad ha confundido masa y peso. Prepara tres preguntas breves para comentarlas en parejas al empezar la clase».</p>
+<p>Los comentarios a cada trabajo los escribe el docente. Si le ayuda, la IA puede proponer un banco de frases para los errores habituales, sin recibir ningún trabajo.</p>
+<h2 id="referencias">Referencias</h2>
+<div class="referencias">
+<p>Agencia Española de Protección de Datos. (2026). <em>Guía sobre protección de datos personales en el ámbito educativo</em>. <a target="_blank" rel="noopener" href="https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf" class="uri">https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf</a></p>
+<p>Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado. (2026). <em>Guía sobre el uso de la inteligencia artificial en el ámbito educativo</em> (versión 2.0). <a target="_blank" rel="noopener" href="https://www.libreria.educacion.gob.es/libro/guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo_187146/" class="uri">https://www.libreria.educacion.gob.es/libro/guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo_187146/</a></p>
+<p>Reglamento (UE) 2024/1689 del Parlamento Europeo y del Consejo, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial. Texto consolidado a 27 de julio de 2026. <a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727" class="uri">https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727</a></p>
+</div></article></main></div>
+<footer><div class="ancho">
+<p>Adaptación actualizada de <a target="_blank" rel="noopener" href="https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/">«Inteligencia artificial en educación»</a>, de Juan José de Haro Ollé, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
+<p><a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>.</p>
+</div></footer>
+</body></html>

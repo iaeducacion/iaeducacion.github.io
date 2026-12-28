@@ -23,24 +23,52 @@ def icono(n):
             + re.search(r"<svg[^>]*>(.*)</svg>", s, re.S).group(1).strip() + "</svg>")
 
 
-def pandoc(md):
-    h = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--wrap=none"], input=md, capture_output=True, text=True, check=True).stdout.strip()
-    h = re.sub(r"<table[^>]*>", '<div class="tabla"><table>', h).replace("</table>", "</table></div>")
-    h = re.sub(r"<colgroup>.*?</colgroup>", "", h, flags=re.S)
+def tabla(m):
+    """Con textos largos, en el móvil cada fila pasa a ser una ficha con el título de su columna; si no, se desplaza."""
+    h = re.sub(r"<colgroup>.*?</colgroup>", "", m.group(0), flags=re.S)
+    cab = [re.sub("<[^>]+>", "", c).strip() for c in re.findall(r"<th[^>]*>(.*?)</th>", h, re.S)]
+    celdas = re.findall(r"<td[^>]*>(.*?)</td>", h, re.S)
+    largas = sum(len(re.sub("<[^>]+>", "", c)) for c in celdas) / max(1, len(celdas)) > 14
+    filas = [re.sub(r"<td[^>]*>", lambda _, n=iter(cab): f'<td data-t="{next(n, "")}">', f) for f in re.split(r"(?=<tr[^>]*>)", h)]
+    h = re.sub(r"<table[^>]*>", "<table>", "".join(filas))
+    h = re.sub(r"<th[^>]*>\s*</th>", "<td></td>", h)  # una cabecera vacía confunde al lector de pantalla
+    return f'<div class="tabla {"fichas" if largas else "corrida"}" tabindex="0">{h}</div>' if not largas else f'<div class="tabla fichas">{h}</div>'
+
+
+def pandoc(md, chat=False):
+    formato = "markdown"
+    if chat:  # en los mensajes, los títulos van en negrita y los huecos para escribir se dibujan como una raya
+        formato += "+hard_line_breaks+lists_without_preceding_blankline"
+        md = re.sub(r"^#+ (.+)$", lambda m: "**" + m.group(1).replace("**", "") + "**", md, flags=re.M)
+        md = re.sub(r"(?<=\S) {2,}(?=\S)", "\u2003", md)
+        md = re.sub(r"_{4,}", lambda m: "\\_" * min(len(m.group(0)), 14), md)
+    h = subprocess.run(["pandoc", "-f", formato, "-t", "html5", "--wrap=none"], input=md, capture_output=True, text=True, check=True).stdout.strip()
+    h = re.sub(r"<table[^>]*>.*?</table>", tabla, h, flags=re.S)
     return re.sub(r'<a href="(https?://[^"]+)"', r'<a target="_blank" rel="noopener" href="\1"', h)
 
 
-def conversacion():
+def comprobar_literal(clave, corta, entera):
+    """Cada fragmento entre dos «[…]» tiene que estar tal cual en la conversación completa."""
+    llano = lambda t: re.sub(r"\s+", " ", t).strip()
+    for m, n in zip(corta, entera, strict=True):
+        for trozo in m["texto"].split("[…]"):
+            trozo = llano(trozo).rstrip(".") if m["de"] == "ia" else llano(trozo)
+            if trozo and trozo not in llano(n["texto"]):
+                raise SystemExit(f"{clave}: este fragmento no es literal:\n{trozo[:300]}")
+
+
+def conversacion(clave):
     """La conversación abreviada, con el comentario de cada mensaje; debajo, plegada, la completa sin retocar."""
-    c, entera = json.loads(leer("contenido/conversacion-comentada.json")), json.loads(leer("contenido/conversacion-judias.json"))
+    c, entera = json.loads(leer(f"contenido/{clave}.comentada.json")), json.loads(leer(f"contenido/{clave}.conversacion.json"))
+    comprobar_literal(clave, c["mensajes"], entera["mensajes"])
+    voz = lambda m: "Docente" if m["de"] == "docente" else "Claude"
     s = []
     for m in c["mensajes"]:
-        q = "Docente" if m["de"] == "docente" else "Claude"
         nota = f'<aside class="nota"><b>{e(m["nota"][0])}</b> {e(m["nota"][1])}</aside>' if "nota" in m else ""
-        s.append(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{q}</span>{pandoc(m["texto"])}</div>{nota}</div>')
+        s.append(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div>{nota}</div>')
         if "figura" in m:
             s.append(f'<figure>{dibujo(m["figura"][0])}<figcaption>{e(m["figura"][1])}</figcaption></figure>')
-    toda = "".join(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{"Docente" if m["de"] == "docente" else "Claude"}</span>{pandoc(re.sub(r"_{4,}", "…", m["texto"]))}</div></div>' for m in entera["mensajes"])
+    toda = "".join(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div></div>' for m in entera["mensajes"])
     return (f'<div class="charla">{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
             f'<details class="entera"><summary>Conversación completa</summary><div class="charla sola">{toda}</div></details>')
 
@@ -95,17 +123,23 @@ def portada():
 <nav class="laminas" aria-label="Índice de la guía">{filas}</nav></main>''', "es-portada")
 
 
+def siguiente(clave):
+    hechas = [(p, n) for a in INDICE for p, n in a["paginas"] if hecha(p)]
+    k = [p for p, _ in hechas].index(clave) + 1
+    return f'<p class="siguiente">Página siguiente: <a href="{hechas[k][0]}.html">{e(hechas[k][1])}</a></p>' if k < len(hechas) else ""
+
+
 def articulo(ap, clave, nombre):
     md = leer(f"contenido/{clave}.md")
     entrada, _, resto = md.partition("\n## ")
     partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
-    cuerpo = conversacion().join(partes) if len(partes) > 1 else partes[0]
+    cuerpo = conversacion(clave).join(partes) if len(partes) > 1 else partes[0]
     titulos = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
     pagina(f"{clave}.html", nombre, re.sub(r"\s+", " ", entrada).strip(), f'''<div class="ancho libro s-{ap["id"]}">
 <nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div>{lenguetas("", clave)}</div></details></nav>
 <main id="contenido"><div class="cabeza">{dibujo(ap["id"])}<div><h1>{e(nombre)}</h1><div class="entrada">{pandoc(entrada)}</div></div></div>
 <nav class="aqui" aria-label="Apartados de esta página"><ul>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in titulos if i != "referencias")}</ul></nav>
-<article>{cuerpo}</article></main></div>''')
+<article>{cuerpo}</article>{siguiente(clave)}</main></div>''')
 
 
 portada()

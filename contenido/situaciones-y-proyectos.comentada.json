@@ -1,0 +1,34 @@
+{
+ "voz": "Docente",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes del docente los escribió Claude Opus 5.6, a partir de ejemplos de la edición original. Los fragmentos omitidos se indican con […].",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Doy Geografía e Historia en 4.º de ESO y quiero convertir el tema de la Revolución Industrial en un proyecto de seis sesiones de 50 minutos. Son 26, trabajan bien en grupo, pero cuando investigan copian y pegan de Internet y al final cada grupo cuenta lo mismo. Mi pregunta de partida es «¿Cuáles fueron las consecuencias de la Revolución Industrial?». Dime qué problema le ves a esa pregunta y propónme tres mejores, en una línea cada una. No diseñes todavía el proyecto.",
+   "nota": [
+    "Cuenta el problema.",
+    "Además del tema y las sesiones, dice en qué falla el grupo cuando investiga. Pide una crítica de su propia pregunta y deja el diseño para después."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "El problema es que la pregunta **ya tiene la respuesta escrita en cualquier web o libro de texto**: pide una lista cerrada (urbanización, proletariado, contaminación…), así que copiarla es la forma más eficiente de contestarla y los 26 llegan a lo mismo sin tener que decidir ni defender nada.\n\nTres alternativas:\n\n1. **Si hubierais sido una familia campesina en 1840, ¿os habríais marchado a trabajar a la ciudad fabril?** (cada grupo es una familia distinta y debe justificar su decisión con fuentes)\n2. **¿Quién salió ganando y quién perdiendo con la Revolución Industrial, y en cuánto tiempo?** (cada grupo investiga un colectivo y después se construye un balance común, con desacuerdos incluidos)\n3. **¿Por qué nuestra comarca se industrializó (o no), y qué huellas quedan de ello?** (obliga a contrastar el modelo general con pruebas locales: edificios, censos, apellidos, prensa antigua)"
+  },
+  {
+   "de": "docente",
+   "texto": "Me quedo con la segunda, pero sin «en cuánto tiempo». Cada grupo investiga a un colectivo distinto y el balance se hace entre todos. No quiero que acabe en una exposición de cinco trabajos seguidos, porque nadie escucha. Propón qué hacen con lo investigado y reparte las seis sesiones en una tabla, con lo que entrega cada grupo al terminar cada una. Todo se hace en clase: quiero ver cómo trabajan, no solo el resultado.",
+   "nota": [
+    "Elige, recorta y pone condiciones.",
+    "Descarta la exposición de trabajos y explica el motivo. También pide una entrega en cada sesión, para poder seguir el proceso."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "**Qué hacen con lo investigado:** en lugar de exponer, **se mezclan**. Se forman cinco equipos nuevos con al menos una persona de cada colectivo, y cada equipo tiene que **ordenar los cinco colectivos del que más ganó al que más perdió**. Nadie puede desconectar, porque es el único que conoce su caso y los demás lo necesitan para decidir.\n\n[…]\n\n| Sesión | Qué hacen | Entrega al terminar |\n|---|---|---|\n| 1 | **Grupos de colectivo.** Apuestan quién ganó y quién perdió, y examinan las primeras fuentes | Hipótesis firmada y tres preguntas que necesitan responder |\n| 2 | **Grupos de colectivo.** Investigan con un dosier de fuentes | Una ficha por alumno, a mano: dato, fuente y «esto indica que ganaron/perdieron porque…» |\n| 3 | **Grupos de colectivo.** Contrastan las fichas y buscan una prueba que contradiga su idea | Informe de una cara: dos ganancias, dos pérdidas, un «depende» y un veredicto |\n| 4 | **Equipos mezclados.** Cada uno defiende su caso (3 minutos) y responde preguntas. Después acuerdan criterios: ¿salario, salud, derechos, poder? | Criterios elegidos y primera clasificación |\n| 5 | **Equipos mezclados.** El profesor introduce una prueba incómoda y revisan el orden. Comparan su clasificación con la de otro equipo | Clasificación definitiva en un póster, con una razón por puesto y el desacuerdo no resuelto |\n| 6 | Los pósteres se cuelgan juntos y se debaten **solo las diferencias** entre ellos. Cierran individualmente | Texto individual: «¿Quién ganó y quién perdió?», con dos pruebas de colectivos distintos y qué ha cambiado respecto a la apuesta inicial |\n\n[…]\n\nEl dosier es la pieza clave contra el copia y pega: dos o tres fuentes breves por colectivo (testimonios, cifras, imágenes), preparadas de antemano.",
+   "figura": [
+    "grupos",
+    "Reparto de los grupos. Primero se investiga con personas que estudian lo mismo. Después, cada equipo nuevo reúne una persona de cada grupo, por lo que todas aportan algo distinto."
+   ]
+  }
+ ]
+}

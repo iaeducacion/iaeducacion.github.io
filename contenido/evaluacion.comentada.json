@@ -1,0 +1,34 @@
+{
+ "voz": "Docente",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes de la docente los escribió Claude Opus 5.6, a partir de ejemplos de la edición original. Los fragmentos omitidos se indican con […].",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Doy Lengua en 3.º de ESO. El alumnado va a escribir un texto argumentativo de una página sobre si el instituto debería prohibir los móviles en el recreo. Quiero una rúbrica con cuatro aspectos y tres niveles, que pueda entender el alumnado y que me sirva para explicar qué falta en cada texto. No pongas puntuación: la nota la decido yo. Dámela en una tabla, con frases cortas.",
+   "nota": [
+    "Explica para qué la quiere.",
+    "Indica el texto que se va a escribir, el tamaño de la rúbrica y a quién va dirigida. Deja claro que la nota la pone la docente."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "| Aspecto | Lo consigo | Voy por buen camino | Todavía me falta |\n|---|---|---|---|\n| **Tesis** (mi opinión) | Digo claramente si estoy a favor o en contra. La mantengo hasta el final. | Se entiende mi opinión, pero es poco clara o dudo en algún momento. | No se sabe qué opino o me contradigo. |\n| **Argumentos** (mis razones) | Doy al menos dos razones distintas y las explico con ejemplos. Respondo a una opinión contraria. | Doy razones, pero alguna se repite o está poco explicada. Falta responder bien a la opinión contraria. | Doy una sola razón o solo opino, sin explicar por qué. |\n\n[…]"
+  },
+  {
+   "de": "docente",
+   "texto": "Los aspectos me valen, pero «poco clara», «floja» o «se entiende bien» no le dicen a nadie qué tiene que cambiar, y dos profesores no pondrían lo mismo. Reescribe la rúbrica para que cada casilla se pueda comprobar señalando algo en el texto. Y añade debajo un texto inventado de unas 120 palabras, con fallos en dos aspectos, para que la clase practique con la rúbrica antes de escribir el suyo. Dime aparte cuáles son los fallos.",
+   "nota": [
+    "Señala las palabras vagas.",
+    "Cita las expresiones que no sirven y dice cómo debe ser cada casilla. El texto para practicar es inventado, sin trabajos del alumnado."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "| Aspecto | Lo consigo | Voy por buen camino | Todavía me falta |\n|---|---|---|---|\n| **Tesis** | La introducción dice sí o no a la prohibición. La conclusión dice lo mismo. | Digo sí o no sin contradecirme, pero falta en la introducción o en la conclusión. | Ninguna frase dice sí o no, o hay frases que defienden lo contrario. |\n| **Argumentos** | Hay dos razones distintas, cada una con un ejemplo. Hay una opinión contraria y le respondo. | Hay dos razones distintas, pero falta algún ejemplo, la opinión contraria o la respuesta. | Hay una sola razón o ninguna. Repetirla con otras palabras no cuenta. |\n\n[…]\n\n**Solución para el profesorado**\n\n- **Argumentos: Todavía me falta.** Solo hay una razón (el móvil impide relacionarse), repetida varias veces. Tampoco hay opinión contraria.\n- **Lenguaje y corrección: Voy por buen camino.** Hay tres tildes ausentes (*estan, Ademas, asi*) y dos expresiones coloquiales (*pasa un montón de, es un rollo*).\n\n[…]",
+   "figura": [
+    "rubrica",
+    "Uso de la rúbrica. Cada nivel se justifica señalando una parte concreta del texto."
+   ]
+  }
+ ]
+}

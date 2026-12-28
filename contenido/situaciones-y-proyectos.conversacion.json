@@ -1,0 +1,21 @@
+{
+ "modelo": "Claude Sonnet 5.6",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Doy Geografía e Historia en 4.º de ESO y quiero convertir el tema de la Revolución Industrial en un proyecto de seis sesiones de 50 minutos. Son 26, trabajan bien en grupo, pero cuando investigan copian y pegan de Internet y al final cada grupo cuenta lo mismo. Mi pregunta de partida es «¿Cuáles fueron las consecuencias de la Revolución Industrial?». Dime qué problema le ves a esa pregunta y propónme tres mejores, en una línea cada una. No diseñes todavía el proyecto."
+  },
+  {
+   "de": "ia",
+   "texto": "El problema es que la pregunta **ya tiene la respuesta escrita en cualquier web o libro de texto**: pide una lista cerrada (urbanización, proletariado, contaminación…), así que copiarla es la forma más eficiente de contestarla y los 26 llegan a lo mismo sin tener que decidir ni defender nada.\n\nTres alternativas:\n\n1. **Si hubierais sido una familia campesina en 1840, ¿os habríais marchado a trabajar a la ciudad fabril?** (cada grupo es una familia distinta y debe justificar su decisión con fuentes)\n2. **¿Quién salió ganando y quién perdiendo con la Revolución Industrial, y en cuánto tiempo?** (cada grupo investiga un colectivo y después se construye un balance común, con desacuerdos incluidos)\n3. **¿Por qué nuestra comarca se industrializó (o no), y qué huellas quedan de ello?** (obliga a contrastar el modelo general con pruebas locales: edificios, censos, apellidos, prensa antigua)"
+  },
+  {
+   "de": "docente",
+   "texto": "Me quedo con la segunda, pero sin «en cuánto tiempo». Cada grupo investiga a un colectivo distinto y el balance se hace entre todos. No quiero que acabe en una exposición de cinco trabajos seguidos, porque nadie escucha. Propón qué hacen con lo investigado y reparte las seis sesiones en una tabla, con lo que entrega cada grupo al terminar cada una. Todo se hace en clase: quiero ver cómo trabajan, no solo el resultado."
+  },
+  {
+   "de": "ia",
+   "texto": "**Qué hacen con lo investigado:** en lugar de exponer, **se mezclan**. Se forman cinco equipos nuevos con al menos una persona de cada colectivo, y cada equipo tiene que **ordenar los cinco colectivos del que más ganó al que más perdió**. Nadie puede desconectar, porque es el único que conoce su caso y los demás lo necesitan para decidir.\n\n**Colectivos** (cinco grupos, cuatro de 5 y uno de 6): burguesía industrial, obreros fabriles, mujeres trabajadoras, niños trabajadores y artesanos textiles. Conviene acotar todos a Gran Bretaña, aproximadamente entre 1760 y 1870, para que se puedan comparar.\n\n| Sesión | Qué hacen | Entrega al terminar |\n|---|---|---|\n| 1 | **Grupos de colectivo.** Apuestan quién ganó y quién perdió, y examinan las primeras fuentes | Hipótesis firmada y tres preguntas que necesitan responder |\n| 2 | **Grupos de colectivo.** Investigan con un dosier de fuentes | Una ficha por alumno, a mano: dato, fuente y «esto indica que ganaron/perdieron porque…» |\n| 3 | **Grupos de colectivo.** Contrastan las fichas y buscan una prueba que contradiga su idea | Informe de una cara: dos ganancias, dos pérdidas, un «depende» y un veredicto |\n| 4 | **Equipos mezclados.** Cada uno defiende su caso (3 minutos) y responde preguntas. Después acuerdan criterios: ¿salario, salud, derechos, poder? | Criterios elegidos y primera clasificación |\n| 5 | **Equipos mezclados.** El profesor introduce una prueba incómoda y revisan el orden. Comparan su clasificación con la de otro equipo | Clasificación definitiva en un póster, con una razón por puesto y el desacuerdo no resuelto |\n| 6 | Los pósteres se cuelgan juntos y se debaten **solo las diferencias** entre ellos. Cierran individualmente | Texto individual: «¿Quién ganó y quién perdió?», con dos pruebas de colectivos distintos y qué ha cambiado respecto a la apuesta inicial |\n\n**Para ver cómo trabajan**, lleva una hoja con los 26 nombres y anota en cada sesión solo tres cosas: si **usa una prueba**, si **pregunta o rebate** y si **cambia o matiza** una idea con argumentos. Basta con observar unos 9 alumnos por sesión para verlos a todos cada tres.\n\nEl dosier es la pieza clave contra el copia y pega: dos o tres fuentes breves por colectivo (testimonios, cifras, imágenes), preparadas de antemano."
+  }
+ ]
+}

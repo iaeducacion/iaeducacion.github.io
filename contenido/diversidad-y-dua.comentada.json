@@ -1,0 +1,34 @@
+{
+ "voz": "Docente",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes del docente los escribió Claude Opus 5.6, a partir de ejemplos de la edición original. Los fragmentos omitidos se indican con […].",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Voy a trabajar este texto en 1.º de ESO, en Biología: «Las plantas fabrican su propio alimento mediante la fotosíntesis. Este proceso tiene lugar en los cloroplastos, unos orgánulos que contienen clorofila, el pigmento verde capaz de captar la energía de la luz solar. Con esa energía, la planta transforma el dióxido de carbono que toma del aire y el agua que absorbe por las raíces en glucosa, y libera oxígeno. La glucosa le sirve para crecer y para obtener energía mediante la respiración, que las plantas realizan tanto de día como de noche». En el grupo hay quien lee despacio y se pierde en las frases largas, y quien está aprendiendo castellano. Antes de cambiar nada, dime qué partes del texto pueden ser una barrera y por qué. Sé breve.",
+   "nota": [
+    "Pregunta por las barreras.",
+    "Describe las dificultades sin nombrar a nadie. Primero quiere saber qué puede fallar en el texto y todavía no pide que se cambie."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "**Frases y estructura**\n\n- **La tercera frase** (\"Con esa energía…\") es la mayor barrera: encadena dos ingredientes, sus orígenes y dos productos. Además, el verbo \"transforma\" queda lejos de \"en glucosa\".\n\n[…]\n\n- **Palabras académicas** (*captar, transforma, absorbe, libera, obtener, capaz de*): pueden frenar más que los términos científicos, porque no se suelen explicar.\n\n[…]\n\n- **La respiración** aparece de golpe al final, sin explicación. Puede confundirse con \"tomar aire\" o con la propia fotosíntesis, sobre todo porque antes se habla de gases.\n\n[…]"
+  },
+  {
+   "de": "docente",
+   "texto": "De acuerdo con casi todo. Haz una versión para todo el grupo, no una ficha aparte para quien tiene dificultades. Conserva fotosíntesis, cloroplasto, clorofila y glucosa, explicadas donde aparecen; orgánulo y pigmento los puedes quitar. Frases cortas, y lo que entra y lo que sale, en una tabla. La respiración, en un apartado propio, dejando claro que no es lo mismo que la fotosíntesis.",
+   "nota": [
+    "Decide qué se conserva.",
+    "Mantiene cuatro palabras propias de la materia y permite quitar otras dos. La versión es para toda la clase, de modo que nadie recibe una ficha distinta."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "# Cómo se alimentan las plantas\n\n## La fotosíntesis\n\nLas plantas fabrican su propio alimento. Lo hacen con la **fotosíntesis** (fabricar alimento usando la luz).\n\nLa fotosíntesis ocurre en los **cloroplastos**. Son partes muy pequeñas que están dentro de las células de la planta.\n\nLos cloroplastos tienen **clorofila**. La clorofila es una sustancia de color verde. Atrapa la energía de la luz del Sol.\n\nLa planta usa esa energía para fabricar **glucosa**. La glucosa es un tipo de azúcar. Es el alimento de la planta.\n\n| **Entra** en la planta | **Sale** de la fotosíntesis |\n|---|---|\n| Agua (por las raíces) | Glucosa (se usa en la planta) |\n| Dióxido de carbono (un gas del aire) | Oxígeno (un gas que va al aire) |\n\nPara hacer la fotosíntesis, la planta necesita **luz**.\n\n## La respiración\n\nLa respiración **no** es lo mismo que la fotosíntesis.\n\n- Con la **fotosíntesis**, la planta **fabrica** glucosa.\n- Con la **respiración**, la planta **usa** glucosa para conseguir energía.\n\nPara respirar, la planta toma oxígeno. Al respirar, produce dióxido de carbono y agua.\n\nLas plantas respiran **de día y de noche**.\n\nLa planta también usa la glucosa para crecer.\n\n---\n\n**Para que lo revises:**\n- He añadido que en la respiración se usa oxígeno y se producen dióxido de carbono y agua. No estaba en tu texto, pero ayuda a distinguir los dos procesos. Quítalo si lo vas a trabajar más adelante.\n- He añadido también que la fotosíntesis necesita luz, para contrastarla con la respiración.\n- \"Células\" aparece sin explicar. Doy por hecho que ya lo habéis visto.",
+   "figura": [
+    "planta",
+    "Fotosíntesis. La planta toma agua por las raíces y dióxido de carbono del aire (flechas azules), y desprende oxígeno (flecha naranja). La energía procede del Sol."
+   ]
+  }
+ ]
+}
