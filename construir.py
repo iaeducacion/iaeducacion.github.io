@@ -135,7 +135,8 @@ def portada():
 
 
 def figura(nombre, pie):
-    return f'<figure class="suelta">{dibujo(nombre)}<figcaption>{e(pie)}</figcaption></figure>'
+    alta = float(re.search(r'viewBox="0 0 ([\d.]+)', leer(f"recursos/dibujos/{nombre}.svg")).group(1)) <= 440      # una infografía con letras
+    return f'<figure class="suelta{" alta" if alta else ""}" data-dibujo="{nombre}">{dibujo(nombre)}<figcaption>{e(pie)}</figcaption></figure>'
 
 
 def siguiente(clave):

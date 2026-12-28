@@ -100,7 +100,7 @@ article ul { padding-left: 1.2rem; } article li { margin: .35rem 0; } article li
 .nota { border-top: 3px solid var(--c); padding-top: .5rem; } .nota b { display: block; color: var(--c); }
 figure { margin: .4rem 0; } figcaption { color: var(--suave); margin-top: .5rem; max-width: 70ch; } figure .dibujo { border-radius: 8px; }
 article > blockquote { max-width: 66ch; margin: 1.1rem 0; padding: .8rem 1.3rem; background: var(--t); border-radius: 4px 14px 14px 14px; } article > blockquote > :first-child { margin-top: 0; } article > blockquote > :last-child { margin-bottom: 0; }
-.suelta { max-width: 44rem; margin: 1.6rem 0; }
+.suelta { max-width: 44rem; margin: 1.6rem 0; } .suelta.alta { max-width: 30rem; }
 .origen { color: var(--suave); }
 .entera > summary { cursor: pointer; font-weight: 650; padding: .6rem 0; width: fit-content; } .entera > summary:hover { color: var(--c); }
 @media (min-width: 48rem) {

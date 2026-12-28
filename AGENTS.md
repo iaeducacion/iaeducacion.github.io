@@ -14,5 +14,6 @@
 - **Dibujo suelto en una página**: `{{figura:nombre|Pie.}}` en un párrafo propio.
 - **Datos del alumnado**: ningún ejemplo invita a dárselos a la IA ni a calificar con ella.
 - **Redacción**: impersonal, frases de unas veinte palabras, títulos que describen el contenido. Cada dato, con su fuente enlazada y en español si existe.
+- **Imágenes**: una página nueva lleva al menos un dibujo y una infografía (criterio de Juan José de Haro). Los hace el dibujante de `guia-ia` como SVG sueltos en `recursos/dibujos/`; los primeros salen de su `gen.py`.
 - **Dibujos**: `recursos/dibujos/gen.py`. Usan los colores del tema; solo llevan texto si sin él no se entienden (`prediccion`, `fracciones`).
 - **Antes de dar un cambio por bueno**: `probar-web <página>.html -t ambos -c` y mirar las capturas.
