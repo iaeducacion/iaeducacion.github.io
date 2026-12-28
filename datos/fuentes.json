@@ -346,6 +346,54 @@
    "dato": "Límites de uso de las simulaciones de Gemini",
    "url": "https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html",
    "cita": "Usage limits apply"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Vista interactiva de archivos HTML en Google Drive",
+   "url": "https://support.google.com/drive/answer/2423485?hl=es",
+   "cita": "una versión renderizada e interactiva del archivo en una vista previa segura"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Recursos externos que Google Drive no carga en los archivos HTML",
+   "url": "https://support.google.com/drive/answer/2423485?hl=es",
+   "cita": "No se cargarán los archivos correspondientes ni los recursos alojados externamente."
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Compartir y comentar archivos HTML en Google Drive",
+   "url": "https://workspaceupdates.googleblog.com/2026/12/preview-html-files-natively-in-google-drive.html",
+   "cita": "you can easily view, share, and comment on AI-generated artifacts"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Permiso de comentador en Google Drive",
+   "url": "https://support.google.com/drive/answer/2494822?hl=es",
+   "cita": "los usuarios pueden hacer comentarios y sugerencias en los archivos"
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Pasos para subir un archivo a Google Drive",
+   "url": "https://support.google.com/drive/answer/2424368?hl=es",
+   "cita": "Elige el archivo o la carpeta que quieras subir."
+  },
+  {
+   "paginas": [
+    "asistentes-propios"
+   ],
+   "dato": "Cómo se comentan otros archivos en Google Drive",
+   "url": "https://support.google.com/drive/answer/7650301?hl=es",
+   "cita": "los comentarios solo estarán disponibles en Google Drive"
   }
  ]
 }

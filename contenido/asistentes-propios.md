@@ -55,6 +55,16 @@ El *vibe coding* consiste en crear programas explicando a la IA lo que se quiere
 
 El resultado se prueba en el ordenador y en el móvil, con respuestas correctas e incorrectas, antes de llevarlo a clase. Una aplicación guardada en un archivo no necesita que el alumnado tenga cuenta en ningún servicio de IA.
 
+También pueden probarla antes otros docentes, sin necesidad de publicarla. La versión web de Google Drive muestra los archivos HTML ya en funcionamiento ([Google, 2026c](https://support.google.com/drive/answer/2423485?hl=es)) y permite compartirlos y comentarlos ([Google, 2026d](https://workspaceupdates.googleblog.com/2026/12/preview-html-files-natively-in-google-drive.html)). Así, el equipo de ciclo puede revisar un juego de fracciones para 5.º de Primaria y anotar los fallos. Con sus comentarios se piden los cambios a la IA y se vuelve a probar.
+
+Primero se guarda en el ordenador el archivo HTML que ha creado la IA. Si el chat solo muestra el código, se le pregunta cómo guardarlo como archivo HTML. En drive.google.com se pulsa «Nuevo» y «Subir archivo», y se elige ese archivo ([Google, 2026e](https://support.google.com/drive/answer/2424368?hl=es)).
+
+Después se selecciona el archivo, se pulsa «Compartir» y se escriben las direcciones de correo de esos docentes. Se elige el permiso «Comentador» y se pulsa «Enviar» ([Google, 2026f](https://support.google.com/drive/answer/2494822?hl=es)). Cada docente abre el archivo en el ordenador, prueba el juego y pulsa «Añadir comentario», arriba a la derecha. Luego hace clic en la parte que quiere comentar, escribe su observación y pulsa «Comentar» ([Google, 2026g](https://support.google.com/drive/answer/7650301?hl=es)).
+
+Drive no carga las imágenes ni los programas que estén fuera del archivo ([Google, 2026c](https://support.google.com/drive/answer/2423485?hl=es)). Por eso conviene pedir a la IA que lo incluya todo en él. Si Drive solo muestra el código, el archivo se descarga y se abre en el navegador.
+
+{{figura:compartirapp|De la primera versión a la clase. La aplicación se guarda en un solo archivo, se prueba, se comparte con otros docentes y se corrige con sus comentarios.}}
+
 Para mostrar una sola idea en la pantalla del aula puede bastar con [un gráfico interactivo creado en el chat](graficos-y-simulaciones.html).
 
 La guía [Vibe coding en marcha](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/index.html) explica cómo crear la primera aplicación, corregir los fallos y publicarla.
@@ -69,6 +79,16 @@ Un agente es una IA que realiza varios pasos sin que se le indique cada uno. Pue
 Google. (2026a). *Crear y gestionar habilidades para las aplicaciones de Gemini*. <https://support.google.com/gemini/answer/17094296?hl=es>
 
 Google. (2026b). *Acerca de la transición de los Gems a las habilidades*. <https://support.google.com/gemini/answer/18560919?hl=es>
+
+Google. (2026c). *Ver y abrir archivos*. Ayuda de Google Drive. <https://support.google.com/drive/answer/2423485?hl=es>
+
+Google. (2026d). *Preview HTML files natively in Google Drive*. Google Workspace Updates. <https://workspaceupdates.googleblog.com/2026/12/preview-html-files-natively-in-google-drive.html>
+
+Google. (2026e). *Subir archivos y carpetas a Google Drive*. Ayuda de Google Drive. <https://support.google.com/drive/answer/2424368?hl=es>
+
+Google. (2026f). *Compartir y gestionar el acceso a archivos y carpetas en Google Drive*. Ayuda de Google Drive. <https://support.google.com/drive/answer/2494822?hl=es>
+
+Google. (2026g). *Comentar archivos de Microsoft Office, PDFs, imágenes y otros archivos*. Ayuda de Google Drive. <https://support.google.com/drive/answer/7650301?hl=es>
 
 OpenAI. (2026). *Creación de un GPT*. OpenAI Help Center. <https://help.openai.com/es-es/articles/8554397-creating-a-gpt>
 :::
