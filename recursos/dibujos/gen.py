@@ -108,3 +108,36 @@ b+=f'<path {P} d="M250 26h112l28 28v152H250Z"/><path {T} d="M362 26v28h28Z"/>{li
 b+=f'<path {P} d="M460 26h112l28 28v152H460Z"/><path {C} d="M572 26v28h28Z"/><rect {T} x="478" y="110" width="104" height="44"/><path d="m482 150 26-24 16 14 20-22 34 32"/><path stroke-width="5" d="M478 56h70"/>{lin(478,78,[104,90],15)}{lin(478,174,[104,70],15)}'
 b+=''.join(f'<path stroke-width="4" d="M{x} 116h28m-10-10 10 10-10 10"/>' for x in (202,412))
 s('borradores','640 230',b)
+
+def txt(x,y,t,n=17,a='start',c='var(--l)'): return f'<text fill="{c}" stroke="none" font-family="Atkinson, sans-serif" font-weight="700" font-size="{n}" text-anchor="{a}" x="{x}" y="{y}">{t}</text>'
+SU=lambda h: f'<path fill="var(--suelo)" stroke="none" d="M0 0h640v{h}H0Z"/>'
+# Predicción de la palabra siguiente
+p=SU(210)+f'<rect {P} x="24" y="76" width="220" height="58" rx="10"/>'+txt(134,111,'El corazón bombea…',19,'middle')
+for y,t,w,c in [(38,'sangre',196,'var(--c)'),(105,'agua',34,'var(--t2)'),(172,'aire',14,'var(--t2)')]:
+    p+=f'<path stroke-width="3" d="M250 105C290 105 290 {y} 326 {y}"/>'+txt(336,y+6,t,19)+f'<rect fill="{c}" x="410" y="{y-14}" width="{w}" height="28" rx="4"/>'
+s('prediccion','640 210',p)
+# Quitar lo que identifica
+p=SU(230)+f'<path {P} d="M34 24h190v182H34Z"/><rect fill="var(--cielo)" x="52" y="42" width="54" height="60"/><circle fill="var(--barro)" cx="79" cy="64" r="11"/><path fill="var(--c)" d="M60 102c0-28 38-28 38 0Z"/>'+lin(120,56,[84,60,74],16)+lin(52,128,[150,134,146,120],18)
+p+=flecha(236,115,290,115,'var(--c)')
+p+=f'<path {T} d="M302 46h40v138h-40Z"/><path stroke-width="4" d="M312 66h20M312 86h20M312 106h20M312 126h20M312 146h20M312 166h20"/>'+flecha(354,115,408,115,'var(--c)')
+p+=f'<path {P} d="M430 48h170a10 10 0 0 1 10 10v104a10 10 0 0 1-10 10H470l-24 26v-26h-16a10 10 0 0 1-10-10V58a10 10 0 0 1 10-10Z"/>'+lin(442,80,[144,128,140,104],20)
+s('datos','640 230',p)
+# Dos asistentes: el largo con muchas correcciones, el breve con una
+p=SU(240)+f'<rect {C} x="24" y="92" width="136" height="54" rx="10"/><path stroke="var(--p)" stroke-width="4" d="M42 112h98M42 128h66"/>'
+p+='<path stroke-width="3" d="M166 112C200 112 196 74 226 74M166 128C214 128 184 230 250 230H372C408 230 384 122 406 122"/>'
+p+=f'<path {P} d="M232 20h150v200H232Z"/>'+lin(248,42,[116,104,118,96,112,118,88,110,102],19)+'<path stroke="var(--c-preparar)" stroke-width="5" d="M248 61h80M262 99h60M248 137h104M280 175h64M248 194h50"/>'
+p+=f'<path {P} d="M412 58h150v124H412Z"/>'+lin(428,82,[116,104,112,96,70],19)+'<path stroke="var(--c-preparar)" stroke-width="5" d="M444 120h60"/><circle fill="var(--verde)" cx="584" cy="58" r="22"/><path stroke="var(--p)" stroke-width="5" d="m573 58 8 9 15-17"/>'
+s('comparar','640 240',p)
+# De la petición a la aplicación
+p=SU(230)+f'<path {T} d="M36 50h140a10 10 0 0 1 10 10v72a10 10 0 0 1-10 10H78l-24 24v-24H36a10 10 0 0 1-10-10V60a10 10 0 0 1 10-10Z"/>'+lin(44,76,[122,108,84],20)
+p+=flecha(196,98,232,98,'var(--c)')+f'<rect fill="var(--l)" x="246" y="38" width="150" height="124" rx="8"/><path stroke="var(--hoja)" stroke-width="5" d="M264 62h40M280 82h86M280 102h62M264 142h30"/><path stroke="var(--sol)" stroke-width="5" d="M314 62h52M280 122h74"/>'+flecha(406,98,442,98,'var(--c)')
+p+=f'<rect {P} x="460" y="18" width="112" height="190" rx="14"/><path {C} d="M516 44l36 58h-72Z"/>'+''.join(f'<rect {f} x="476" y="{y}" width="80" height="20" rx="6"/>' for y,f in [(116,T),(142,'fill="var(--verde)"'),(168,T)])
+p+='<path stroke="var(--c)" stroke-width="4" stroke-dasharray="3 9" d="M514 214C480 228 160 232 106 176"/>'
+s('aplicacion','640 230',p)
+# En línea y local
+def orden(x): return f'<rect {P} x="{x}" y="150" width="120" height="76" rx="6"/><path {T} d="M{x-14} 226h148l10 14H{x-24}Z"/>'+lin(x+16,170,[86,70,80],16)
+p=SU(262)+'<path stroke-width="2.5" stroke-dasharray="2 9" d="M320 20v224"/>'+orden(84)+orden(436)
+p+='<path fill="var(--cielo)" d="M78 104c-34 0-34-44-2-44 6-34 58-40 72-10 34-18 66 8 54 32 20 4 16 22-4 22Z"/>'+''.join(f'<rect {f} x="116" y="{y}" width="56" height="14" rx="3"/>' for y,f in [(58,C),(77,C)])
+p+=flecha(124,146,124,110,'var(--c)')+flecha(164,110,164,146,'var(--c)')
+p+=f'<path stroke="var(--c)" stroke-width="6" d="M476 128V96a20 20 0 0 1 40 0v32"/><rect {C} x="462" y="104" width="68" height="40" rx="6"/><circle fill="var(--p)" cx="496" cy="124" r="6"/>'
+s('local','640 262',p)

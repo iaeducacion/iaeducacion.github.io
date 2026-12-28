@@ -14,6 +14,8 @@ La guía original tiene 91 páginas y unas 71.000 palabras. El 28-12-2026 fallab
 - Tipografía Atkinson Hyperlegible Next (OFL) dentro de la web: no se carga nada de terceros.
 - Cada apartado tiene un color y un dibujo, con lengüetas como las del canto de una guía de campo.
 
-## Pendiente
+- Se publica en la raíz de la organización `iaeducacion` de GitHub.
 
-El mantenimiento automático: revisión por partes y una sola publicación a la semana.
+## Mantenimiento
+
+Una revisión semanal por partes, con una sola publicación. Los datos que cambian llevan en `datos/fuentes.json` su página oficial y una cita literal, que un programa busca cada semana. Los agentes proponen los cambios y otro agente los examina antes de publicarse.

@@ -8,12 +8,17 @@ RAIZ = Path(__file__).parent
 TITULO, LEMA = "Inteligencia artificial en educación", "Guía práctica para el profesorado"
 ORIGINAL = "https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/"
 INDICE = json.loads((RAIZ / "datos/indice.json").read_text(encoding="utf-8"))
+FUENTES = json.loads((RAIZ / "datos/fuentes.json").read_text(encoding="utf-8"))
+NOVEDADES = json.loads((RAIZ / "datos/novedades.json").read_text(encoding="utf-8"))["novedades"]
+WEB = "https://iaeducacion.github.io/"
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 e = html.escape
 
 
 def leer(r): return (RAIZ / r).read_text(encoding="utf-8")
+def fecha(f): return f"{int(f[8:])} de {MESES[int(f[5:7]) - 1]} de {f[:4]}"
 def huella(r): return hashlib.sha256((RAIZ / r).read_bytes()).hexdigest()[:8]
-def hecha(p): return (RAIZ / f"contenido/{p}.md").exists()
+def hecha(p): return p == "novedades" or (RAIZ / f"contenido/{p}.md").exists()
 def dibujo(n): return leer(f"recursos/dibujos/{n}.svg").strip().replace("<svg ", '<svg class="dibujo" aria-hidden="true" ', 1)
 
 
@@ -98,6 +103,8 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t)}</title><meta name="description" content="{e(descripcion)}">
+<link rel="canonical" href="{WEB}{"" if archivo == "index.html" else archivo}">
+<meta property="og:title" content="{e(titulo or TITULO)}"><meta property="og:description" content="{e(descripcion)}"><meta property="og:type" content="website"><meta property="og:url" content="{WEB}{"" if archivo == "index.html" else archivo}"><meta property="og:image" content="{WEB}recursos/compartir.png"><meta property="og:locale" content="es_ES">
 <link rel="icon" href="{r}recursos/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{r}recursos/estilos.css?v={huella("recursos/estilos.css")}">
 <script src="{r}recursos/guia.js?v={huella("recursos/guia.js")}"></script>
@@ -109,7 +116,7 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 {cuerpo}
 <footer><div class="ancho">
 <p>Adaptación actualizada de <a target="_blank" rel="noopener" href="{ORIGINAL}">«Inteligencia artificial en educación»</a>, de Juan José de Haro Ollé, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
-<p><a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>.</p>
+<p>© 2026 <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>. <a href="novedades.html">Versión {NOVEDADES[0]["version"]}, {fecha(NOVEDADES[0]["fecha"])}</a>.</p>
 </div></footer>
 </body></html>
 ''', encoding="utf-8")
@@ -121,7 +128,7 @@ def portada():
                     + "".join(f"<li>{enlace(p, n, '')}</li>" for p, n in a["paginas"]) + "</ul></div></section>" for a in INDICE)
     pagina("index.html", None, intro, f'''<main id="contenido" class="ancho portada">
 <div class="presenta"><h1>{TITULO}</h1><p class="lema">{LEMA}</p>{pandoc(intro)}
-<p><a class="boton" href="hablar-con-la-ia.html">Empezar por hablar con la IA</a></p></div>
+<p><a class="boton" href="que-es-la-ia.html">Empezar la guía</a></p></div>
 <nav class="laminas" aria-label="Índice de la guía">{filas}</nav></main>''', "es-portada")
 
 
@@ -135,8 +142,21 @@ def siguiente(clave):
     return f'<p class="siguiente">Página siguiente: <a href="{hechas[k][0]}.html">{e(hechas[k][1])}</a></p>' if k < len(hechas) else ""
 
 
+def novedades():
+    """La página de cambios sale de datos/novedades.json."""
+    s = "Cambios publicados en la guía, con el más reciente al principio. Cada versión indica las páginas que se han modificado.\n"
+    for v in NOVEDADES:
+        s += f"\n## Versión {v['version']}, {fecha(v['fecha'])}\n\n"
+        s += "".join("- " + (f"[{NOMBRES[c['pagina']]}]({c['pagina']}.html): " if c.get("pagina") else "") + c["texto"] + "\n" for c in v["cambios"])
+    return s
+
+
+NOMBRES = {p: n for a in INDICE for p, n in a["paginas"]}
+
+
 def articulo(ap, clave, nombre):
-    md = leer(f"contenido/{clave}.md")
+    md = novedades() if clave == "novedades" else leer(f"contenido/{clave}.md")
+    md = md.replace("{{comprobado}}", fecha(FUENTES["comprobado"])).replace("{{web}}", WEB)
     entrada, _, resto = md.partition("\n## ")
     partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
     cuerpo = conversacion(clave).join(partes) if len(partes) > 1 else partes[0]
@@ -153,3 +173,5 @@ portada()
 for a in INDICE:
     for p, n in a["paginas"]:
         if hecha(p): articulo(a, p, n)
+(RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{WEB}{x}</loc></url>\n" for x in ["", *(f"{p}.html" for p in NOMBRES)]) + "</urlset>\n", encoding="utf-8")
+(RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {WEB}sitemap.xml\n", encoding="utf-8")

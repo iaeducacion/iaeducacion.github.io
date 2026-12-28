@@ -1,0 +1,13 @@
+{
+ "modelo": "Claude Sonnet 5.6",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Te paso las normas de préstamo de la biblioteca del instituto. Contesta solo con lo que dice el texto y, en cada respuesta, copia entre comillas la frase en la que te basas. Si algo no aparece, dímelo.\n\nNORMAS DE PRÉSTAMO\n1. Se pueden llevar en préstamo dos libros durante quince días.\n2. El préstamo se puede renovar una vez, siempre que nadie haya reservado el libro.\n3. Los diccionarios y las enciclopedias se consultan en la sala.\n4. Si un libro se pierde, se repone el mismo título u otro que indique la persona responsable de la biblioteca.\n5. En vacaciones de Navidad y de Semana Santa, el préstamo se alarga hasta el primer día de clase.\n\nPreguntas:\na) ¿Cuántos días como máximo puedo tener una novela?\nb) ¿Qué multa hay si la devuelvo tarde?\nc) ¿Puedo llevarme un diccionario en verano?"
+  },
+  {
+   "de": "ia",
+   "texto": "**a) ¿Cuántos días como máximo puedo tener una novela?**\n\nEl texto no da un máximo total. El plazo normal es de quince días:\n\n> \"Se pueden llevar en préstamo dos libros durante quince días.\"\n\nSe puede renovar una vez:\n\n> \"El préstamo se puede renovar una vez, siempre que nadie haya reservado el libro.\"\n\nNo dice cuánto dura la renovación. **Si** fuera de otros quince días, serían treinta, pero eso es una suposición.\n\nAdemás, en Navidad y Semana Santa el plazo puede ser distinto:\n\n> \"En vacaciones de Navidad y de Semana Santa, el préstamo se alarga hasta el primer día de clase.\"\n\n**b) ¿Qué multa hay si la devuelvo tarde?**\n\nNo aparece. Las normas no mencionan multas ni otras consecuencias por el retraso, así que no hay ninguna frase que citar.\n\n**c) ¿Puedo llevarme un diccionario en verano?**\n\nSegún el texto, no, porque se consultan en la sala y no se indica ninguna excepción para el verano:\n\n> \"Los diccionarios y las enciclopedias se consultan en la sala.\""
+  }
+ ]
+}

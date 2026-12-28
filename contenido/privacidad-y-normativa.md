@@ -1,0 +1,80 @@
+Hay tres reglas que resuelven casi todas las dudas: utilizar las herramientas que autoriza el centro, no escribir datos personales y no dejar en manos de la IA ninguna decisión sobre el alumnado.
+
+## Datos que no se escriben
+
+Un dato personal es cualquier información que permita identificar a alguien. No hace falta el nombre: «el alumno de 2.º B que llegó de Perú en enero» también identifica.
+
+{{figura:datos|Antes de escribir en el chat se quita lo que identifica a una persona. Llega la dificultad que se quiere resolver, sin nombre ni foto.}}
+
+| En lugar de esto | Se puede escribir esto |
+|---|---|
+| El informe de una alumna con dislexia | «Adapta este texto para una persona que lee con lentitud.» |
+| La lista de clase con las notas | «Propón tres actividades de refuerzo sobre fracciones.» |
+| El correo de una familia | «Redacta una respuesta amable a una queja por exceso de deberes.» |
+| La foto de una excursión | Una imagen sin personas o un dibujo |
+
+Quitar el nombre puede no ser suficiente. En un grupo pequeño, la suma de varios detalles permite reconocer a la persona.
+
+## Herramientas autorizadas
+
+La Agencia Española de Protección de Datos (AEPD) indica que el alumnado solo debería utilizar en el centro herramientas seleccionadas y autorizadas por el responsable ([AEPD, 2026, p. 86](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)). En los centros públicos, el responsable es la Administración educativa; en los concertados y privados, la entidad titular. Antes de empezar conviene preguntar a la dirección qué servicios se pueden utilizar y con qué cuentas.
+
+Las cuentas del centro suelen ofrecer más garantías que las personales. Google, por ejemplo, indica que las conversaciones de Gemini con cuentas educativas no se utilizan para mejorar sus modelos ni las leen revisores ([Google, 2026a](https://support.google.com/gemini/answer/14620100?hl=es&co=DASHER._Family%3DEducation)). Con una cuenta personal, algunas conversaciones sí las examinan personas, y Google pide que no se incluya información confidencial ([Google, 2026b](https://support.google.com/gemini/answer/13594961?hl=es)).
+
+## Edad mínima
+
+En España, una persona puede autorizar el tratamiento de sus datos a partir de los 14 años. Antes es necesario el consentimiento de la familia o de los tutores ([Ley Orgánica 3/2018, artículo 7](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673)). Además, cada servicio establece su propia edad:
+
+| Asistente | Edad mínima con cuenta personal |
+|---|---|
+| [ChatGPT](https://help.openai.com/es-es/articles/8313401-is-chatgpt-safe-for-all-ages) | 13 años, con permiso de la familia hasta los 18 |
+| [Claude](https://www.anthropic.com/legal/consumer-terms) | 18 años |
+| [Copilot](https://www.microsoft.com/es-es/microsoft-copilot/for-individuals/termsofuse) | 13 años o la que fije cada país |
+| [Gemini](https://support.google.com/gemini/answer/13278668?hl=es) | 13 años o la que fije cada país |
+| [Vibe, de Mistral AI](https://legal.mistral.ai/terms/eu-consumers-terms-of-service) | 13 años, con permiso de la familia si es necesario |
+
+*Datos comprobados el {{comprobado}}.*
+
+Cumplir la edad no basta para utilizar el servicio en clase, porque también se necesita la autorización del centro. La AEPD añade que no deberían exigirse tareas que obliguen a crear cuentas personales en servicios externos ([AEPD, 2026, p. 87](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)).
+
+## Entrenamiento con las conversaciones
+
+Muchos servicios utilizan las conversaciones de las cuentas personales para mejorar sus modelos. Se puede desactivar en los ajustes de privacidad o de control de datos. Existen también conversaciones temporales, que no quedan en el historial. Desactivar estas opciones reduce el riesgo, pero no permite escribir datos del alumnado.
+
+## Reglamento europeo de IA
+
+El Reglamento (UE) 2024/1689 regula los sistemas de IA según su riesgo. Estos son los puntos que más afectan a un centro ([texto consolidado de julio de 2026](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727)):
+
+- **Emociones.** Está prohibido utilizar la IA para deducir las emociones de las personas en los centros educativos, salvo por motivos médicos o de seguridad (artículo 5).
+- **Formación.** Las organizaciones que utilizan IA deben tomar medidas para promover los conocimientos necesarios entre su personal (artículo 4).
+- **Alto riesgo.** Se incluyen los sistemas destinados a decidir la admisión, evaluar los resultados del aprendizaje, determinar el nivel educativo que recibirá una persona o vigilar exámenes (anexo III). Sus obligaciones principales se aplicarán desde el 2 de diciembre de 2027 (artículo 113).
+- **Transparencia.** Hay que avisar cuando se difunden imágenes, audios o vídeos generados con IA que podrían pasar por reales (artículo 50).
+
+Preparar una rúbrica o unas preguntas con un asistente no equivale a evaluar con IA. La situación cambia si se le entregan los trabajos del alumnado para que los puntúe. Esta guía desaconseja hacerlo.
+
+## Comprobación rápida
+
+Antes de utilizar una herramienta con el alumnado, todas las respuestas deberían ser afirmativas:
+
+1. ¿El centro la ha autorizado?
+2. ¿Todo el grupo tiene la edad que exige?
+3. ¿Se entra con cuentas del centro o sin cuenta?
+4. ¿Se puede hacer la actividad sin escribir datos personales?
+5. ¿Las familias están informadas?
+6. ¿Hay otra forma de hacer la tarea sin IA?
+
+Esta página resume la normativa y no sustituye las instrucciones de cada Administración educativa.
+
+## Referencias
+
+::: referencias
+Agencia Española de Protección de Datos. (2026). *Guía sobre protección de datos personales en el ámbito educativo*. <https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf>
+
+Google. (2026a). *Usar las aplicaciones de Gemini con una cuenta de trabajo o de centro educativo*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/14620100?hl=es&co=DASHER._Family%3DEducation>
+
+Google. (2026b). *Centro de Privacidad de las Aplicaciones de Gemini*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/13594961?hl=es>
+
+Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. *Boletín Oficial del Estado*, 294. <https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673>
+
+Reglamento (UE) 2024/1689, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial. Texto consolidado de 27 de julio de 2026. <https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727>
+:::

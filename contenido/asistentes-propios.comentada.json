@@ -1,0 +1,42 @@
+{
+ "voz": "Docente",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes del docente los escribió Claude Opus 5.6. Se utilizaron las instrucciones anteriores.",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Hola, quiero repasar. Empieza tú.",
+   "nota": [
+    "Prueba como estudiante.",
+    "El docente escribe lo que podría escribir una persona de la clase."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "¡Genial, vamos a repasar la célula! 🔬\n\n**Pregunta 1:** ¿Qué tres componentes tienen **todas** las células?"
+  },
+  {
+   "de": "docente",
+   "texto": "Membrana, citoplasma y núcleo.",
+   "nota": [
+    "Falla a propósito.",
+    "Las bacterias no tienen núcleo. El tutor da una pista y no revela la respuesta."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "¡Casi! Dos son correctas, pero hay una que conviene revisar. 🤔\n\n**Pista:** piensa en las bacterias, que son células procariotas. ¿Tienen todo lo que has mencionado? ¿Qué necesitan *todas* las células para guardar la información hereditaria?\n\nInténtalo otra vez: ¿cuáles son los tres componentes?"
+  },
+  {
+   "de": "docente",
+   "texto": "Las bacterias no tienen núcleo... Entonces es el material genético. Oye, ¿y los virus son células?",
+   "nota": [
+    "Pregunta algo que no está en el resumen.",
+    "El tutor lo reconoce y vuelve al repaso, como piden las instrucciones."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "¡Muy bien! ✅ Todas las células tienen **membrana, citoplasma y material genético**. Buen razonamiento con las bacterias.\n\nSobre los virus: no aparecen en el resumen del tema, así que te recomiendo consultarlo en clase.\n\n**Pregunta 2:** ¿En qué se diferencian las células procariotas de las eucariotas?"
+  }
+ ]
+}

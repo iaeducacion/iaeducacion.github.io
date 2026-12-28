@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iaeducacion.github.io/sitemap.xml
