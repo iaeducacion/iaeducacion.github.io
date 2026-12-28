@@ -46,6 +46,7 @@ Muchos servicios utilizan las conversaciones de las cuentas personales para mejo
 El Reglamento (UE) 2024/1689 regula los sistemas de IA según su riesgo. Estos son los puntos que más afectan a un centro ([texto consolidado de julio de 2026](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727)):
 
 - **Emociones.** Está prohibido utilizar la IA para deducir las emociones de las personas en los centros educativos, salvo por motivos médicos o de seguridad (artículo 5).
+- **Imágenes íntimas falsas.** Desde el 2 de diciembre de 2026 están prohibidos los sistemas destinados a crear contenido íntimo de una persona identificable sin su consentimiento ([Ministerio para la Transformación Digital y de la Función Pública, 2026](https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/12/manana-entra-en-vigor-la-prohibicion-europea-de-generar-deepfake)). En [Imágenes falsas y convivencia](imagenes-falsas.html) se explica qué hacer ante un caso.
 - **Formación.** Las organizaciones que utilizan IA deben tomar medidas para promover los conocimientos necesarios entre su personal (artículo 4).
 - **Alto riesgo.** Se incluyen los sistemas destinados a decidir la admisión, evaluar los resultados del aprendizaje, determinar el nivel educativo que recibirá una persona o vigilar exámenes (anexo III). Sus obligaciones principales se aplicarán desde el 2 de diciembre de 2027 (artículo 113).
 - **Transparencia.** Hay que avisar cuando se difunden imágenes, audios o vídeos generados con IA que podrían pasar por reales (artículo 50).
@@ -75,6 +76,8 @@ Google. (2026a). *Usar las aplicaciones de Gemini con una cuenta de trabajo o de
 Google. (2026b). *Centro de Privacidad de las Aplicaciones de Gemini*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/13594961?hl=es>
 
 Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. *Boletín Oficial del Estado*, 294. <https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673>
+
+Ministerio para la Transformación Digital y de la Función Pública. (2026). *Mañana entra en vigor la prohibición europea de generar deepfakes sexuales y pornografía infantil con inteligencia artificial*. <https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/12/manana-entra-en-vigor-la-prohibicion-europea-de-generar-deepfake>
 
 Reglamento (UE) 2024/1689, de 13 de junio de 2024, por el que se establecen normas armonizadas en materia de inteligencia artificial. Texto consolidado de 27 de julio de 2026. <https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727>
 :::

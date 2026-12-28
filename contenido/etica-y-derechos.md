@@ -12,7 +12,7 @@ Las condiciones de cada servicio también cuentan. Algunos planes gratuitos, por
 
 - **Subir materiales.** Un libro de texto o los apuntes de otra persona tienen derechos de autor. Es preferible utilizar materiales propios, de dominio público o con una licencia que lo permita.
 - **Imitar a artistas actuales.** Se puede describir una técnica, como la acuarela o el grabado, sin pedir el estilo de una persona concreta.
-- **Personas reales.** No se generan imágenes, vídeos ni voces de estudiantes, docentes o personajes públicos en situaciones que no han ocurrido.
+- **Personas reales.** No se generan imágenes, vídeos ni voces de estudiantes, docentes o personajes públicos en situaciones que no han ocurrido. Si circula una imagen así en el centro, se siguen los pasos de [Imágenes falsas y convivencia](imagenes-falsas.html).
 - **Parecidos.** Si el resultado recuerda a una obra o a un personaje conocidos, se descarta.
 
 ## Licencias para compartir

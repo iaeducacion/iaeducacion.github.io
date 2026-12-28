@@ -241,6 +241,47 @@
    "dato": "Fin de los Gems en las cuentas de centro educativo",
    "url": "https://support.google.com/gemini/answer/18560919?hl=es",
    "cita": "Junio del 2027: cuentas de centro educativo de Workspace"
+  },
+  {
+   "paginas": [
+    "imagenes-falsas",
+    "privacidad-y-normativa"
+   ],
+   "dato": "Prohibición europea de las imágenes íntimas falsas",
+   "url": "https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/12/manana-entra-en-vigor-la-prohibicion-europea-de-generar-deepfake",
+   "cita": "comenzarán a aplicarse en la Unión Europea dos nuevas prohibiciones"
+  },
+  {
+   "paginas": [
+    "imagenes-falsas"
+   ],
+   "dato": "El Canal prioritario no atiende mensajería ni correo",
+   "url": "https://www.aepd.es/preguntas-frecuentes/15-canal-prioritario-para-contenidos-sensibles-en-internet/FAQ-1503-en-que-casos-no-puedo-acudir-a-este-canal",
+   "cita": "ni en aquellos casos en que la difusión se esté produciendo mediante servicios de mensajería instantánea"
+  },
+  {
+   "paginas": [
+    "imagenes-falsas"
+   ],
+   "dato": "Horario del 017",
+   "url": "https://www.incibe.es/linea-de-ayuda-en-ciberseguridad",
+   "cita": "de 8 de la mañana a 11 de la noche, los 365 días del año"
+  },
+  {
+   "paginas": [
+    "imagenes-falsas"
+   ],
+   "dato": "Canal prioritario de la AEPD",
+   "url": "https://www.aepd.es/canalprioritario",
+   "cita": "Si te llega un contenido violento o sexual difundido sin permiso de la víctima"
+  },
+  {
+   "paginas": [
+    "imagenes-falsas"
+   ],
+   "dato": "Deber de comunicación del docente",
+   "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347",
+   "cita": "de forma inmediata a los servicios sociales competentes"
   }
  ]
 }
