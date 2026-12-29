@@ -1,0 +1,66 @@
+{
+ "voz": "Estudiante",
+ "origen": "Conversación mantenida el 28 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes del estudiante los escribió Claude Opus 5.6.",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Tengo un examen sobre la Primera Guerra Mundial, de 4.º de ESO. Te escribo lo que recuerdo de las causas sin mirar los apuntes. No me lo expliques todo: hazme preguntas de una en una sobre lo que falte y avísame si algo está mal, para que lo busque yo.\n\nHabía dos bandos: la Triple Entente (Francia, Reino Unido y Rusia) y la Triple Alianza (Alemania, Austria-Hungría e Italia). Los países competían por las colonias y fabricaban muchas armas. En 1914 mataron en Sarajevo al archiduque Francisco Fernando y empezó la guerra, con Italia luchando al lado de Alemania.",
+   "nota": [
+    "Escribe primero lo que recuerda.",
+    "Se ha examinado a sí mismo antes de pedir ayuda. También fija las reglas: preguntas de una en una y avisos sin la corrección."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Buena base: los dos bloques están bien, igual que la competencia colonial, la carrera de armamentos y el atentado de Sarajevo.\n\n⚠️ **Revisa una cosa:** lo de Italia luchando al lado de Alemania. Que formara parte de la Triple Alianza no significa que hiciera eso en la guerra. Busca qué hizo en 1914 y en 1915.\n\n**Primera pregunta:** además de las colonias y las armas, había un sentimiento que enfrentaba a unos países con otros y que era especialmente explosivo en los Balcanes. ¿Cuál era y qué ejemplo recuerdas?"
+  },
+  {
+   "de": "docente",
+   "texto": "Lo he mirado en el libro. Italia se declaró neutral en 1914 y en 1915 entró con la Entente. La causa que me falta es el nacionalismo: Serbia quería unir a los eslavos del sur y parte de ellos vivía en Austria-Hungría. Siguiente pregunta.",
+   "nota": [
+    "Busca la corrección en el libro.",
+    "La IA señala dónde hay un error y el estudiante lo resuelve con una fuente fiable."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "✅ Correcto, las dos cosas. Has explicado muy bien por qué Serbia y Austria-Hungría chocaban.\n\n**Segunda pregunta:** el atentado enfrentaba en principio a Austria-Hungría con Serbia. ¿Cómo pasó de ser un conflicto entre esos dos países a una guerra en la que entraron las grandes potencias? Cuéntame los pasos que recuerdes, en orden."
+  },
+  {
+   "de": "docente",
+   "texto": "No lo sé. Dame una pista, pero no la respuesta.",
+   "nota": [
+    "Pide una pista.",
+    "Reconocer que no lo sabe es información útil. Con la pista todavía tiene que pensar la respuesta."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "**Pista:** piensa en una fila de fichas de dominó. Cada país tenía amigos o protegidos, y cuando uno declaraba la guerra, otro se sentía obligado a reaccionar.\n\nEmpieza por esta ficha: cuando Austria-Hungría atacó a Serbia, **¿qué gran potencia se consideraba protectora de los eslavos de los Balcanes?** Y después, ¿qué aliado de Austria-Hungría respondió a ese movimiento?"
+  },
+  {
+   "de": "docente",
+   "texto": "Creo que ya lo tengo. Austria-Hungría atacó a Serbia, Rusia defendió a Serbia, Alemania apoyó a Austria-Hungría y después entraron Francia y Reino Unido por las alianzas. ¿Está completo? Si falta algo, dime solo qué tengo que repasar.",
+   "nota": [
+    "Pregunta qué debe repasar.",
+    "Al no pedir la respuesta completa, recibe una lista breve de lo que le falta."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "La secuencia principal está bien. Repasa:\n\n1. **El motivo concreto por el que entró Reino Unido.** \"Por las alianzas\" se queda corto: busca qué hizo Alemania con un pequeño país neutral.\n2. **La rivalidad entre Francia y Alemania** anterior a 1914, como causa de fondo: busca qué territorios se disputaban."
+  },
+  {
+   "de": "docente",
+   "texto": "Lo repasaré. Prepárame tres preguntas para dentro de tres días, sin las respuestas. Que una me obligue a relacionar varias causas.",
+   "nota": [
+    "Reparte el repaso.",
+    "Volver sobre el tema varios días después ayuda a recordarlo. Las preguntas sin respuesta evitan la tentación de leerlas."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Aquí tienes tres preguntas para el **31 de diciembre**. Contéstalas sin mirar los apuntes:\n\n1. ¿Por qué Italia, que formaba parte de la Triple Alianza, acabó luchando en el otro bando?\n2. ¿Qué hizo que Reino Unido entrara en la guerra en 1914, y qué enfrentaba a Francia y Alemania desde antes?\n3. **De relacionar:** \"Si no hubieran asesinado al archiduque, no habría habido guerra\". ¿Estás de acuerdo? Razónalo relacionando al menos tres causas y explicando cómo se influían entre sí.\n\nGuárdalas, porque yo no puedo enviarte un aviso ese día. Cuando las tengas, escribe aquí tus respuestas y te diré qué revisar."
+  }
+ ]
+}

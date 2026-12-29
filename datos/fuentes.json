@@ -530,6 +530,70 @@
    "dato": "Cómo se hace la evaluación VCER",
    "url": "https://vibe-coding-educativo.github.io/vibe-responsable/es/vcer.html",
    "cita": "La evaluación la hace una IA a partir de un archivo de instrucciones que se descarga de la guía."
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Modo de estudio de ChatGPT",
+   "url": "https://help.openai.com/es-es/articles/11780217",
+   "cita": "El modo de estudio está disponible en todos los planes de ChatGPT"
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Enfoque socrático del modo de estudio de ChatGPT",
+   "url": "https://help.openai.com/es-es/articles/11780217",
+   "cita": "siguiendo un enfoque socrático"
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Cómo se abre el modo de estudio de ChatGPT",
+   "url": "https://help.openai.com/es-es/articles/11780217",
+   "cita": "selecciona + y busca Estudiar"
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Respuestas directas en el modo de estudio de ChatGPT",
+   "url": "https://help.openai.com/es-es/articles/11780217",
+   "cita": "en ocasiones puede darte una respuesta directa"
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Aprendizaje guiado de Gemini",
+   "url": "https://support.google.com/gemini/answer/16448384?hl=es",
+   "cita": "usar las aplicaciones de Gemini como profesor particular"
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Cómo se abre el aprendizaje guiado de Gemini",
+   "url": "https://support.google.com/gemini/answer/16448384?hl=es",
+   "cita": "Abajo, haz clic en Más herramientas"
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Tarjetas y cuestionarios de Gemini Notebook",
+   "url": "https://support.google.com/gemininotebook/answer/16958963?hl=es",
+   "cita": "Las tarjetas didácticas y los cuestionarios te ayudan a dominar el material"
+  },
+  {
+   "paginas": [
+    "estudiar-con-la-ia"
+   ],
+   "dato": "Cómo se abren las tarjetas y los cuestionarios de Gemini Notebook",
+   "url": "https://support.google.com/gemininotebook/answer/16958963?hl=es",
+   "cita": "En el panel \"Studio\", selecciona \"Tarjetas didácticas\" o \"Cuestionarios\" para empezar."
   }
  ]
 }

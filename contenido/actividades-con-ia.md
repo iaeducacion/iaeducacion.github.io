@@ -18,7 +18,7 @@ Este uso se puede enseñar en clase, con el chat en la pantalla del aula, antes 
 
 > Voy a repasar la Ilustración. Hazme preguntas de una en una y espera mi respuesta. Si me equivoco, dame una pista antes de corregirme. No me des la solución hasta que lo haya intentado dos veces.
 
-A veces la IA olvida la condición y da la respuesta. En ese caso basta con recordársela.
+A veces la IA olvida la condición y da la respuesta. En ese caso basta con recordársela. En [Estudiar con la IA](estudiar-con-la-ia.html) hay una rutina completa y una sesión para enseñar a repasar.
 
 ## Ideas para distintas materias
 

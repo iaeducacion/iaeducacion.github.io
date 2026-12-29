@@ -115,7 +115,7 @@ En la práctica, conviene intentarlo primero y pedir ayuda después. Esa ayuda e
 | Comprender por qué ocurre algo | El método socrático |
 | Defender una postura o revisar un argumento | El método socrático |
 | Encontrar un error en un ejercicio propio | El método socrático, después de intentarlo |
-| Aprender fechas, fórmulas o vocabulario | Preguntas cortas de repaso, repartidas en varios días |
+| Aprender fechas, fórmulas o vocabulario | [Preguntas cortas de repaso](estudiar-con-la-ia.html), repartidas en varios días |
 | Empezar un tema del que no se sabe nada | Primero la explicación de clase o el libro |
 | Hay prisa por resolver una duda sencilla | Una explicación breve, y después explicarla con palabras propias |
 
