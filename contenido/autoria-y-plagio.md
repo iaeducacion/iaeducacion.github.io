@@ -13,9 +13,13 @@ El Marco para la integración de la IA generativa en las tareas educativas (MIAE
 | [4. Cocreación](https://jjdeharo.github.io/miae/v2.1/es/#nivel-4) | Elabora el trabajo en un diálogo continuo, en el que ambas partes aportan contenido. |
 | [5. La persona supervisa](https://jjdeharo.github.io/miae/v2.1/es/#nivel-5) | Encarga el trabajo completo a la IA y revisa el resultado. |
 
+{{figura:niveles|Los seis niveles del MIAE en un trabajo de investigación.}}
+
 Un nivel más alto no significa más calidad ni más aprendizaje. El nivel se elige según lo que la tarea debe enseñar y se indica en el enunciado:
 
+::: ejemplo
 > **Uso de la IA en esta tarea: nivel 2.** Puedes pedirle ideas y ayuda para organizar el índice. La búsqueda de información y la redacción son tuyas.
+:::
 
 El Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF) propone otra escala, en forma de semáforo ([INTEF, 2026, p. 46](https://www.libreria.educacion.gob.es/libro/guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo_187146/)). Es preferible que todo el centro utilice la misma.
 
@@ -23,7 +27,9 @@ El Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado
 
 El alumnado añade al final del trabajo unas líneas sobre cómo ha utilizado la IA. Una declaración útil cuenta qué se pidió y qué se hizo con la respuesta:
 
+::: ejemplo
 > He utilizado un asistente de IA para buscar ideas. Le pedí posibles apartados para un trabajo sobre el río Llobregat y me propuso ocho. Elegí tres y añadí otro sobre las sequías. He redactado el texto sin IA. Nivel 2 del MIAE.
+:::
 
 Declarar el uso permitido no debe perjudicar la nota. Si se penaliza, el alumnado aprenderá a ocultarlo.
 

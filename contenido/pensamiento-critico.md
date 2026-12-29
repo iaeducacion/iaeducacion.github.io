@@ -12,6 +12,8 @@ Una docente de Biología pide a la IA un texto con tres errores escogidos. Así 
 - **¿Qué falta?** Se mira desde qué punto de vista está escrita la respuesta, a quién no menciona y si presenta una opinión como si fuera la única.
 - **¿Sirve para la tarea?** Una respuesta correcta puede ser demasiado general, demasiado difícil o contestar a otra pregunta.
 
+{{figura:revisar|Tres preguntas para revisar una respuesta de la IA.}}
+
 Pedir a la misma IA que revise su respuesta puede descubrir algún fallo, pero no sustituye la comprobación. Tampoco basta con que ofrezca enlaces: hay que abrirlos y leer si dicen lo mismo.
 
 ## Conocimiento necesario

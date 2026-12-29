@@ -6,6 +6,8 @@ ChatGPT, Copilot y Gemini crean imágenes desde el mismo chat. En la petición c
 
 > Haz una ilustración horizontal para una ficha de 1.º de ESO. Muestra un huerto escolar en primavera, visto desde arriba, con cuatro bancales y un depósito de agua de lluvia. Estilo de dibujo a tinta con colores suaves. No pongas texto ni personas.
 
+{{figura:huerto|Lo que pide el mensaje: un huerto visto desde arriba, con cuatro bancales y un depósito de agua de lluvia.}}
+
 Los cambios se piden en la misma conversación: «quita un bancal» o «acerca el depósito». Con una cuenta personal, Gemini permite crear imágenes desde los 13 años o la edad que fije el país, y editarlas desde los 18 ([Google, 2026a](https://support.google.com/gemini/answer/14286560?hl=es)).
 
 ### Usos con más garantías
@@ -17,6 +19,8 @@ Los cambios se piden en la misma conversación: «quita un bancal» o «acerca e
 | Ilustrar una época histórica | Hay que revisar objetos, ropa y edificios |
 | Esquemas de anatomía, circuitos o mapas | Es preferible una imagen de una fuente fiable |
 | Texto dentro de la imagen | Se comprueba letra por letra o se añade después |
+
+{{figura:garantias|En qué usos funciona bien una imagen de la IA y en cuáles hay que revisarla o buscar otra.}}
 
 Para imágenes científicas o históricas se pueden buscar fotografías y esquemas reales en [Wikimedia Commons](https://commons.wikimedia.org/?uselang=es) o en [Procomún](https://procomun.intef.es/), del INTEF. En ambos casos se consulta la licencia de cada archivo.
 

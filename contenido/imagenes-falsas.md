@@ -94,7 +94,9 @@ Estos datos se entregan solo a la Agencia, por su canal oficial, y nunca se escr
 
 La propuesta está pensada para 3.º de ESO, dura unos 50 minutos y no necesita pantallas. Se trabaja con un caso inventado y no se muestra ninguna imagen. Antes conviene hablar con orientación, por si alguien del grupo ha vivido algo parecido.
 
+::: ejemplo
 > Un domingo, Vera recibe en un grupo de mensajería una foto de Noa, una compañera de otra clase. Parece un desnudo, pero alguien la ha hecho con una aplicación. Varias personas responden con risas y una pregunta si puede pasarla. El lunes, la imagen aparece también en una red social.
+:::
 
 1. **Lectura del caso (5 minutos).** Se lee en voz alta y se aclara que es inventado. Nadie tiene que contar experiencias propias.
 2. **Las personas del caso (10 minutos).** Por parejas se anota qué puede sentir Noa y qué puede hacer cada persona del grupo: la que creó la foto, la que se ríe, la que calla y Vera.

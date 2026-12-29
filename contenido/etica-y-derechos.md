@@ -23,13 +23,19 @@ Un material hecho con IA se puede publicar con una licencia Creative Commons si 
 
 Indicar cómo se ha utilizado la IA da confianza y sirve de ejemplo al alumnado. Basta una frase:
 
+::: ejemplo
 > Texto escrito por el Departamento de Biología. Las preguntas se han preparado con ayuda de una IA y las ha revisado el profesorado. Imagen de portada generada con IA.
+:::
 
 El Marco para la integración de la IA generativa en las tareas educativas (MIAE) permite expresarlo con un nivel del 0 al 5 ([De Haro, 2026](https://jjdeharo.github.io/miae/v2.1/es/)). En los trabajos del alumnado se aplica lo explicado en [Autoría y plagio](autoria-y-plagio.html).
 
 Cuando se citan palabras de una IA, se indican la empresa, la fecha, el nombre del modelo y la dirección. En normas APA:
 
+::: ejemplo
 > OpenAI. (2026). *ChatGPT* [Modelo de lenguaje de gran tamaño]. https://chatgpt.com
+:::
+
+{{figura:declarar|Tres cosas que se hacen antes de compartir un material preparado con IA.}}
 
 La IA no se cita como fuente de un dato. Hay que buscar el documento original y citarlo.
 
@@ -40,6 +46,8 @@ Los modelos aprenden de textos e imágenes que contienen prejuicios. Es fácil c
 - qué personas aparecen, qué hacen y quién falta;
 - si se presentan como universales costumbres de un solo país;
 - si los nombres, las familias y las situaciones se parecen a los del grupo.
+
+{{figura:sesgos|El mismo oficio, antes y después de pedir una versión más variada.}}
 
 Se puede pedir a la IA una versión más variada, pero la revisión final corresponde al docente.
 

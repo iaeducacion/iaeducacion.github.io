@@ -17,6 +17,8 @@ El alumnado puede aprender sobre la IA sin abrir ninguna cuenta. Las dos primera
 | En pequeño grupo | Cada equipo utiliza una herramienta autorizada y anota qué le ha pedido y qué ha cambiado. |
 | De forma individual | Cada persona la utiliza para una parte concreta de la tarea y declara cómo lo ha hecho. |
 
+{{figura:formas|Cuatro formas de llevar la IA al aula. Las dos primeras no necesitan cuentas del alumnado.}}
+
 {{figura:pantalla|La IA en la pantalla del aula. El docente maneja el chat y el grupo decide qué preguntar, sin que nadie necesite una cuenta.}}
 
 ## Aprendizaje antes que resultado
@@ -29,11 +31,13 @@ De ahí se deduce una recomendación práctica: primero se aprende sin IA y desp
 
 Unas normas breves, comentadas con el grupo, evitan muchas dudas. Este es un ejemplo que se puede adaptar:
 
+::: ejemplo
 > 1. En cada tarea se indica si se puede utilizar la IA y para qué.
 > 2. No escribimos datos personales, ni nuestros ni de otras personas.
 > 3. Comprobamos los datos en otra fuente antes de utilizarlos.
 > 4. Explicamos cómo hemos utilizado la IA.
 > 5. Podemos explicar con nuestras palabras todo lo que entregamos.
+:::
 
 ## Información para las familias
 

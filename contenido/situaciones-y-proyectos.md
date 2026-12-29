@@ -22,6 +22,8 @@ La conversación anterior avanza de las decisiones generales a los detalles. El 
 4. **Las sesiones.** Se pide una tabla con lo que hace y lo que entrega el alumnado en cada una.
 5. **Los materiales.** Se preparan al final, sesión a sesión, cuando el plan ya no va a cambiar.
 
+{{figura:orden|El orden de trabajo, de las decisiones generales a los detalles.}}
+
 Pedir la situación de aprendizaje completa en un solo mensaje da un documento largo y difícil de revisar. Si la propuesta inicial no convence, también obliga a rehacerlo todo.
 
 ## Revisión del plan

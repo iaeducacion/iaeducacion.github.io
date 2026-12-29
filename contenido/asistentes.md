@@ -21,6 +21,8 @@ Todos tienen un plan gratuito con límites de uso, que cambian con frecuencia. L
 - **Va a utilizarlo el alumnado.** Primero se comprueban [la edad y la autorización](privacidad-y-normativa.html).
 - **No se quiere enviar nada fuera del ordenador.** Existen [modelos que funcionan sin conexión](software-libre.html).
 
+{{figura:eleccion|Por dónde empezar a elegir, según la situación.}}
+
 ## Prueba con una tarea propia
 
 Las comparaciones publicadas envejecen en pocos meses. Es más útil hacer una prueba:

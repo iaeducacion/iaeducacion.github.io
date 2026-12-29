@@ -37,7 +37,9 @@ La guía también crece con lo que va apareciendo. Cada semana, otros agentes bu
 
 Los contenidos se publican con licencia [Creative Commons Reconocimiento-CompartirIgual 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Se pueden copiar, adaptar y compartir si se cita la autoría y se mantiene la misma licencia. Esta es una forma de citarla:
 
+::: ejemplo
 > De Haro, J. J. (2026). *Inteligencia artificial en educación: guía práctica para el profesorado*. {{web}}. Adaptación de la guía homónima del Cedec. CC BY-SA 4.0.
+:::
 
 El programa que genera la web tiene licencia AGPL 3.0 o posterior. La letra es [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/), con licencia SIL Open Font License, y los iconos de los botones son de [Lucide](https://lucide.dev/), con licencia ISC.
 

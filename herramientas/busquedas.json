@@ -184,5 +184,8 @@
 {"q": "funciona el metodo socratico", "vale": ["metodo-socratico#resultados-de-los-estudios"]},
 {"q": "preguntas socraticas de historia", "vale": ["metodo-socratico#ejemplos-para-varias-materias"]},
 {"q": "como repasar un examen con la ia", "vale": ["estudiar-con-la-ia#una-rutina-para-estudiar", "estudiar-con-la-ia#un-repaso-comentado", "estudiar-con-la-ia#"]},
-{"q": "modo de estudio chatgpt", "vale": ["estudiar-con-la-ia#funciones-preparadas-para-estudiar"]}
+{"q": "modo de estudio chatgpt", "vale": ["estudiar-con-la-ia#funciones-preparadas-para-estudiar"]},
+{"q": "alumnos que hablan con chatgpt de sus problemas", "vale": ["chatbots-confidentes#", "chatbots-confidentes#por-qué-apetece-y-qué-no-puede-hacer", "chatbots-confidentes#si-alguien-cuenta-un-problema-real"]},
+{"q": "novio virtual ia", "vale": ["chatbots-confidentes#", "chatbots-confidentes#por-qué-apetece-y-qué-no-puede-hacer"]},
+{"q": "telefono anar", "vale": ["chatbots-confidentes#personas-y-servicios-de-ayuda"]}
 ]

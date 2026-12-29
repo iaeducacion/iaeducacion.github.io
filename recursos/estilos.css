@@ -135,6 +135,14 @@ figure { margin: .4rem 0; } figcaption { color: var(--suave); margin-top: .5rem;
   .fichas td { padding: .15rem 0; border: 0; } .fichas td:first-child { font-weight: 700; } .fichas tr { padding: .6rem 0; border-bottom: 1px solid var(--raya); }
   .fichas td:not(:first-child)::before { content: attr(data-t); display: block; color: var(--suave); font-size: .92em; }
 }
+/* Los iconos que dicen qué es cada parte (ADR 5) */
+.marca { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--t); color: var(--c); } .marca .icono { width: 1.4rem; height: 1.4rem; }
+article h2:has(.marca), .resumen h2 { position: relative; padding-left: 3.25rem; min-height: 2.5rem; display: flow-root; align-content: center; } .resumen .marca { background: var(--c); color: var(--sobre); }
+.pliego > summary:has(.marca) > span { padding-left: 3.25rem; } .pliego[open] > summary .marca { background: var(--c); color: var(--sobre); }
+.aqui a { display: inline-flex; align-items: center; gap: .45rem; } .aqui .icono { flex: none; width: 1.15rem; height: 1.15rem; color: var(--c); }
+.rotulo { display: flex; align-items: center; gap: .5rem; color: var(--c); font-weight: 700; } .voz { display: inline-flex; align-items: center; gap: .4rem; } .voz .icono { width: 1.2rem; height: 1.2rem; }
+blockquote.ejemplo { background: var(--p) !important; border: 1px solid var(--raya); border-left: 5px solid var(--c); border-radius: 4px !important; }
+.plegable .leyenda > summary { margin-top: .8rem; } .leyenda li { display: grid; grid-template-columns: 1.25rem 1fr; gap: .6rem; align-items: start; } .leyenda .icono { color: var(--c); }
 /* Páginas largas (ADR 4): resumen, apartados plegados, conversación por pasos, pestañas y citas en una ventana */
 .resumen { margin: 1.6rem 0 0; padding: 1rem 1.4rem 1.1rem; background: var(--t); border-radius: 10px; } .resumen h2 { margin: 0; font-size: 1.25rem; color: var(--c); } .resumen ul { margin: .5rem 0 0; padding-left: 1.2rem; max-width: 72ch; } .resumen li { margin: .3rem 0; } .resumen li::marker { color: var(--c); }
 .mando { font: inherit; font-weight: 650; min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid var(--c); border-radius: 6px; background: var(--p); color: var(--c); cursor: pointer; } .mando:hover:not(:disabled) { background: var(--t); } .mando:disabled { opacity: .45; cursor: default; } .mando.lleno { background: var(--c); color: var(--sobre); } .mando.lleno:hover:not(:disabled) { background: color-mix(in srgb, var(--c) 85%, var(--tinta)); }

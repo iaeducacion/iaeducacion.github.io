@@ -24,6 +24,8 @@ La IA trabaja mejor sobre un material que ya existe. Se puede pegar una ficha, u
 
 Un libro de texto o una ficha comercial tienen derechos de autor. Su uso se trata en el apartado «Ética y derechos de autor».
 
+{{figura:ficha|De un error de la clase a una ficha comprobada, en cuatro pasos.}}
+
 ## Formato del resultado
 
 Una respuesta del chat se puede copiar en cualquier procesador de textos. Algunos asistentes también entregan un archivo listo para descargar. Claude, por ejemplo, crea documentos de Word, presentaciones, hojas de cálculo y PDF, también con la cuenta gratuita ([Anthropic, 2026](https://support.claude.com/es/articles/12111783-create-and-edit-files-with-claude)).

@@ -8,6 +8,8 @@ La IA puede ayudar a preparar rúbricas, preguntas y ejemplos para practicar. En
 | Preparar preguntas y sus soluciones | Subir exámenes, redacciones o grabaciones del alumnado |
 | Crear ejercicios de repaso sobre un error frecuente en la clase | Hacer informes o perfiles de una persona |
 
+{{figura:conysin|Lo que se puede preparar con la IA y lo que queda en manos del docente.}}
+
 El Reglamento europeo de IA incluye entre los sistemas de alto riesgo los destinados a «evaluar los resultados del aprendizaje» ([Reglamento (UE) 2024/1689, anexo III](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727)). Las obligaciones de estos sistemas se aplicarán, con carácter general, desde el 2 de diciembre de 2027 ([AEPD, 2026, p. 85](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)).
 
 El reglamento no prohíbe evaluar con IA. La guía del Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF) contempla incluso los borradores de corrección, si se cumplen los requisitos legales ([INTEF, 2026, p. 39](https://www.libreria.educacion.gob.es/libro/guia-sobre-el-uso-de-la-inteligencia-artificial-en-el-ambito-educativo_187146/)). La Agencia Española de Protección de Datos (AEPD) exige una herramienta autorizada, una evaluación de impacto previa, información a las familias y supervisión humana ([AEPD, 2026, p. 85](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)). Un docente no puede reunir esas condiciones por su cuenta con un chat de uso general.

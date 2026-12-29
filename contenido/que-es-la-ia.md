@@ -32,11 +32,13 @@ Suele funcionar mejor cuando se le da el material de partida y cuando la persona
 | **Su información puede ser antigua.** El entrenamiento termina en una fecha. | Para lo reciente se activa la búsqueda y se abren las fuentes. |
 | **No conoce al grupo.** Solo dispone de lo que se le cuenta. | Las decisiones sobre el alumnado las toma el docente. |
 
+{{figura:limitaciones|Cinco limitaciones de la IA y qué se hace ante cada una.}}
+
 Otra característica es que la misma pregunta puede recibir respuestas distintas. Por eso no se debe esperar que dos personas obtengan el mismo resultado con el mismo mensaje.
 
 ## Una conversación no es una persona
 
-Los asistentes escriben con amabilidad y en primera persona, lo que puede hacer pensar que comprenden o sienten. Conviene explicar al alumnado que habla con un programa. Ante un problema personal o de salud, debe acudir a una persona adulta de confianza. En [Actividades para el aula](actividades-con-ia.html) hay una sesión de tutoría sobre los chatbots que se usan como amigos o confidentes.
+Los asistentes escriben con amabilidad y en primera persona, lo que puede hacer pensar que comprenden o sienten. Conviene explicar al alumnado que habla con un programa. Ante un problema personal o de salud, debe acudir a una persona adulta de confianza. La página [Chatbots como confidentes](chatbots-confidentes.html) propone una sesión de tutoría para tratarlo.
 
 ## Vocabulario básico
 

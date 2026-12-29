@@ -8,6 +8,8 @@ Un docente copia en el chat las normas de préstamo de una biblioteca y hace tre
 
 Pedir la frase exacta permite comprobar la respuesta con rapidez, buscándola en el documento. Permitir que la IA diga «no aparece» reduce el riesgo de que invente.
 
+{{figura:documento|La respuesta se comprueba buscando la frase en el documento.}}
+
 ## Trabajo con varios documentos
 
 [Gemini Notebook](https://notebooklm.google.com), llamado NotebookLM hasta julio de 2026, contesta a partir de las fuentes que se añaden y enlaza cada respuesta con el fragmento correspondiente. También prepara cuestionarios, tarjetas de estudio y resúmenes en audio ([Google, 2026a](https://support.google.com/notebooklm/answer/16958963?hl=es)). Algunos usos para el profesorado son:
@@ -29,6 +31,8 @@ Los asistentes pueden buscar páginas y resumirlas con enlaces. Es útil para em
 2. **Abrir los enlaces** de los datos que se vayan a utilizar.
 3. **Buscar la frase o la cifra** en la página original.
 4. **Citar el documento original**, y no la conversación.
+
+{{figura:busqueda|Cuatro pasos para usar un dato encontrado con la IA.}}
 
 Un buen mensaje inicial sería:
 

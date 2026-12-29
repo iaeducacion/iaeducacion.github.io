@@ -1,6 +1,22 @@
 {
  "novedades": [
   {
+   "version": "1.14",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "texto": "Cada parte de la guía lleva un icono que dice qué es: una sesión de aula, una conversación comentada, unas comprobaciones o una precaución, entre otras. El índice explica qué indica cada uno, y los recuadros distinguen los mensajes para la IA de los textos de ejemplo."
+    },
+    {
+     "texto": "Dieciséis páginas tienen infografías o dibujos nuevos, que resumen sus pasos, sus comparaciones o sus preguntas."
+    },
+    {
+     "pagina": "chatbots-confidentes",
+     "texto": "la sesión de tutoría sobre los chatbots como confidentes tiene su propia página. Antes estaba en «Actividades para el aula»."
+    }
+   ]
+  },
+  {
    "version": "1.13",
    "fecha": "2026-12-29",
    "cambios": [

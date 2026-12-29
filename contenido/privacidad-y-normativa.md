@@ -86,6 +86,8 @@ Antes de utilizar una herramienta con el alumnado, todas las respuestas debería
 5. ¿Las familias están informadas?
 6. ¿Hay otra forma de hacer la tarea sin IA?
 
+{{figura:antesdeusar|Las seis preguntas. Si alguna respuesta es «no», la herramienta todavía no se utiliza.}}
+
 Esta página resume la normativa y no sustituye las instrucciones de cada Administración educativa.
 
 ## Referencias

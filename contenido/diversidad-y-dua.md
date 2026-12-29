@@ -28,6 +28,8 @@ En un grupo de 1.º de ESO, parte del alumnado lee despacio y otra parte está a
 
 Simplificar un texto puede cambiar su contenido. Para detectarlo, se pide a la IA una lista de lo que ha quitado, añadido o modificado y se compara con el original.
 
+{{figura:barrera|Se describe la barrera, y el material cambia sin rebajar el objetivo.}}
+
 ## Datos que no se dan
 
 Un diagnóstico, un informe psicopedagógico o una adaptación curricular contienen datos personales, y los de salud tienen una protección especial. No se copian en el chat, ni siquiera sin el nombre. La Agencia Española de Protección de Datos (AEPD) recuerda que quitarlo «no convierte la información en anónima» ([AEPD, 2026, p. 85](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)).

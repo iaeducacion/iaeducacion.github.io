@@ -15,6 +15,8 @@ La IA no conoce el centro ni el grupo, y rellena los huecos con suposiciones. An
 - **Las condiciones del aula**, como el tiempo, los agrupamientos y los medios disponibles.
 - **El tipo de respuesta que se espera**: varias ideas breves, un borrador completo o una opinión.
 
+{{figura:contexto|Cuatro datos que mejoran la respuesta desde el primer mensaje.}}
+
 El mensaje que se escribe a una IA se llama ***prompt***. Existen fórmulas para redactarlo, como indicar siempre un papel, una tarea y un contexto. Pueden servir de recordatorio, pero no es necesario aprenderlas, porque los datos que faltan se añaden en el mensaje siguiente.
 
 ## Cambios que se pueden pedir

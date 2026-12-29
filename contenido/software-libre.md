@@ -27,6 +27,8 @@ Para la primera prueba:
 3. Se desconecta Internet y se le pide que simplifique un texto breve.
 4. Se compara el resultado con el de un asistente en línea.
 
+{{figura:primeraprueba|La primera prueba de un asistente en el propio ordenador.}}
+
 Los modelos pequeños se defienden bien al resumir o reescribir un texto que se les da. Se equivocan más con los datos, el cálculo y las lenguas con menos presencia en Internet.
 
 El uso local reduce los riesgos para la privacidad, pero no exime de cumplir la normativa. Los datos del alumnado siguen necesitando la autorización del centro.

@@ -12,6 +12,7 @@ VCER = "https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomen
 INDICE = json.loads((RAIZ / "datos/indice.json").read_text(encoding="utf-8"))
 FUENTES = json.loads((RAIZ / "datos/fuentes.json").read_text(encoding="utf-8"))
 BUSQUEDA = json.loads((RAIZ / "datos/busqueda.json").read_text(encoding="utf-8"))
+ICONOS = json.loads((RAIZ / "datos/iconos.json").read_text(encoding="utf-8"))
 NOVEDADES = json.loads((RAIZ / "datos/novedades.json").read_text(encoding="utf-8"))["novedades"]
 WEB = "https://iaeducacion.github.io/"
 MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
@@ -29,6 +30,29 @@ def icono(n):
     s = re.sub(r"<!--.*?-->", "", leer(f"recursos/iconos/{n}.svg"), flags=re.S)
     return ('<svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
             + re.search(r"<svg[^>]*>(.*)</svg>", s, re.S).group(1).strip() + "</svg>")
+
+
+def marca(tipo):
+    """El icono de una parte de la guía, siempre el mismo para la misma clase de contenido (ADR 5)."""
+    n, texto = ICONOS["tipos"][tipo]
+    return f'<i class="marca" title="{e(texto)}" aria-hidden="true">{icono(n)}</i>'
+
+
+def tipo_de(clave, ide, titulo, dentro):
+    """Qué es un apartado: lo dice una excepción, la conversación que contiene o su título."""
+    if x := ICONOS["excepciones"].get(f"{clave}#{ide}"): USADAS.add(f"{clave}#{ide}"); return x
+    if ide != "referencias" and '<div class="charla' in dentro: return "conversacion"
+    return next((t for r, t in ICONOS["reglas"] if re.search(r, titulo, re.I)), "explicacion")
+
+
+USADAS = set()
+
+
+def recuadros(h):
+    """Un texto recuadrado dice qué es: un mensaje para la IA o, dentro de «::: ejemplo», un texto de ejemplo."""
+    rotulo = lambda n, t: f'<p class="rotulo">{icono(n)}{t}</p>'
+    h = re.sub(r'<div class="ejemplo">\s*<blockquote>(.*?)</blockquote>\s*</div>', lambda m: f'<blockquote class="ejemplo">{rotulo("file-text", "Texto de ejemplo")}{m.group(1)}</blockquote>', h, flags=re.S)
+    return h.replace("<blockquote>", f'<blockquote>{rotulo("message-square-text", "Mensaje para la IA")}')
 
 
 def tabla(m):
@@ -74,7 +98,7 @@ def conversacion(clave, pasos=False):
     s = []
     for m in c["mensajes"]:
         nota = f'<aside class="nota"><b>{e(m["nota"][0])}</b> {e(m["nota"][1])}</aside>' if "nota" in m else ""
-        s.append(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div>{nota}</div>')
+        s.append(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{icono("user-round" if m["de"] == "docente" else "message-square-more")}{voz(m)}</span>{pandoc(m["texto"], True)}</div>{nota}</div>')
         if "figura" in m:
             s.append(f'<figure>{dibujo(m["figura"][0])}<figcaption>{e(m["figura"][1])}</figcaption></figure>')
     if pasos:
@@ -87,7 +111,7 @@ def conversacion(clave, pasos=False):
         return f'<div class="charla" data-pasos>{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
     if not any("[…]" in m["texto"] for m in c["mensajes"]):  # ya se ve entera
         return f'<div class="charla">{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
-    toda = "".join(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div></div>' for m in entera["mensajes"])
+    toda = "".join(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{icono("user-round" if m["de"] == "docente" else "message-square-more")}{voz(m)}</span>{pandoc(m["texto"], True)}</div></div>' for m in entera["mensajes"])
     return (f'<div class="charla">{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
             f'<details class="entera"><summary>Conversación completa</summary><div class="charla sola">{toda}</div></details>')
 
@@ -185,6 +209,7 @@ NOMBRES = {p: n for a in INDICE for p, n in a["paginas"]}
 
 def limpio(h):
     h = re.sub(r'<figure class="interactivo".*?<figcaption>(.*?)</figcaption>.*?</figure>', r" \1 ", h, flags=re.S)
+    h = re.sub(r'<p class="rotulo">.*?</p>', "", h)
     h = re.sub(r"<svg.*?</svg>|<details class=\"entera\">.*</details>|<span class=\"voz\">.*?</span>", " ", h, flags=re.S)
     h = re.sub(r"</t[dh]>(?=\s*<t[dh])", " · ", h); h = re.sub(r"(?<![.:;!?])</(tr|li)>", ". ", h)
     return re.sub(r"\s+([.,;:)])", r"\1", re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"</?(a|em|strong|code|b)\b[^>]*>", "", h))))).strip()
@@ -200,6 +225,7 @@ def indexar(ap, clave, nombre, entrada, cuerpo):
 
 
 SITIOS = []
+LEYENDA = '<details class="leyenda s-guia"><summary>Qué indica cada icono</summary><ul>' + "".join(f"<li>{icono(n)}{e(t)}</li>" for n, t in ICONOS["tipos"].values()) + "</ul></details>"
 
 
 def pestanas(m):
@@ -234,19 +260,20 @@ def articulo(ap, clave, nombre):
     md = md.replace("{{comprobado}}", fecha(FUENTES["comprobado"])).replace("{{web}}", WEB)
     entrada, _, resto = md.partition("\n## "); larga = "{{dentro|" in resto
     entrada, _, resumen = entrada.partition("\n::: resumen\n"); resumen = pandoc(resumen.strip().removesuffix(":::")) if resumen else ""
-    partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
+    partes = recuadros(pandoc("## " + resto)).split("<p>{{conversacion}}</p>")
     cuerpo = conversacion(clave, larga).join(partes) if len(partes) > 1 else partes[0]
     cuerpo = re.sub(r"<p>\{\{figura:([a-z]+)\|(.*?)\}\}</p>", lambda m: figura(m.group(1), html.unescape(m.group(2))), cuerpo)
     cuerpo = re.sub(r"<p>\{\{interactivo:([a-z]+)\|(.*?)\}\}</p>", lambda m: interactivo(m.group(1), html.unescape(m.group(2))), cuerpo)
     cuerpo = re.sub(r"<p>\{\{dentro\|(.*?)\}\}</p>", r'<p class="dentro">\1</p>', cuerpo)
     cuerpo = re.sub(r'<div class="pestanas">(.*?)</div>', pestanas, cuerpo, flags=re.S)
     indexar(ap, clave, nombre, pandoc(entrada) + resumen, cuerpo)
-    titulos = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
-    apartados = f'''<nav class="aqui" aria-label="Apartados de esta página"><ul>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in titulos if i != "referencias")}</ul></nav>'''
+    titulos = [] if clave == "novedades" else [(i, t, tipo_de(clave, i, limpio(t), x)) for i, t, x in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>(.*?)(?=<h2 id=|\Z)', cuerpo, re.S)]
+    for i, t, x in titulos: cuerpo = cuerpo.replace(f'<h2 id="{i}">', f'<h2 id="{i}">{marca(x)}', 1)
+    apartados = f'''<nav class="aqui" aria-label="Apartados de esta página"><ul>{"".join(f'<li><a href="#{i}">{icono(ICONOS["tipos"][x][0])}{t}</a></li>' for i, t, x in titulos if i != "referencias")}</ul></nav>'''
     pagina(f"{clave}.html", nombre, re.sub(r"\s+", " ", entrada).strip(), f'''<div class="ancho libro s-{ap["id"]}">
-<nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div>{lenguetas("", clave)}</div></details></nav>
+<nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div>{lenguetas("", clave)}{LEYENDA}</div></details></nav>
 <main id="contenido"><div class="cabeza">{dibujo(ap["id"])}<div><h1>{e(nombre)}</h1><div class="entrada">{pandoc(entrada)}</div></div></div>
-{f'<section class="resumen" aria-labelledby="en-pocas-palabras"><h2 id="en-pocas-palabras">En pocas palabras</h2>{resumen}</section>' if resumen else ""}{"" if larga else apartados}
+{f'<section class="resumen" aria-labelledby="en-pocas-palabras"><h2 id="en-pocas-palabras">{marca("resumen")}En pocas palabras</h2>{resumen}</section>' if resumen else ""}{"" if larga else apartados}
 <article>{plegar(citar(cuerpo)) if larga else cuerpo}</article>{siguiente(clave)}</main></div>''')
 
 
@@ -260,6 +287,7 @@ texto = "window.INDICE=" + json.dumps(SITIOS, ensure_ascii=False, separators=(",
 for f in [RAIZ / "index.html", *(RAIZ / x["p"] for x in SITIOS if not x["a"])]:
     f.write_text(re.sub(r"(?<=\d) %", "\u00a0%", f.read_text(encoding="utf-8")).replace('"recursos/indice.js?v="', f'"recursos/indice.js?v={huella("recursos/indice.js")}"'), encoding="utf-8")
 if perdidas := set(BUSQUEDA["preguntas"]) - {f'{x["p"][:-5]}#{x["a"]}' for x in SITIOS}: print("datos/busqueda.json habla de apartados que ya no existen:", ", ".join(sorted(perdidas)))
+if sobran := set(ICONOS["excepciones"]) - USADAS: print("datos/iconos.json habla de apartados que ya no existen:", ", ".join(sorted(sobran)))
 # Una página retirada sigue llevando a la que la sustituye, para que no se rompan los enlaces de otras webs
 RETIRADAS = json.loads(leer("datos/retiradas.json")) if (RAIZ / "datos/retiradas.json").exists() else {}
 for vieja, nueva in RETIRADAS.items():
