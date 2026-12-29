@@ -32,12 +32,13 @@
     // Al llegar al apartado se señalan las palabras. Van en la dirección solo hasta entonces
     const llega = (id, palabras) => {
       $$('mark.hallado').forEach(m => m.replaceWith(...m.childNodes));
-      const d = id ? document.getElementById(id) : $('.cabeza'); if (!d) return;
+      const d = id ? hay(id) : $('.cabeza'); if (!d) return;
       d.scrollIntoView({ block: 'start' });
-      const zona = [d]; if (id) for (let x = d.nextElementSibling; x && !/^H[23]$/.test(x.tagName); x = x.nextElementSibling) zona.push(x);
+      const zona = [d]; if (d.closest('summary')) zona.push(d.closest('.pliego').lastElementChild); else if (id) for (let x = d.nextElementSibling; x && !/^H[23]$/.test(x.tagName); x = x.nextElementSibling) zona.push(x);
       const llano = t => [...t].map(c => c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()).join(''), textos = [];
       zona.forEach(z => { const w = document.createTreeWalker(z, NodeFilter.SHOW_TEXT, n => n.parentElement.closest('svg, .entera') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT); while (w.nextNode()) textos.push(w.currentNode); });
       textos.forEach(n => { const si = [...n.data.matchAll(/[\p{L}\p{N}]+/gu)].filter(m => palabras.includes(llano(m[0]))).map(m => ({ i: m.index, f: m.index + m[0].length })); if (si.length) { const f = senala(n.data, si); $$('mark', f).forEach(m => m.className = 'hallado'); n.replaceWith(f); } });
+      if (id) $('mark.hallado')?.closest('.paso[hidden], .pestanas > section[hidden]')?.dispatchEvent(new Event('beforematch'));
     };
     $('ol', cuadro).addEventListener('click', e => {
       const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault();
@@ -51,6 +52,75 @@
       const d = document.getElementById(id); let quieta = true; ['wheel', 'touchstart', 'keydown'].forEach(x => addEventListener(x, () => { quieta = false; }, { once: true, passive: true }));
       if (d) [400, 900].forEach(ms => setTimeout(() => { if (quieta) d.scrollIntoView({ block: 'start', behavior: 'instant' }); }, ms));
     }); }
+  }
+
+  // Las páginas largas (ADR 4). Todo se ve sin JavaScript; aquí se añaden los pasos, las pestañas y las ventanas de las citas
+  const hay = (id, d = id && document.getElementById(id)) => { d?.closest('.pestanas > section')?.dispatchEvent(new Event('beforematch')); const p = d?.closest('.pliego'); if (p) p.open = true; return d; };
+  const boton = (t, clase, alPulsar) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.className = clase; b.onclick = alPulsar; return b; };
+  // Compartir la página: siempre su dirección pública, aunque se esté viendo una copia
+  function compartir() {
+    const abre = document.querySelector('.abre-compartir'); if (!('popover' in HTMLElement.prototype)) { abre.remove(); return; }
+    const url = document.querySelector('link[rel=canonical]').href, v = document.createElement('div'); v.id = 'compartir'; v.popover = 'auto';
+    const op = (t, s, haz) => { const b = boton('', '', haz), n = document.createElement('b'), d = document.createElement('span'); n.textContent = t; d.textContent = s; b.append(n, d); v.append(b); return b; };
+    if (navigator.share) op('Enviar', 'Con la aplicación que se elija', () => { v.hidePopover(); navigator.share({ title: document.title, url }).catch(() => {}); });
+    const copia = op('Copiar el enlace', 'Para pegarlo en un mensaje o una publicación', async () => {
+      let bien = true; try { await navigator.clipboard.writeText(url); } catch (_) { const c = document.createElement('textarea'); c.value = url; v.append(c); c.select(); bien = document.execCommand('copy'); c.remove(); }
+      copia.firstChild.textContent = bien ? 'Enlace copiado' : 'No se ha podido copiar'; setTimeout(() => { v.hidePopover(); copia.firstChild.textContent = 'Copiar el enlace'; }, 1400);
+    });
+    copia.firstChild.setAttribute('role', 'status'); document.body.append(v);
+    abre.popoverTargetElement = v; v.addEventListener('toggle', e => abre.setAttribute('aria-expanded', e.newState === 'open'));
+    const pon = () => { const r = abre.getBoundingClientRect(); v.style.top = r.bottom + 8 + 'px'; v.style.left = Math.max(16, Math.min(r.right - v.offsetWidth, innerWidth - v.offsetWidth - 16)) + 'px'; };
+    v.addEventListener('toggle', e => e.newState === 'open' && pon()); addEventListener('resize', () => v.hidePopover());
+  }
+  function larga() {
+    const $$ = (s, d = document) => [...d.querySelectorAll(s)], pliegos = $$('.pliego');
+    if (pliegos.length) {
+      const todos = boton('', 'mando', () => { const abrir = pliegos.some(p => !p.open); pliegos.forEach(p => p.open = abrir); });
+      const pon = () => todos.textContent = pliegos.some(p => !p.open) ? 'Desplegar todo' : 'Plegar todo'; pon();
+      pliegos.forEach(p => p.addEventListener('toggle', pon));
+      const d = document.createElement('p'); d.className = 'todos'; d.append(todos); pliegos[0].before(d);
+    }
+    $$('.charla[data-pasos]').forEach(c => {
+      const pasos = $$('.paso', c); if (pasos.length < 2) return; let k = 0, entera = false;
+      const barra = document.createElement('div'), n = document.createElement('output'); barra.className = 'mandos';
+      const pon = () => {
+        c.classList.toggle('porpasos', !entera); pasos.forEach((p, i) => entera || i === k ? p.removeAttribute('hidden') : p.setAttribute('hidden', 'until-found'));
+        barra.hidden = entera; antes.disabled = !k; despues.disabled = k === pasos.length - 1; n.textContent = `${k + 1} de ${pasos.length}`; modo.textContent = entera ? 'Ver paso a paso' : 'Ver entera';
+      };
+      const ve = i => { k = i; pon(); if (c.getBoundingClientRect().top < 70 || pasos[k].getBoundingClientRect().bottom > innerHeight - 70) c.scrollIntoView({ block: 'start' }); if (document.activeElement === document.body) (despues.disabled ? antes : despues).focus({ preventScroll: true }); };
+      const antes = boton('Anterior', 'mando', () => ve(k - 1)), despues = boton('Siguiente', 'mando lleno', () => ve(k + 1)), modo = boton('', 'enlace', () => { entera = !entera; pon(); c.scrollIntoView({ block: 'start' }); });
+      pasos.forEach((p, i) => p.addEventListener('beforematch', () => { k = i; pon(); }));       // lo que encuentra «Buscar en la página»
+      const arriba = document.createElement('p'); arriba.className = 'modo'; arriba.append(modo); barra.append(antes, n, despues); c.prepend(arriba); c.append(barra); pon();
+    });
+    $$('.pestanas').forEach((c, x) => {
+      const hojas = $$(':scope > section', c), lista = document.createElement('div'); lista.className = 'lista-pestanas'; lista.setAttribute('role', 'tablist');
+      const ve = i => hojas.forEach((h, j) => { j === i ? h.removeAttribute('hidden') : h.setAttribute('hidden', 'until-found'); const b = lista.children[j]; b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+      hojas.forEach((h, i) => {
+        const t = h.querySelector('h3'), b = boton(t.textContent, '', () => ve(i)); t.className = 'oculto'; b.id = `pestana-${x}-${i}`; h.id = `hoja-${x}-${i}`;
+        b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', h.id); h.setAttribute('role', 'tabpanel'); h.setAttribute('aria-labelledby', b.id); h.addEventListener('beforematch', () => ve(i)); lista.append(b);
+      });
+      lista.onkeydown = e => { const i = [...lista.children].indexOf(document.activeElement), j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: hojas.length - 1 }[e.key]; if (j === undefined) return; e.preventDefault(); const y = (j + hojas.length) % hojas.length; ve(y); lista.children[y].focus(); };
+      c.prepend(lista); ve(0);
+    });
+    if ($$('a.cita').length && 'popover' in HTMLElement.prototype) {
+      const v = document.createElement('div'); v.id = 'cita'; v.popover = 'auto'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-label', 'Referencia'); document.querySelector('.libro').append(v);
+      document.addEventListener('click', e => {
+        const a = e.target.closest('a.cita'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const p = document.createElement('p'), ir = document.createElement('a'); p.innerHTML = document.getElementById(a.dataset.ref).innerHTML; p.querySelector('a')?.remove();
+        ir.href = a.href; ir.target = '_blank'; ir.rel = 'noopener'; ir.textContent = 'Abrir la fuente'; v.replaceChildren(p, ir); v.showPopover();
+        const r = a.getClientRects()[0], w = v.offsetWidth, h = v.offsetHeight, abajo = r.bottom + 8 + h < innerHeight;
+        v.style.left = Math.max(16, Math.min(r.left, document.documentElement.clientWidth - w - 16)) + 'px'; v.style.top = Math.max(16, abajo ? r.bottom + 8 : r.top - h - 8) + 'px'; ir.focus({ preventScroll: true });
+      });
+      addEventListener('scroll', () => v.matches(':popover-open') && v.hidePopover(), { passive: true });
+    }
+    // Un enlace a un apartado lo abre; al imprimir sale todo
+    const ve = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && !id.includes('~')) hay(id)?.scrollIntoView({ block: 'start' }); };
+    addEventListener('hashchange', ve); if (pliegos.length) ve();
+    document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) hay(decodeURIComponent(a.hash.slice(1))); });
+    let quien = [];
+    addEventListener('beforeprint', () => { quien = [...pliegos.filter(p => !p.open).map(p => { p.open = true; return () => p.open = false; }), ...$$('.paso[hidden], .pestanas > section[hidden]').map(p => { p.removeAttribute('hidden'); return () => p.setAttribute('hidden', 'until-found'); }), ...$$('.pestanas h3.oculto').map(t => { t.className = ''; return () => t.className = 'oculto'; })]; });
+    addEventListener('afterprint', () => { quien.forEach(f => f()); quien = []; });
   }
 
   const raiz = document.documentElement, oscuro = matchMedia('(prefers-color-scheme: dark)');
@@ -73,6 +143,6 @@
       catch (_) { getSelection().selectAllChildren(c); b.textContent = 'Seleccionado: cópialo con Ctrl+C'; }
       setTimeout(() => b.textContent = rotulo, 2500);
     });
-    buscador();
+    larga(); compartir(); buscador();
   });
 })();

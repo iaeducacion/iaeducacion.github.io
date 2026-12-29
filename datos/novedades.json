@@ -1,6 +1,15 @@
 {
  "novedades": [
   {
+   "version": "1.9",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "texto": "Botón para compartir en todas las páginas, y una imagen propia de cada una al enviar su enlace."
+    }
+   ]
+  },
+  {
    "version": "1.8",
    "fecha": "2026-12-29",
    "cambios": [

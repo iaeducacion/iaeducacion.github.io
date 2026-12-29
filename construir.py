@@ -65,8 +65,9 @@ def comprobar_literal(clave, corta, entera):
                 raise SystemExit(f"{clave}: este fragmento no es literal:\n{trozo[:300]}")
 
 
-def conversacion(clave):
-    """La conversación abreviada, con el comentario de cada mensaje; debajo, plegada, la completa sin retocar."""
+def conversacion(clave, pasos=False):
+    """La conversación abreviada, con el comentario de cada mensaje; debajo, plegada, la completa sin retocar.
+    En una página larga (ADR 4) va por pasos: cada uno, un mensaje y su respuesta."""
     c, entera = json.loads(leer(f"contenido/{clave}.comentada.json")), json.loads(leer(f"contenido/{clave}.conversacion.json"))
     comprobar_literal(clave, c["mensajes"], entera["mensajes"])
     voz = lambda m: c.get("voz", "Docente") if m["de"] == "docente" else "Claude"
@@ -76,6 +77,14 @@ def conversacion(clave):
         s.append(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div>{nota}</div>')
         if "figura" in m:
             s.append(f'<figure>{dibujo(m["figura"][0])}<figcaption>{e(m["figura"][1])}</figcaption></figure>')
+    if pasos:
+        juntos = []
+        for x in s:
+            if x.startswith('<div class="turno docente"') or not juntos: juntos.append("")
+            juntos[-1] += x
+        s = [f'<div class="paso">{x}</div>' for x in juntos]
+    if pasos and not any("[…]" in m["texto"] for m in c["mensajes"]):
+        return f'<div class="charla" data-pasos>{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
     if not any("[…]" in m["texto"] for m in c["mensajes"]):  # ya se ve entera
         return f'<div class="charla">{"".join(s)}</div><p class="origen">{e(c["origen"])}</p>'
     toda = "".join(f'<div class="turno {m["de"]}"><div class="mensaje"><span class="voz">{voz(m)}</span>{pandoc(m["texto"], True)}</div></div>' for m in entera["mensajes"])
@@ -99,7 +108,8 @@ def lenguetas(raiz, actual):
 
 
 def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
-    r = ""
+    r = ""; muestra = archivo[:-5] if (RAIZ / f"recursos/compartir/{archivo[:-5]}.png").exists() else ""       # herramientas/compartir.py
+    muestra = f"recursos/compartir/{muestra}.png" if muestra else "recursos/compartir.png"
     t = TITULO if titulo is None else f"{titulo} | {TITULO}"
     (RAIZ / archivo).write_text(f'''<!DOCTYPE html>
 <html lang="es" class="{clase}">
@@ -107,7 +117,7 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t)}</title><meta name="description" content="{e(descripcion)}">
 <link rel="canonical" href="{WEB}{"" if archivo == "index.html" else archivo}">
-<meta property="og:title" content="{e(titulo or TITULO)}"><meta property="og:description" content="{e(descripcion)}"><meta property="og:type" content="website"><meta property="og:url" content="{WEB}{"" if archivo == "index.html" else archivo}"><meta property="og:image" content="{WEB}recursos/compartir.png"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="{e(titulo or TITULO)}"><meta property="og:description" content="{e(descripcion)}"><meta property="og:type" content="website"><meta property="og:url" content="{WEB}{"" if archivo == "index.html" else archivo}"><meta property="og:image" content="{WEB}{muestra}?v={huella(muestra)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="es_ES">
 <link rel="icon" href="{r}recursos/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{r}recursos/estilos.css?v={huella("recursos/estilos.css")}">
 <script src="{r}recursos/guia.js?v={huella("recursos/guia.js")}"></script>
@@ -115,7 +125,7 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header><div class="ancho"><a class="sitio" href="{r}index.html"><img src="{r}recursos/logo.svg" alt="" width="34" height="34"><span>{TITULO}</span></a>
-<div class="utiles"><button type="button" class="abre-buscar" title="Buscar en la guía" aria-keyshortcuts="Control+K /">{icono("search")}<span>Buscar</span></button>
+<div class="utiles"><button type="button" class="abre-compartir" title="Compartir esta página" aria-label="Compartir esta página" aria-expanded="false">{icono("share-2")}</button><button type="button" class="abre-buscar" title="Buscar en la guía" aria-keyshortcuts="Control+K /">{icono("search")}<span>Buscar</span></button>
 <button type="button" class="tema" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar entre tema claro y oscuro">{icono("moon")}{icono("sun")}</button></div></div></header>
 {cuerpo}
 <footer><div class="ancho">
@@ -192,21 +202,52 @@ def indexar(ap, clave, nombre, entrada, cuerpo):
 SITIOS = []
 
 
+def pestanas(m):
+    """Ejemplos equivalentes, uno por ###. Sin JavaScript se ven seguidos."""
+    return '<div class="pestanas">' + "".join(f"<section>{x}</section>" for x in re.split(r"(?=<h3 id=)", m.group(1).strip()) if x.strip()) + "</div>"
+
+
+def citar(cuerpo):
+    """Cada cita de la que hay referencia la enseña en una ventana al pulsarla, sin bajar al final (recursos/guia.js)."""
+    antes, marca, refs = cuerpo.partition('<div class="referencias">'); donde = {}
+    def numera(m):
+        u = re.search(r'href="([^"#]+)', m.group(1)); n = len(donde)
+        if not u: return m.group(0)
+        donde[u.group(1)] = f"ref-{n + 1}"; return f'<p id="ref-{n + 1}">{m.group(1)}</p>'
+    refs = re.sub(r"<p>(.*?)</p>", numera, refs, flags=re.S)
+    return re.sub(r'<a (target="_blank" rel="noopener" href="([^"#]+)[^"]*")', lambda m: f'<a class="cita" data-ref="{donde[m.group(2)]}" {m.group(1)}' if m.group(2) in donde else m.group(0), antes) + marca + refs
+
+
+def plegar(cuerpo):
+    """Una página larga (ADR 4): cada apartado, plegado, con una frase que dice qué hay dentro. El primero queda abierto."""
+    s = ""
+    for i, x in enumerate(re.split(r"(?=<h2 id=)", cuerpo)):
+        m = re.match(r'(<h2 id="([^"]+)">.*?</h2>)\s*(<p class="dentro">.*?</p>)?(.*)', x, re.S)
+        if not m: s += x; continue
+        frase = re.sub("</?p[^>]*>", "", m.group(3) or ("Las fuentes citadas en la página." if m.group(2) == "referencias" else ""))
+        s += f'<details class="pliego"{"" if "<details" in s else " open"}><summary>{m.group(1)}<span>{frase}</span></summary><div class="dentro">{m.group(4)}</div></details>'
+    return s
+
+
 def articulo(ap, clave, nombre):
     md = novedades() if clave == "novedades" else leer(f"contenido/{clave}.md")
     md = md.replace("{{comprobado}}", fecha(FUENTES["comprobado"])).replace("{{web}}", WEB)
-    entrada, _, resto = md.partition("\n## ")
+    entrada, _, resto = md.partition("\n## "); larga = "{{dentro|" in resto
+    entrada, _, resumen = entrada.partition("\n::: resumen\n"); resumen = pandoc(resumen.strip().removesuffix(":::")) if resumen else ""
     partes = pandoc("## " + resto).split("<p>{{conversacion}}</p>")
-    cuerpo = conversacion(clave).join(partes) if len(partes) > 1 else partes[0]
+    cuerpo = conversacion(clave, larga).join(partes) if len(partes) > 1 else partes[0]
     cuerpo = re.sub(r"<p>\{\{figura:([a-z]+)\|(.*?)\}\}</p>", lambda m: figura(m.group(1), html.unescape(m.group(2))), cuerpo)
     cuerpo = re.sub(r"<p>\{\{interactivo:([a-z]+)\|(.*?)\}\}</p>", lambda m: interactivo(m.group(1), html.unescape(m.group(2))), cuerpo)
-    indexar(ap, clave, nombre, pandoc(entrada), cuerpo)
+    cuerpo = re.sub(r"<p>\{\{dentro\|(.*?)\}\}</p>", r'<p class="dentro">\1</p>', cuerpo)
+    cuerpo = re.sub(r'<div class="pestanas">(.*?)</div>', pestanas, cuerpo, flags=re.S)
+    indexar(ap, clave, nombre, pandoc(entrada) + resumen, cuerpo)
     titulos = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', cuerpo)
+    apartados = f'''<nav class="aqui" aria-label="Apartados de esta página"><ul>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in titulos if i != "referencias")}</ul></nav>'''
     pagina(f"{clave}.html", nombre, re.sub(r"\s+", " ", entrada).strip(), f'''<div class="ancho libro s-{ap["id"]}">
 <nav class="indice" aria-label="Índice de la guía"><details class="plegable" open><summary>Índice de la guía</summary><div>{lenguetas("", clave)}</div></details></nav>
 <main id="contenido"><div class="cabeza">{dibujo(ap["id"])}<div><h1>{e(nombre)}</h1><div class="entrada">{pandoc(entrada)}</div></div></div>
-<nav class="aqui" aria-label="Apartados de esta página"><ul>{"".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in titulos if i != "referencias")}</ul></nav>
-<article>{cuerpo}</article>{siguiente(clave)}</main></div>''')
+{f'<section class="resumen" aria-labelledby="en-pocas-palabras"><h2 id="en-pocas-palabras">En pocas palabras</h2>{resumen}</section>' if resumen else ""}{"" if larga else apartados}
+<article>{plegar(citar(cuerpo)) if larga else cuerpo}</article>{siguiente(clave)}</main></div>''')
 
 
 portada()
