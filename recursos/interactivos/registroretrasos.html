@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Retrasos 2.º ESO</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  [hidden] { display: none !important; }
+  html { font-size: 100%; }
+  body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.25; background: #fff; color: #111; overflow-wrap: break-word; }
+  main { max-width: 62rem; margin: 0 auto; padding: 0.25rem 0.4rem; }
+  header, #demo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem; }
+  h1 { font-size: 1.1rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 0 0 0.15rem; }
+  input, select, button, textarea { font: inherit; color: #111; background: #fff; border: 2px solid #333; border-radius: 0.3rem; max-width: 100%; }
+  input, select, button { min-height: 2.25rem; padding: 0.1rem 0.4rem; }
+  input, select { width: 100%; }
+  input[type="date"] { -webkit-appearance: none; appearance: none; display: block; }
+  button { cursor: pointer; font-weight: 700; }
+  button.principal { background: #003b80; border-color: #003b80; color: #fff; }
+  :focus-visible { outline: 3px solid #b45300; outline-offset: 1px; }
+  [aria-invalid="true"] { border: 4px double #a00000; }
+  #estado { font-weight: 700; font-size: 0.9rem; margin: 0; }
+  #estado.pendiente { border: 2px dashed #111; padding: 0 0.3rem; }
+  #demo { background: #fff1b8; border: 2px solid #333; border-radius: 0.3rem; padding: 0.15rem 0.3rem; margin-top: 0.25rem; }
+  .campo { display: flex; flex-direction: column; font-weight: 700; font-size: 0.9rem; }
+  .campo input, .campo select { font-size: 1rem; }
+  #anotar { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.3rem; align-items: end; margin-top: 0.3rem; }
+  #abrirNuevo { grid-column: 1 / -1; }
+  #nuevo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.3rem; margin-top: 0.3rem; }
+  #nuevo .campo { flex: 1 1 7rem; }
+  #archivo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.3rem; margin-top: 0.3rem; }
+  #archivo button { font-size: 0.9rem; line-height: 1.1; padding: 0.1rem 0.2rem; }
+  .fila { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+  #mensaje:not(:empty) { margin-top: 0.3rem; padding: 0.3rem; border: 2px solid #155724; border-left-width: 0.5rem; font-weight: 700; }
+  #mensaje.error:not(:empty) { border: 3px dashed #a00000; color: #800000; }
+  #pregunta, #visor { border: 2px solid #333; border-radius: 0.3rem; padding: 0.4rem; margin-top: 0.3rem; }
+  #pregunta p { margin: 0 0 0.3rem; font-weight: 700; }
+  textarea { width: 100%; font-family: ui-monospace, monospace; margin-bottom: 0.3rem; }
+  .columnas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 1rem; align-items: start; margin-top: 0.4rem; }
+  .columnas section { border-top: 2px solid #333; padding-top: 0.25rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem; padding: 0.1rem 0; border-top: 1px solid #777; }
+  li .fila { margin-left: auto; }
+  li button { min-height: 2rem; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border-bottom: 1px solid #777; padding: 0 0.3rem; text-align: right; }
+  th:first-child { text-align: left; }
+  .nota { font-size: 0.8rem; margin: 0.3rem 0 0; }
+
+  @media (min-width: 40rem) {
+    html { font-size: clamp(1.125rem, 0.8rem + 0.8vw, 1.5rem); }
+  }
+  @media (min-width: 48rem) {
+    #anotar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) auto auto; }
+    #abrirNuevo { grid-column: auto; }
+    #archivo { display: flex; }
+    #archivo button { padding: 0.1rem 0.6rem; }
+  }
+  @media (min-width: 50rem) {
+    .columnas { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Retrasos 2.º ESO</h1>
+    <p id="estado" aria-live="polite"></p>
+  </header>
+
+  <div id="demo">
+    <strong>⚠ Datos inventados</strong>
+    <button type="button" id="vaciar">Empezar vacío</button>
+  </div>
+
+  <section aria-label="Anotar un retraso">
+    <form id="anotar" novalidate autocomplete="off">
+      <label class="campo">Código
+        <select id="codigo"></select>
+      </label>
+      <label class="campo">Fecha
+        <input type="date" id="fecha">
+      </label>
+      <label class="campo">Minutos (1-55)
+        <input type="number" id="minutos" min="1" max="55" step="1" inputmode="numeric">
+      </label>
+      <button type="submit" class="principal">Anotar</button>
+      <button type="button" id="abrirNuevo" aria-expanded="false" aria-controls="nuevo">Código nuevo</button>
+    </form>
+    <form id="nuevo" novalidate autocomplete="off" hidden>
+      <label class="campo">Nuevo (ej.: K7)
+        <input type="text" id="textoCodigo" maxlength="3" autocapitalize="characters" spellcheck="false">
+      </label>
+      <button type="submit">Crear código</button>
+    </form>
+  </section>
+
+  <div id="archivo">
+    <button type="button" id="guardar">Guardar archivo</button>
+    <button type="button" id="abrir">Abrir archivo</button>
+    <button type="button" id="ver" aria-expanded="false" aria-controls="visor">Ver el archivo</button>
+  </div>
+  <input type="file" id="selector" accept=".csv,text/csv,text/plain,application/vnd.ms-excel" hidden>
+
+  <div id="mensaje" role="status"></div>
+
+  <div id="pregunta" role="group" aria-labelledby="textoPregunta" hidden>
+    <p id="textoPregunta" aria-live="assertive"></p>
+    <div class="fila">
+      <button type="button" id="si"></button>
+      <button type="button" id="no"></button>
+    </div>
+  </div>
+
+  <section id="visor" hidden>
+    <h2>Contenido del archivo</h2>
+    <textarea id="texto" rows="8" readonly aria-label="Texto exacto del archivo CSV"></textarea>
+    <div class="fila">
+      <button type="button" id="copiar">Copiar texto</button>
+      <button type="button" id="yaGuardado">Ya lo he guardado</button>
+    </div>
+  </section>
+
+  <div class="columnas">
+    <section>
+      <h2 id="tituloUltimos" tabindex="-1">Últimos 5 retrasos</h2>
+      <ul id="ultimos"></ul>
+    </section>
+    <section>
+      <h2>Por código</h2>
+      <table>
+        <thead><tr><th scope="col">Código</th><th scope="col">Retrasos</th><th scope="col">Minutos</th></tr></thead>
+        <tbody id="totales"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <p class="nota">Nada se guarda ni se envía: guarda el archivo antes de cerrar.</p>
+</main>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const CABECERA = "tipo;codigo;fecha;minutos";
+const PATRON = /^[A-Z][0-9]{1,2}$/;
+
+let codigos = [];
+let retrasos = [];      // en orden de anotación
+let inventados = false;
+let guardado = "";      // texto de la última versión guardada
+let porBorrar = null;
+let respuestas = null;
+
+/* ---------- Utilidades ---------- */
+function isoLocal(d) {
+  const dos = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + dos(d.getMonth() + 1) + "-" + dos(d.getDate());
+}
+function fechaValida(f) {
+  if (!/^20\d{2}-\d{2}-\d{2}$/.test(f)) return false;
+  const [a, m, d] = f.split("-").map(Number);
+  const x = new Date(Date.UTC(a, m - 1, d));
+  return x.getUTCMonth() === m - 1 && x.getUTCDate() === d;
+}
+const fechaBonita = f => f.split("-").reverse().join("/");
+const fechaCorta = f => f.slice(8) + "/" + f.slice(5, 7) + "/" + f.slice(2, 4);
+const minutosValidos = t => /^\d{1,2}$/.test(t) && Number(t) >= 1 && Number(t) <= 55;
+const mismoCodigo = (a, b) => a[0] === b[0] && Number(a.slice(1)) === Number(b.slice(1));
+const ordenar = lista => [...lista].sort((a, b) =>
+  a[0].localeCompare(b[0]) || Number(a.slice(1)) - Number(b.slice(1)));
+
+function crear(etiqueta, texto) {
+  const e = document.createElement(etiqueta);
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+function boton(texto, accion, nombre) {
+  const b = crear("button", texto);
+  b.type = "button";
+  if (nombre) b.setAttribute("aria-label", nombre);
+  b.addEventListener("click", accion);
+  return b;
+}
+function decir(texto, error) {
+  const m = $("mensaje");
+  m.className = error ? "error" : "";
+  m.textContent = texto ? (error ? "⚠ Error: " : "✔ ") + texto : "";
+  if (texto) m.scrollIntoView({ block: "nearest" });
+}
+function fallo(campo, texto) {
+  campo.setAttribute("aria-invalid", "true");
+  decir(texto, true);
+  campo.focus();
+}
+function limpiarErrores() {
+  document.querySelectorAll("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid"));
+}
+
+/* ---------- Confirmaciones dentro de la página ---------- */
+function preguntar(texto, textoSi, textoNo, alSi, alNo) {
+  decir("");
+  $("pregunta").hidden = false;
+  $("textoPregunta").textContent = texto;
+  $("si").textContent = textoSi;
+  $("no").textContent = textoNo;
+  respuestas = { si: alSi, no: alNo };
+  $("no").focus();
+}
+function cerrarPregunta() {
+  $("pregunta").hidden = true;
+  respuestas = null;
+}
+function responder(cual) {
+  if (!respuestas) return;
+  const accion = respuestas[cual];
+  cerrarPregunta();
+  accion();
+}
+$("si").addEventListener("click", () => responder("si"));
+$("no").addEventListener("click", () => responder("no"));
+
+/* ---------- Archivo ---------- */
+function generarCSV() {
+  const lineas = [CABECERA];
+  if (inventados) lineas.push("inventados;;;");
+  ordenar(codigos).forEach(c => lineas.push("codigo;" + c + ";;"));
+  retrasos.forEach(r => lineas.push(["retraso", r.c, r.f, r.m].join(";")));
+  return lineas.join("\n") + "\n";
+}
+
+function leerCSV(texto) {
+  const lineas = texto.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
+  while (lineas.length && lineas[lineas.length - 1] === "") lineas.pop();
+  if (lineas[0] !== CABECERA) {
+    throw new Error("la primera línea no es «" + CABECERA + "».");
+  }
+  const datos = { codigos: [], retrasos: [], inventados: false };
+  const lineaRetraso = [];
+  for (let i = 1; i < lineas.length; i++) {
+    const mal = motivo => { throw new Error("línea " + (i + 1) + ": " + motivo); };
+    const partes = lineas[i].split(";");
+    if (partes.length !== 4) mal("debe tener cuatro columnas separadas por punto y coma.");
+    const [tipo, c, f, m] = partes;
+    if (tipo === "inventados" && !c && !f && !m) {
+      datos.inventados = true;
+    } else if (tipo === "codigo" && !f && !m) {
+      if (!PATRON.test(c)) mal("el código no es una letra y uno o dos números.");
+      if (datos.codigos.some(x => mismoCodigo(x, c))) mal("código repetido.");
+      datos.codigos.push(c);
+    } else if (tipo === "retraso") {
+      if (!PATRON.test(c)) mal("el código no es una letra y uno o dos números.");
+      if (!fechaValida(f)) mal("fecha vacía o no válida (formato AAAA-MM-DD).");
+      if (!minutosValidos(m)) mal("los minutos deben ser un entero de 1 a 55.");
+      datos.retrasos.push({ c: c, f: f, m: Number(m) });
+      lineaRetraso.push(i + 1);
+    } else {
+      mal("tipo de línea no reconocido.");
+    }
+  }
+  datos.retrasos.forEach((r, i) => {
+    if (!datos.codigos.includes(r.c)) {
+      throw new Error("línea " + lineaRetraso[i] + ": el código del retraso no está en la lista de códigos.");
+    }
+  });
+  return datos;
+}
+
+function marcarGuardado(texto) {
+  guardado = texto;
+  pintar();
+}
+
+$("guardar").addEventListener("click", () => {
+  cerrarPregunta();
+  const texto = generarCSV();
+  const nombre = "retrasos-" + isoLocal(new Date()) + ".csv";
+  try {
+    const url = URL.createObjectURL(new Blob([texto], { type: "text/csv;charset=utf-8" }));
+    const a = crear("a");
+    a.href = url;
+    a.download = nombre;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (e) {
+    mostrarVisor(true);
+    decir("No se ha podido descargar. Copia el texto del recuadro.", true);
+    return;
+  }
+  preguntar("Se ha pedido descargar «" + nombre + "». Compruébalo en tus descargas. ¿Se ha guardado?",
+    "Sí, está guardado", "No o no lo sé",
+    () => { marcarGuardado(texto); decir("Archivo guardado."); $("guardar").focus(); },
+    () => {
+      mostrarVisor(true);
+      decir("Puedes copiar el texto del recuadro y guardarlo en un archivo terminado en .csv.");
+      $("copiar").focus();
+    });
+});
+
+$("abrir").addEventListener("click", () => { cerrarPregunta(); $("selector").click(); });
+
+$("selector").addEventListener("change", async () => {
+  const archivo = $("selector").files[0];
+  $("selector").value = "";
+  if (!archivo) return;
+  cerrarPregunta();
+  let datos;
+  try {
+    if (archivo.size > 500000) throw new Error("es demasiado grande para ser un registro de retrasos.");
+    datos = leerCSV(await archivo.text());
+  } catch (e) {
+    decir("No se ha abierto el archivo; " + e.message + " Lo que tenías en pantalla no ha cambiado.", true);
+    return;
+  }
+  const cargar = () => {
+    codigos = datos.codigos;
+    retrasos = datos.retrasos;
+    inventados = datos.inventados;
+    porBorrar = null;
+    limpiarErrores();
+    marcarGuardado(generarCSV());
+    decir("Archivo abierto: " + codigos.length + " códigos y " + retrasos.length + " retrasos.");
+    $("codigo").focus();
+  };
+  if (generarCSV() !== guardado) {
+    preguntar("Hay cambios sin guardar. Si abres el archivo, se sustituirá todo lo que hay en pantalla.",
+      "Abrir y perder los cambios", "Cancelar", cargar, () => $("abrir").focus());
+  } else {
+    cargar();
+  }
+});
+
+function mostrarVisor(visible) {
+  $("visor").hidden = !visible;
+  $("ver").setAttribute("aria-expanded", String(visible));
+  $("ver").textContent = visible ? "Ocultar el archivo" : "Ver el archivo";
+  $("texto").value = generarCSV();
+}
+$("ver").addEventListener("click", () => mostrarVisor($("visor").hidden));
+
+$("copiar").addEventListener("click", async () => {
+  const caja = $("texto");
+  try {
+    await navigator.clipboard.writeText(caja.value);
+    decir("Texto copiado.");
+  } catch (e) {
+    caja.focus();
+    caja.select();
+    if (document.execCommand("copy")) decir("Texto copiado.");
+    else decir("No se ha podido copiar. El texto está seleccionado: usa Ctrl+C o el menú del móvil.", true);
+  }
+});
+
+$("yaGuardado").addEventListener("click", () => {
+  cerrarPregunta();
+  marcarGuardado(generarCSV());
+  decir("Marcado como guardado.");
+});
+
+/* ---------- Anotar, códigos y borrado ---------- */
+$("anotar").addEventListener("submit", ev => {
+  ev.preventDefault();
+  cerrarPregunta();
+  limpiarErrores();
+  const c = $("codigo").value, f = $("fecha").value, m = $("minutos").value;
+  if (!c) return fallo($("codigo"), "Elige un código.");
+  if (!f) return fallo($("fecha"), "La fecha está vacía o incompleta.");
+  if (!fechaValida(f)) return fallo($("fecha"), "La fecha no es válida. Revisa el año.");
+  if (!minutosValidos(m)) return fallo($("minutos"), "Los minutos deben ser un número entero entre 1 y 55.");
+  retrasos.push({ c: c, f: f, m: Number(m) });
+  porBorrar = null;
+  $("codigo").value = "";
+  $("minutos").value = "";
+  pintar();
+  decir("Anotado: " + c + ", " + fechaBonita(f) + ", " + Number(m) + " min.");
+  $("codigo").focus();
+});
+
+function mostrarNuevo(visible) {
+  $("nuevo").hidden = !visible;
+  $("abrirNuevo").setAttribute("aria-expanded", String(visible));
+}
+$("abrirNuevo").addEventListener("click", () => {
+  mostrarNuevo($("nuevo").hidden);
+  if (!$("nuevo").hidden) $("textoCodigo").focus();
+});
+
+function filtrarCodigo() {
+  const campo = $("textoCodigo");
+  const antes = campo.value.toUpperCase();
+  const despues = (antes.match(/^[A-Z][0-9]{0,2}/) || [""])[0];
+  if (campo.value !== despues) campo.value = despues;
+  if (antes !== despues) decir("Solo se admite una letra (sin Ñ) seguida de uno o dos números.", true);
+}
+$("textoCodigo").addEventListener("input", ev => { if (!ev.isComposing) filtrarCodigo(); });
+$("textoCodigo").addEventListener("compositionend", filtrarCodigo);
+
+$("nuevo").addEventListener("submit", ev => {
+  ev.preventDefault();
+  cerrarPregunta();
+  limpiarErrores();
+  const campo = $("textoCodigo");
+  const c = campo.value.toUpperCase();
+  if (!PATRON.test(c)) return fallo(campo, "El código debe ser una letra y uno o dos números, por ejemplo K7.");
+  const repetido = codigos.find(x => mismoCodigo(x, c));
+  if (repetido) return fallo(campo, "Ya existe el código " + repetido + ".");
+  codigos.push(c);
+  campo.value = "";
+  mostrarNuevo(false);
+  pintar();
+  $("codigo").value = c;
+  decir("Código " + c + " creado.");
+  $("minutos").focus();
+});
+
+function borrar(r) {
+  const posicion = retrasos.indexOf(r);
+  if (posicion < 0) return;
+  retrasos.splice(posicion, 1);
+  porBorrar = null;
+  pintar();
+  decir("Retraso de " + r.c + " borrado.");
+  $("tituloUltimos").focus();
+}
+
+$("vaciar").addEventListener("click", () => {
+  const vaciar = () => {
+    codigos = [];
+    retrasos = [];
+    inventados = false;
+    porBorrar = null;
+    limpiarErrores();
+    $("minutos").value = "";
+    marcarGuardado(generarCSV());
+    mostrarNuevo(true);
+    decir("Registro vacío. Crea el primer código.");
+    $("textoCodigo").focus();
+  };
+  cerrarPregunta();
+  if (generarCSV() !== guardado) {
+    preguntar("Has hecho cambios sin guardar. Si empiezas vacío, se borrarán.",
+      "Borrar todo", "Cancelar", vaciar, () => $("vaciar").focus());
+  } else {
+    vaciar();
+  }
+});
+
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape") return;
+  if (respuestas) responder("no");
+  else if (porBorrar) { porBorrar = null; pintar(); $("tituloUltimos").focus(); }
+});
+
+/* ---------- Pantalla (todo se escribe como texto) ---------- */
+function pintar() {
+  const lista = $("codigo");
+  const elegido = lista.value;
+  lista.replaceChildren(new Option(codigos.length ? "Elige…" : "Ninguno", ""));
+  ordenar(codigos).forEach(c => lista.add(new Option(c, c)));
+  lista.value = codigos.includes(elegido) ? elegido : "";
+
+  const ultimos = $("ultimos");
+  ultimos.replaceChildren();
+  retrasos.slice(-5).reverse().forEach(r => {
+    const li = crear("li");
+    const descripcion = r.c + ", " + fechaBonita(r.f) + ", " + r.m + " minutos";
+    li.append(crear("span", r.c + " · " + fechaCorta(r.f) + " · " + r.m + " min"));
+    const acciones = crear("span");
+    acciones.className = "fila";
+    li.append(acciones);
+    ultimos.append(li);
+    if (porBorrar === r) {
+      const no = boton("No", () => {
+        porBorrar = null;
+        pintar();
+        $("tituloUltimos").focus();
+      }, "No borrar " + descripcion);
+      acciones.append(boton("Sí, borrar", () => borrar(r), "Sí, borrar " + descripcion), no);
+      no.focus();
+    } else {
+      acciones.append(boton("Borrar", () => {
+        cerrarPregunta();
+        porBorrar = r;
+        pintar();
+      }, "Borrar " + descripcion));
+    }
+  });
+  if (!retrasos.length) ultimos.append(crear("li", "No hay retrasos anotados."));
+
+  const cuerpo = $("totales");
+  cuerpo.replaceChildren();
+  ordenar(codigos).forEach(c => {
+    const suyos = retrasos.filter(r => r.c === c);
+    const fila = crear("tr");
+    const th = crear("th", c);
+    th.scope = "row";
+    fila.append(th, crear("td", suyos.length), crear("td", suyos.reduce((s, r) => s + r.m, 0)));
+    cuerpo.append(fila);
+  });
+
+  const texto = generarCSV();
+  const pendiente = texto !== guardado;
+  $("estado").textContent = pendiente ? "● Sin guardar" : "✔ Sin cambios";
+  $("estado").className = pendiente ? "pendiente" : "";
+  $("demo").hidden = !inventados;
+  $("texto").value = texto;
+}
+
+/* ---------- Inicio con datos inventados ---------- */
+(function iniciar() {
+  const hace = dias => { const d = new Date(); d.setDate(d.getDate() - dias); return isoLocal(d); };
+  codigos = ["A3", "B12", "D5", "K7", "M21", "R8"];
+  retrasos = [
+    { c: "K7",  f: hace(4), m: 5 },
+    { c: "B12", f: hace(3), m: 12 },
+    { c: "A3",  f: hace(2), m: 3 },
+    { c: "K7",  f: hace(1), m: 8 },
+    { c: "R8",  f: hace(0), m: 20 }
+  ];
+  inventados = true;
+  guardado = generarCSV();
+  $("fecha").value = isoLocal(new Date());
+  pintar();
+})();
+</script>
+</body>
+</html>

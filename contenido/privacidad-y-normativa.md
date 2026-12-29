@@ -23,6 +23,8 @@ Un dato personal es cualquier información que permita identificar a alguien. No
 
 Quitar el nombre puede no ser suficiente. En un grupo pequeño, la suma de varios detalles permite reconocer a la persona.
 
+Los registros que necesita el docente, como los retrasos o las notas, se tratan en [Guardar datos del alumnado con seguridad](guardar-datos.html).
+
 ## Herramientas autorizadas
 
 {{dentro|Quién las autoriza y dónde consultar el análisis del INTEF.}}

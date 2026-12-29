@@ -79,6 +79,8 @@ Drive no carga las imágenes ni los programas que estén fuera del archivo ([Goo
 
 {{figura:compartirapp|De la primera versión a la clase. La aplicación se guarda en un solo archivo, se prueba, se comparte con otros docentes y se corrige con sus comentarios.}}
 
+Algunas aplicaciones sirven para anotar datos, como un cuaderno de notas o un registro de retrasos. Se crean y se corrigen con datos inventados, sin pegar nunca datos reales en el chat. Para anotar en ellas datos reales del alumnado hace falta la autorización del centro, aunque la aplicación sea propia y solo la utilice el docente. En [Guardar datos del alumnado con seguridad](guardar-datos.html) se explica qué anotar, dónde guardarlo y cómo protegerlo.
+
 Para mostrar una sola idea en la pantalla del aula puede bastar con [un gráfico interactivo creado en el chat](graficos-y-simulaciones.html).
 
 ## Guías para crear y publicar aplicaciones

@@ -1,0 +1,14 @@
+{
+ "modelo": "Claude Sonnet 5.6",
+ "fecha": "2026-12-29",
+ "prompts": [
+  "Crea una página web en un solo archivo HTML para que un docente de 2.º de ESO anote los retrasos de su grupo sin escribir ningún nombre. Cada persona aparece solo con un código, formado por una letra y uno o dos números, como K7.\n\nArriba, en una sola zona compacta, pon una lista desplegable con los códigos, la fecha (por defecto, la de hoy), los minutos de retraso (un número entero entre 1 y 55) y un botón «Anotar». Añade un botón para crear un código nuevo, que solo acepte una letra y uno o dos números, de modo que no se pueda escribir un nombre. No pongas ningún campo para el motivo ni para observaciones.\n\nDebajo, muestra los últimos cinco retrasos anotados, cada uno con un botón para borrarlo, y el número de retrasos y el total de minutos de cada código.\n\nEmpieza con seis códigos y cinco retrasos inventados, con un aviso visible que diga «Datos inventados» y un botón «Empezar vacío».\n\nLos datos no se guardan en el navegador ni se envían a ningún sitio: están solo en la página mientras está abierta. Pon tres botones: «Guardar archivo», que descarga todos los retrasos y los códigos en un archivo CSV; «Abrir archivo», que recupera un archivo guardado antes; y «Ver el archivo», que muestra en un recuadro el texto exacto que se guardaría, para poder leerlo y copiarlo aunque el navegador no permita la descarga. Si hay cambios sin guardar, indícalo con un texto.\n\nRechaza con un mensaje claro los minutos fuera de los límites, las fechas vacías y los archivos que no tengan el formato esperado. Trata lo que se lea del archivo solo como texto, sin ejecutarlo. Los avisos y las confirmaciones aparecen dentro de la página, sin ventanas emergentes.\n\nTiene que ser compacta y verse bien en el móvil y proyectada, con letra grande y buen contraste, y poder manejarse con el teclado. No uses solo el color para dar información. Entrégalo en un único archivo HTML que funcione sin conexión, sin cargar nada de Internet.",
+  "Lo he probado y hay que corregir esto: con 285 píxeles de ancho se sale 35 por la derecha; con 285 píxeles de ancho mide 1636 de alto: es demasiado largo, tiene que ser más compacto; con 350 píxeles de ancho mide 1582 de alto: es demasiado largo, tiene que ser más compacto; con 420 píxeles de ancho mide 1272 de alto: es demasiado largo, tiene que ser más compacto. Dame otra vez el archivo HTML completo."
+ ],
+ "altos": [
+  779,
+  739,
+  699,
+  799
+ ]
+}

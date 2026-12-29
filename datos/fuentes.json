@@ -682,6 +682,22 @@
    "dato": "Simulaciones de Gemini, usuarios que cumplan una edad mínima",
    "url": "https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html",
    "cita": "users that meet minimum age"
+  },
+  {
+   "paginas": [
+    "guardar-datos"
+   ],
+   "dato": "Cómo se cifra un libro de Excel con contraseña",
+   "url": "https://support.microsoft.com/es-es/Excel/get-started/protect-an-excel-file",
+   "cita": "Seleccione el cuadro Proteger libro y elija Cifrar con contraseña"
+  },
+  {
+   "paginas": [
+    "guardar-datos"
+   ],
+   "dato": "Cómo se guarda un documento con contraseña en LibreOffice",
+   "url": "https://help.libreoffice.org/latest/es/text/shared/guide/protection.html",
+   "cita": "marque la casilla Guardar con contraseña"
   }
  ]
 }

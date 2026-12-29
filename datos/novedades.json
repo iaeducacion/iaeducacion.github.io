@@ -1,6 +1,20 @@
 {
  "novedades": [
   {
+   "version": "1.17",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "pagina": "guardar-datos",
+     "texto": "Página nueva sobre cómo guardar datos del alumnado con seguridad: qué autorización hace falta, qué anotar, dónde guardarlo, cómo proteger un archivo con contraseña y qué hacer si se pierde, con un registro de retrasos para probar."
+    },
+    {
+     "pagina": "asistentes-propios",
+     "texto": "Qué hay que tener en cuenta antes de utilizar una aplicación propia que guarde datos del alumnado."
+    }
+   ]
+  },
+  {
    "version": "1.16",
    "fecha": "2026-12-29",
    "cambios": [
