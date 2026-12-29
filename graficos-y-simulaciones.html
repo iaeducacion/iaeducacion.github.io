@@ -79,32 +79,32 @@
 <div class="tabla fichas"><table>
 
 <thead>
-<tr>
+<tr class="header">
 <th>Asistente</th>
 <th>Disponibilidad</th>
 <th>Conviene saber</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td data-t="Asistente">ChatGPT</td>
 <td data-t="Disponibilidad"><a class="cita" data-ref="ref-5" target="_blank" rel="noopener" href="https://openai.com/es-ES/index/new-ways-to-learn-math-and-science-in-chatgpt/">Todos los planes</a>, con la sesión iniciada</td>
 <td data-t="Conviene saber">Tiene explicaciones interactivas de más de 70 conceptos de matemáticas y ciencias. También puede incluir <a class="cita" data-ref="ref-6" target="_blank" rel="noopener" href="https://help.openai.com/es-es/articles/20001598-intelligent-ui-in-chatgpt">elementos interactivos</a> en otras respuestas.</td>
 </tr>
-<tr>
+<tr class="even">
 <td data-t="Asistente">Claude</td>
 <td data-t="Disponibilidad"><a class="cita" data-ref="ref-1" target="_blank" rel="noopener" href="https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork">Todas las cuentas</a>, en versión de prueba</td>
 <td data-t="Conviene saber">Funciona en la web y en la aplicación de escritorio. No se ve en las aplicaciones para móvil.</td>
 </tr>
-<tr>
+<tr class="odd">
 <td data-t="Asistente">Gemini</td>
 <td data-t="Disponibilidad"><a class="cita" data-ref="ref-3" target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/">Cuentas personales</a> y <a class="cita" data-ref="ref-4" target="_blank" rel="noopener" href="https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html">de Google Workspace</a></td>
-<td data-t="Conviene saber">Google lo anunció para todos los usuarios de la aplicación, sin mencionar una suscripción, e indica que se elija el modelo Pro. Hay límites de uso, que no detalla.</td>
+<td data-t="Conviene saber">Para las cuentas personales, Google no menciona una suscripción e indica que se elija el modelo Pro. La nota de agosto sobre Workspace avisa de que hay límites de uso, sin detallarlos.</td>
 </tr>
 </tbody>
 </table></div>
 <p><em>Datos comprobados el 28 de diciembre de 2026.</em></p>
-<p>La nota de Google sobre Workspace no menciona expresamente las cuentas de los centros educativos. En ese caso conviene comprobar antes si la función aparece.</p>
+<p>En abril de 2026, Google excluía expresamente las cuentas educativas y las de Workspace (<a class="cita" data-ref="ref-3" target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/">Google, 2026a</a>). En agosto anunció la función para todos los clientes de Google Workspace y también para los usuarios que cumplan una edad mínima, que no concreta (<a class="cita" data-ref="ref-4" target="_blank" rel="noopener" href="https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html">Google, 2026b</a>). Esa segunda nota no menciona las cuentas de los centros educativos, así que conviene comprobar antes si la función aparece.</p>
 </div></details><details class="pliego"><summary><h2 id="datos-para-la-petición"><i class="marca" title="Mensajes para la IA" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
   <path d="M7 11h10" />
   <path d="M7 15h6" />
@@ -116,14 +116,243 @@
 <li><strong>Lo que se observa.</strong> Puede ser un punto que no cambia, una curva que se aplana o una cantidad que se duplica.</li>
 <li><strong>Lo que no debe aparecer.</strong> Si el gráfico lleva escrita la explicación, el grupo ya no tiene que buscarla.</li>
 </ol>
-<p>Este mensaje reúne los cuatro datos para la función afín:</p>
-<blockquote><p class="rotulo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
-  <path d="M7 11h10" />
-  <path d="M7 15h6" />
-  <path d="M7 7h8" /></svg>Mensaje para la IA</p>
-<p>Crea aquí, en el chat, un gráfico interactivo para 3.º de ESO sobre la función afín. Muestra la recta y = mx + n, con m = 1 y n = 2 al empezar. Pon un control para m, de −3 a 3, y otro para n, de −4 a 4. Quiero que se vea qué punto no se mueve al cambiar m. Usa la misma escala en los dos ejes, cuadrícula y números grandes para proyectarlo. No escribas la explicación en el gráfico.</p>
-</blockquote>
-<p>Si el asistente contesta solo con texto, se repite la petición de otra forma: «muéstralo como un gráfico con controles que yo pueda mover».</p>
+<p>Si el gráfico tiene ejes, se indica además su valor mínimo y máximo, y que no cambien al mover los controles.</p>
+</div></details><details class="pliego"><summary><h2 id="un-ejemplo-para-mover-la-recta-de-3.º-de-eso"><i class="marca" title="Ideas y ejemplos" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z" />
+  <rect x="3" y="14" width="7" height="7" rx="1" />
+  <circle cx="17.5" cy="17.5" r="3.5" /></svg></i>Un ejemplo para mover: la recta de 3.º de ESO</h2><span></span></summary><div class="dentro"><p>Este gráfico sobre la función afín se ha hecho en tres mensajes. El primero reúne todos esos datos, pero el resultado se veía muy pequeño en el móvil y se corrigió con el segundo. El tercero separó dos números del eje horizontal que se confundían en la pantalla ancha. Los dos controles cambian la pendiente (m) y la ordenada en el origen (n), con el ratón o con el dedo. Al cambiar la pendiente quedan en azul claro las rectas anteriores, que sirven para comparar. Se quitan con el botón «Borrar rastro».</p>
+<figure class="interactivo" data-interactivo="rectaafin"><iframe src="recursos/interactivos/rectaafin.html?v=cb81b032" title="La recta y = mx + n, con un control para la pendiente y otro para la ordenada en el origen." sandbox="allow-scripts" loading="lazy" style="--h0:557px;--h1:637px;--h2:829px;--h3:436px"></iframe><figcaption>La recta y = mx + n, con un control para la pendiente y otro para la ordenada en el origen. Lo ha hecho Claude Sonnet 5.6 el 28 de diciembre de 2026, en 3 mensajes que se muestran debajo.</figcaption><p class="hacer"><a href="recursos/interactivos/rectaafin.html" target="_blank" rel="noopener">Abrir en grande</a><a href="recursos/interactivos/rectaafin.html" download="rectaafin.html">Descargar</a></p><details class="entera"><summary>Todos los mensajes</summary><blockquote><p>Crea un gráfico interactivo para 3.º de ESO sobre la función afín. Muestra la recta y = mx + n, con m = 1 y n = 2 al empezar. Pon un control para m, de −3 a 3, y otro para n, de −4 a 4, los dos de 0,5 en 0,5. Quiero que se vea qué punto no se mueve al cambiar m. Los dos ejes van siempre de −10 a 10, con la misma escala y con cuadrícula, y no cambian al mover los controles. Usa números grandes para proyectarlo. No escribas la explicación en el gráfico. Tiene que verse bien en el móvil y en la pantalla del aula, y los controles se deben poder mover con el ratón y con el dedo. Entrégalo en un único archivo HTML que funcione sin conexión.</p></blockquote><blockquote><p>En el móvil, en vertical, el gráfico queda diminuto: los controles y el botón ocupan casi toda la pantalla y los números de los ejes no se leen. Corrígelo así: en pantallas estrechas, el gráfico tiene que ser un cuadrado que ocupe todo el ancho disponible, y los controles van debajo, más compactos pero fáciles de mover con el dedo. La página puede ser más alta que la pantalla y desplazarse; el gráfico no debe encogerse para que quepa todo. Agranda también los números de los ejes en el móvil para que se lean sin ampliar; si no caben, escribe menos números, pero deja la cuadrícula de uno en uno. Además, separa un poco los números del eje vertical, porque el punto naranja tapa parte del 2. No cambies nada más: los ejes siguen de −10 a 10 y la disposición en pantalla ancha está bien. Devuélveme el archivo HTML completo.</p></blockquote><blockquote><p>En la pantalla ancha, los números −2 y 0 del eje horizontal están casi pegados y se leen como «−20». Corrígelo: separa el 0 del −2 para que se distingan bien desde el fondo del aula, por ejemplo acercando el 0 al eje vertical o haciéndolo un poco más pequeño. Comprueba que el punto naranja no tape el 0 cuando n vale 0 o −1. No cambies nada más: los ejes siguen de −10 a 10, y la versión para móvil se queda como está. Devuélveme el archivo HTML completo.</p></blockquote></details><details class="entera"><summary>Código completo</summary><button type="button" class="copiar">Copiar el código</button><pre tabindex="0"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Función afín y = mx + n&lt;/title&gt;
+&lt;style&gt;
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    height: 100vh; height: 100dvh; min-height: 320px;
+    padding: 10px; gap: 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: &quot;eq&quot; &quot;graf&quot; &quot;ctrl&quot;;
+    font-family: system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Arial, sans-serif;
+    background: #fff; color: #111;
+  }
+  #ecuacion {
+    grid-area: eq; text-align: center; white-space: nowrap;
+    font-size: clamp(28px, min(9vw, 6vh), 56px); font-weight: 700;
+  }
+  #grafico { grid-area: graf; position: relative; min-height: 0; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #controles { grid-area: ctrl; width: 100%; max-width: 640px; justify-self: center; }
+  label {
+    display: block; font-weight: 700;
+    font-size: clamp(22px, min(6vw, 4.5vh), 44px);
+  }
+  .m { color: #1456d9; }
+  .n { color: #b34700; }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 48px; margin: 0;
+    background: transparent; cursor: pointer; touch-action: none;
+  }
+  input[type=range]::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: #c5ced9; }
+  input[type=range]::-moz-range-track { height: 12px; border-radius: 6px; background: #c5ced9; }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 44px; height: 44px; margin-top: -16px;
+    border-radius: 50%; border: 4px solid #fff;
+    background: currentColor; box-shadow: 0 0 0 2px currentColor;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 36px; height: 36px; border-radius: 50%; border: 4px solid #fff;
+    background: currentColor; box-shadow: 0 0 0 2px currentColor;
+  }
+  button {
+    display: block; margin: 6px auto 0; padding: 8px 20px;
+    font: inherit; font-size: clamp(16px, 2.5vh, 26px);
+    border: 2px solid #555; border-radius: 8px; background: #fff; color: #111; cursor: pointer;
+  }
+
+  @media (orientation: landscape) {
+    body {
+      grid-template-columns: minmax(0, 1fr) clamp(230px, 34vw, 640px);
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas: &quot;graf .&quot; &quot;graf eq&quot; &quot;graf ctrl&quot; &quot;graf .&quot;;
+      column-gap: 20px;
+    }
+    #ecuacion { font-size: min(3.9vw, 11vh); }
+    label { font-size: clamp(22px, min(3.2vw, 7vh), 52px); }
+  }
+
+  /* Móvil en vertical: gráfico cuadrado a todo el ancho y página desplazable */
+  @media (orientation: portrait) and (max-width: 600px) {
+    body {
+      height: auto; min-height: 0; padding: 8px;
+      grid-template-rows: auto auto auto;
+    }
+    #grafico { width: 100%; aspect-ratio: 1 / 1; }
+    svg { overflow: visible; }
+    #controles {
+      display: grid; grid-template-columns: 96px minmax(0, 1fr);
+      align-items: center; column-gap: 10px; row-gap: 4px;
+    }
+    label { font-size: 21px; white-space: nowrap; }
+    button { grid-column: 1 / -1; justify-self: center; min-height: 44px; margin: 0; font-size: 16px; }
+  }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;div id=&quot;ecuacion&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;div id=&quot;grafico&quot;&gt;
+  &lt;svg viewBox=&quot;0 0 1000 1000&quot; role=&quot;img&quot; aria-label=&quot;Gráfica de la función afín&quot;&gt;
+    &lt;defs&gt;&lt;clipPath id=&quot;marco&quot;&gt;&lt;rect x=&quot;40&quot; y=&quot;40&quot; width=&quot;920&quot; height=&quot;920&quot;/&gt;&lt;/clipPath&gt;&lt;/defs&gt;
+    &lt;g id=&quot;fondo&quot;&gt;&lt;/g&gt;
+    &lt;g id=&quot;numeros&quot;&gt;&lt;/g&gt;
+    &lt;g id=&quot;rastro&quot; clip-path=&quot;url(#marco)&quot; stroke=&quot;#1456d9&quot; stroke-width=&quot;4&quot; opacity=&quot;0.3&quot;&gt;&lt;/g&gt;
+    &lt;line id=&quot;recta&quot; clip-path=&quot;url(#marco)&quot; stroke=&quot;#1456d9&quot; stroke-width=&quot;9&quot;/&gt;
+    &lt;circle id=&quot;punto&quot; r=&quot;17&quot; fill=&quot;#e8590c&quot; stroke=&quot;#111&quot; stroke-width=&quot;4&quot;/&gt;
+    &lt;text id=&quot;coord&quot; font-size=&quot;46&quot; font-weight=&quot;700&quot; fill=&quot;#b34700&quot;
+          stroke=&quot;#fff&quot; stroke-width=&quot;10&quot; stroke-linejoin=&quot;round&quot; paint-order=&quot;stroke&quot;&gt;&lt;/text&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+
+&lt;div id=&quot;controles&quot;&gt;
+  &lt;label class=&quot;m&quot; for=&quot;m&quot;&gt;m = &lt;output id=&quot;valorM&quot;&gt;&lt;/output&gt;&lt;/label&gt;
+  &lt;input class=&quot;m&quot; type=&quot;range&quot; id=&quot;m&quot; min=&quot;-3&quot; max=&quot;3&quot; step=&quot;0.5&quot; autocomplete=&quot;off&quot;&gt;
+  &lt;label class=&quot;n&quot; for=&quot;n&quot;&gt;n = &lt;output id=&quot;valorN&quot;&gt;&lt;/output&gt;&lt;/label&gt;
+  &lt;input class=&quot;n&quot; type=&quot;range&quot; id=&quot;n&quot; min=&quot;-4&quot; max=&quot;4&quot; step=&quot;0.5&quot; autocomplete=&quot;off&quot;&gt;
+  &lt;button type=&quot;button&quot; id=&quot;borrar&quot;&gt;Borrar rastro&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+  const U = 46;                          // unidades del dibujo por cada unidad del eje
+  const X = x =&gt; 500 + x * U;
+  const Y = y =&gt; 500 - y * U;
+  const $ = id =&gt; document.getElementById(id);
+
+  function crear(padre, tipo, atributos, texto) {
+    const e = document.createElementNS(&#x27;http://www.w3.org/2000/svg&#x27;, tipo);
+    for (const k in atributos) e.setAttribute(k, atributos[k]);
+    if (texto !== undefined) e.textContent = texto;
+    padre.appendChild(e);
+    return e;
+  }
+
+  const fmt = v =&gt; String(v).replace(&#x27;.&#x27;, &#x27;,&#x27;).replace(&#x27;-&#x27;, &#x27;−&#x27;);
+
+  // Cuadrícula y ejes: se dibujan una sola vez
+  const fondo = $(&#x27;fondo&#x27;);
+  for (let i = -10; i &lt;= 10; i++) {
+    const estilo = { stroke: &#x27;#bcc6d2&#x27;, &#x27;stroke-width&#x27;: 2 };
+    crear(fondo, &#x27;line&#x27;, { x1: X(i), y1: Y(-10), x2: X(i), y2: Y(10), ...estilo });
+    crear(fondo, &#x27;line&#x27;, { x1: X(-10), y1: Y(i), x2: X(10), y2: Y(i), ...estilo });
+  }
+  const eje = { stroke: &#x27;#111&#x27;, &#x27;stroke-width&#x27;: 5 };
+  crear(fondo, &#x27;line&#x27;, { x1: X(-10), y1: Y(0), x2: X(10) + 30, y2: Y(0), ...eje });
+  crear(fondo, &#x27;line&#x27;, { x1: X(0), y1: Y(-10), x2: X(0), y2: Y(10) - 30, ...eje });
+  crear(fondo, &#x27;path&#x27;, { d: `M${X(10)+40} ${Y(0)} l-20 -10 v20 z`, fill: &#x27;#111&#x27; });
+  crear(fondo, &#x27;path&#x27;, { d: `M${X(0)} ${Y(10)-40} l-10 20 h20 z`, fill: &#x27;#111&#x27; });
+
+  // Números: en el móvil en vertical son más grandes y van de 5 en 5
+  const movil = window.matchMedia(&#x27;(orientation: portrait) and (max-width: 600px)&#x27;);
+
+  function dibujarNumeros() {
+    const g = $(&#x27;numeros&#x27;);
+    g.replaceChildren();
+    const paso = movil.matches ? 5 : 2;
+    const bajo = movil.matches ? 56 : 42;    // distancia bajo el eje x
+    const lado = 30;                         // separación a la izquierda del eje y
+    const numero = { &#x27;font-size&#x27;: movil.matches ? 58 : 38, &#x27;font-weight&#x27;: 600, fill: &#x27;#111&#x27;,
+                     stroke: &#x27;#fff&#x27;, &#x27;stroke-width&#x27;: 8, &#x27;paint-order&#x27;: &#x27;stroke&#x27; };
+    for (let v = -10; v &lt;= 10; v++) {
+      if (v === 0 || v % paso !== 0) continue;
+      crear(g, &#x27;text&#x27;, { x: X(v), y: Y(0) + bajo, &#x27;text-anchor&#x27;: &#x27;middle&#x27;, ...numero }, fmt(v));
+      crear(g, &#x27;text&#x27;, { x: X(0) - lado, y: Y(v), dy: &#x27;0.35em&#x27;, &#x27;text-anchor&#x27;: &#x27;end&#x27;, ...numero }, fmt(v));
+    }
+    // El 0, en pantalla ancha, es más pequeño y va más cerca del eje para no juntarse con el −2
+    const cero = movil.matches ? numero : { ...numero, &#x27;font-size&#x27;: 30 };
+    const ladoCero = movil.matches ? lado : 22;
+    crear(g, &#x27;text&#x27;, { x: X(0) - ladoCero, y: Y(0) + bajo, &#x27;text-anchor&#x27;: &#x27;end&#x27;, ...cero }, &#x27;0&#x27;);
+    crear(g, &#x27;text&#x27;, { x: 978, y: Y(0) - 20, &#x27;text-anchor&#x27;: &#x27;middle&#x27;, &#x27;font-style&#x27;: &#x27;italic&#x27;, ...numero }, &#x27;x&#x27;);
+    crear(g, &#x27;text&#x27;, { x: X(0) + 34, y: 30, &#x27;font-style&#x27;: &#x27;italic&#x27;, ...numero }, &#x27;y&#x27;);
+  }
+
+  movil.addEventListener(&#x27;change&#x27;, dibujarNumeros);
+  dibujarNumeros();
+
+  // Parte que cambia
+  let m = 1, n = 2;
+  const anteriores = new Set();          // valores de m ya vistos con la n actual
+
+  const extremos = pendiente =&gt; ({
+    x1: X(-10), y1: Y(-10 * pendiente + n),
+    x2: X(10),  y2: Y(10 * pendiente + n)
+  });
+
+  function ecuacion() {
+    let der = &#x27;&#x27;;
+    if (m !== 0) {
+      const coef = m === 1 ? &#x27;&#x27; : m === -1 ? &#x27;−&#x27; : fmt(m);
+      der = `&lt;span class=&quot;m&quot;&gt;${coef}&lt;/span&gt;&lt;i&gt;x&lt;/i&gt;`;
+      if (n !== 0) der += `${n &gt; 0 ? &#x27; + &#x27; : &#x27; − &#x27;}&lt;span class=&quot;n&quot;&gt;${fmt(Math.abs(n))}&lt;/span&gt;`;
+    } else {
+      der = `&lt;span class=&quot;n&quot;&gt;${fmt(n)}&lt;/span&gt;`;
+    }
+    return `&lt;i&gt;y&lt;/i&gt; = ${der}`;
+  }
+
+  function dibujar() {
+    $(&#x27;rastro&#x27;).replaceChildren();
+    for (const p of anteriores) {
+      if (p !== m) crear($(&#x27;rastro&#x27;), &#x27;line&#x27;, extremos(p));
+    }
+    for (const [k, v] of Object.entries(extremos(m))) $(&#x27;recta&#x27;).setAttribute(k, v);
+
+    $(&#x27;punto&#x27;).setAttribute(&#x27;cx&#x27;, X(0));
+    $(&#x27;punto&#x27;).setAttribute(&#x27;cy&#x27;, Y(n));
+
+    // Coloca las coordenadas sin tapar la recta ni los números del eje x
+    const arriba = m &lt;= 0;
+    let c = arriba ? n + 0.9 : n - 0.9;
+    if (c &gt; -1.4 &amp;&amp; c &lt; 0.15) c = arriba ? 0.55 : -1.55;
+    const coord = $(&#x27;coord&#x27;);
+    coord.setAttribute(&#x27;x&#x27;, X(0.5));
+    coord.setAttribute(&#x27;y&#x27;, Y(c));
+    coord.setAttribute(&#x27;dy&#x27;, &#x27;0.35em&#x27;);
+    coord.textContent = `(0${Number.isInteger(n) ? &#x27;,&#x27; : &#x27;;&#x27;} ${fmt(n)})`;
+
+    $(&#x27;ecuacion&#x27;).innerHTML = ecuacion();
+    $(&#x27;valorM&#x27;).textContent = fmt(m);
+    $(&#x27;valorN&#x27;).textContent = fmt(n);
+  }
+
+  $(&#x27;m&#x27;).value = m;
+  $(&#x27;n&#x27;).value = n;
+  $(&#x27;m&#x27;).addEventListener(&#x27;input&#x27;, e =&gt; {
+    anteriores.add(m);
+    m = Number(e.target.value);
+    dibujar();
+  });
+  $(&#x27;n&#x27;).addEventListener(&#x27;input&#x27;, e =&gt; {
+    anteriores.clear();
+    n = Number(e.target.value);
+    dibujar();
+  });
+  $(&#x27;borrar&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; { anteriores.clear(); dibujar(); });
+
+  dibujar();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre></details></figure>
+<p>Los gráficos de los asistentes de la tabla aparecen dentro de la conversación. Este ejemplo es un archivo HTML, es decir, una página web guardada en un archivo, porque así lo pide la última frase del primer mensaje. Una vez descargado, se abre en el navegador del ordenador, sin conexión y sin cuenta en ningún servicio de IA. Se puede proyectar o enviar al alumnado por el aula virtual.</p>
+<p>En algunos móviles y tabletas, sobre todo en iPhone y iPad, el archivo puede abrirse sin que funcionen los controles. Para este ejemplo basta con enviar el enlace de «Abrir en grande», que necesita conexión. Antes de enviar un gráfico propio conviene probarlo en un móvil y, si algo no se ve bien, pedir el cambio en otro mensaje.</p>
+<p>Si el chat solo muestra el código, se le pregunta cómo guardarlo como archivo HTML. En <a href="asistentes-propios.html">Asistentes propios y vibe coding</a> se explica cómo compartir ese archivo con otros docentes. También se enlaza allí una guía para publicarlo, de modo que el alumnado lo abra con un enlace.</p>
+<p>Para obtener el gráfico dentro de la conversación, se cambia la última frase del primer mensaje por «Muéstralo aquí, en el chat». Si el asistente contesta solo con texto, se repite la petición de otra forma: «muéstralo como un gráfico con controles que yo pueda mover».</p>
 </div></details><details class="pliego"><summary><h2 id="una-conversación-para-decidir-el-gráfico"><i class="marca" title="Conversación comentada" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
   <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></svg></i>Una conversación para decidir el gráfico</h2><span>Un docente de Física y Química prepara una simulación sobre los gases.</span></summary><div class="dentro">
 <p>Cuando no está claro qué conviene mover, primero se habla del diseño y al final se obtiene el prompt. Un docente de Física y Química prepara así una simulación sobre la presión y el volumen de un gas.</p>
@@ -163,29 +392,29 @@
 <div class="tabla fichas"><table>
 
 <thead>
-<tr>
+<tr class="header">
 <th>Materia y curso</th>
 <th>Qué se mueve</th>
 <th>Qué se pregunta</th>
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="odd">
 <td data-t="Materia y curso">Matemáticas, 5.º de Primaria</td>
 <td data-t="Qué se mueve">La base de un rectángulo que siempre tiene 20 cm de perímetro</td>
 <td data-t="Qué se pregunta">¿Cambia el área? ¿Cuándo es mayor?</td>
 </tr>
-<tr>
+<tr class="even">
 <td data-t="Materia y curso">Geografía, 1.º de ESO</td>
 <td data-t="Qué se mueve">La latitud de un lugar y la época del año</td>
 <td data-t="Qué se pregunta">¿Dónde cambian más las horas de luz?</td>
 </tr>
-<tr>
+<tr class="odd">
 <td data-t="Materia y curso">Música, 1.º de ESO</td>
 <td data-t="Qué se mueve">La frecuencia y la amplitud de una onda</td>
 <td data-t="Qué se pregunta">¿Qué control hace el sonido más agudo y cuál lo hace más fuerte?</td>
 </tr>
-<tr>
+<tr class="even">
 <td data-t="Materia y curso">Economía, 4.º de ESO</td>
 <td data-t="Qué se mueve">Los años y el tipo de interés de un ahorro</td>
 <td data-t="Qué se pregunta">¿Se gana lo mismo cada año?</td>
@@ -196,14 +425,14 @@
   <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" />
   <path d="m7 21 5-5 5 5" /></svg></i>Actividad: predecir, mover y explicar</h2><span>40 minutos para 3.º de ESO con la pantalla del aula.</span></summary><div class="dentro">
 <p>La predicción se escribe antes de mover nada. En un estudio sobre demostraciones en clase, los estudiantes que solo miraban no entendían mejor los conceptos que los que no las habían visto. Los que predecían antes el resultado mostraron una comprensión significativamente mayor (<a class="cita" data-ref="ref-2" target="_blank" rel="noopener" href="https://works.swarthmore.edu/fac-physics/203">Crouch et al., 2004</a>). El estudio no analizó gráficos creados con IA, pero la forma de trabajar se puede aplicar a ellos.</p>
-<p>Esta propuesta para 3.º de ESO dura unos 40 minutos y solo necesita la pantalla del aula:</p>
+<p>Esta propuesta para 3.º de ESO dura unos 40 minutos. Se puede hacer con la recta de esta página y solo necesita la pantalla del aula:</p>
 <ol type="1">
 <li><strong>Punto de partida (5 minutos).</strong> Se proyecta la recta y = x + 2 y se comenta por dónde corta al eje vertical.</li>
 <li><strong>Predicción (8 minutos).</strong> Cada pareja dibuja en papel cómo quedará la recta al duplicar la pendiente y escribe por qué.</li>
 <li><strong>Comparación (7 minutos).</strong> Se copian en la pizarra dos o tres dibujos distintos, sin decir cuál es correcto.</li>
 <li><strong>Movimiento (5 minutos).</strong> El docente lleva la pendiente de 1 a 2, despacio. El grupo dice qué cambia y qué sigue igual.</li>
 <li><strong>Explicación (10 minutos).</strong> Cada pareja escribe la diferencia entre lo que había previsto y lo que ha visto.</li>
-<li><strong>Caso nuevo (5 minutos).</strong> Se predice qué ocurrirá con pendiente −1 y se comprueba en la pantalla.</li>
+<li><strong>Caso nuevo (5 minutos).</strong> Se predice qué ocurrirá con pendiente −1. Si se usa la recta de esta página, se pulsa «Borrar rastro» para quitar las rectas anteriores. Después se comprueba en la pantalla.</li>
 </ol>
 <p>La explicación debería recoger dos ideas. La recta sigue pasando por el punto (0, 2) y, por cada unidad que avanza, ahora sube dos en lugar de una.</p>
 <figure class="suelta" data-dibujo="pendiente"><svg class="dibujo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 328"><g stroke="var(--l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="var(--suelo)" stroke="none" d="M0 0h640v328H0Z"/><path fill="var(--p)" d="M24 28h187l17 17v255H24Z"/><path stroke="var(--azul)" stroke-width="1" opacity=".35" d="M41 28v272M58 28v272M75 28v272M92 28v272M109 28v272M126 28v272M143 28v272M160 28v272M177 28v272M194 28v272M211 45v255M24 45h187M24 62h204M24 79h204M24 96h204M24 113h204M24 130h204M24 147h204M24 164h204M24 181h204M24 198h204M24 215h204M24 232h204M24 249h204M24 266h204M24 283h204"/><path fill="var(--t2)" d="M211 28v17h17Z"/><path d="M32 181h187M213 176l6 5-6 5M109 215V36M104 42l5-6 5 6"/><path stroke-width="2" d="M41 215L202.5 53.5"/><path stroke="var(--c)" stroke-width="4.5" stroke-dasharray="9 9" d="M32.5 189.5L177 45"/><path fill="var(--sol)" d="M80.9 284.2L77.3 271.7L210 233.7L213.6 246.2Z"/><path stroke-width="1.5" d="M79.7 280L212.4 242"/><path fill="var(--p)" d="M58 284L77.3 271.7L80.9 284.2Z"/><path fill="var(--l)" stroke-width="1.5" d="M58 284L64.1 280.1L65.3 284.1Z"/><path fill="var(--t2)" d="M210 233.7L218.7 231.2L222.3 243.7L213.6 246.2Z"/><path fill="var(--rojo)" d="M218.7 231.2L231.2 227.6L234.8 240.1L222.3 243.7Z"/><rect fill="var(--t2)" x="418" y="262" width="12" height="32"/><rect fill="var(--t2)" x="454" y="262" width="12" height="32"/><circle fill="var(--l)" cx="380" cy="304" r="5"/><circle fill="var(--l)" cx="504" cy="304" r="5"/><rect fill="var(--t2)" x="366" y="290" width="152" height="10" rx="4"/><rect fill="var(--t2)" x="262" y="28" width="360" height="242" rx="8"/><rect fill="var(--p)" x="272" y="38" width="340" height="222" rx="2"/><path stroke="var(--azul)" stroke-width="1" opacity=".35" d="M289 38v187M306 38v187M323 38v187M340 38v187M357 38v187M374 38v187M391 38v187M408 38v187M425 38v187M442 38v187M459 38v187M476 38v187M493 38v187M510 38v187M527 38v187M544 38v187M561 38v187M578 38v187M595 38v187M272 55h340M272 72h340M272 89h340M272 106h340M272 123h340M272 140h340M272 157h340M272 174h340M272 191h340M272 208h340M272 225h340"/><path d="M282 191h320M596 186l6 5-6 5M425 225V46M420 52l5-6 5 6"/><path stroke-width="2" opacity=".6" d="M357 225L501.5 80.5"/><path stroke="var(--c)" stroke-width="5.5" d="M391 225L476 55"/><path d="M507 72A19 19 0 0 0 485 52M492.2 55.5L485 52L490.7 46.4"/><circle fill="var(--l)" stroke="var(--p)" stroke-width="2" cx="425" cy="157" r="7.5"/><path stroke-width="3" d="M352 243h180"/><path stroke="var(--c)" stroke-width="6" d="M352 243h150"/><circle fill="var(--c)" cx="502" cy="243" r="9"/></g></svg><figcaption>Lo previsto y lo que se ve. En el papel, una pareja ha dibujado una recta paralela más alta. En la pantalla, la recta gira alrededor del punto donde corta al eje vertical.</figcaption></figure>
@@ -216,7 +445,7 @@
 <ul>
 <li><strong>La fórmula.</strong> Se calculan a mano dos o tres valores. En y = 2x + 2, si x vale 3, la recta tiene que pasar por 8.</li>
 <li><strong>Las unidades.</strong> Deben estar escritas y ser las que se usan en clase.</li>
-<li><strong>Los ejes.</strong> Si la escala cambia sola al mover el control, puede parecer que la recta no se ha movido.</li>
+<li><strong>Los ejes.</strong> Si la escala cambia sola al mover el control, puede parecer que la recta no se ha movido. En ese caso se pide que los ejes queden fijos.</li>
 <li><strong>Los extremos.</strong> Se lleva cada control al mínimo, al máximo y al cero. Con pendiente 0, la recta debe quedar horizontal.</li>
 <li><strong>Lo que se ha simplificado.</strong> Una simulación deja cosas fuera, y conviene decirlo en clase.</li>
 <li><strong>El equipo del aula.</strong> Se prueba en el mismo ordenador y con la misma cuenta que se vayan a utilizar.</li>
@@ -225,11 +454,11 @@
   <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0" />
   <path d="M16 17h4" />
   <path d="M4 13h4" /></svg></i>Cómo conservarlo para la clase</h2><span>Descargarlo y tener capturas por si falla la conexión.</span></summary><div class="dentro">
-<p>Un gráfico del chat puede no estar disponible más tarde. Los de Claude son «efímeros por defecto», aunque se pueden descargar como archivo o guardar como artefacto, que es un documento aparte de la conversación (<a class="cita" data-ref="ref-1" target="_blank" rel="noopener" href="https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork">Anthropic, 2026</a>). Las páginas consultadas de ChatGPT y Gemini no explican cómo descargarlos.</p>
+<p>Un gráfico del chat puede no estar disponible más tarde. Los de Claude son «efímeros por defecto», aunque se pueden descargar como archivo o guardar como artefacto, que es un documento aparte de la conversación (<a class="cita" data-ref="ref-1" target="_blank" rel="noopener" href="https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork">Anthropic, 2026</a>). Las páginas consultadas de ChatGPT y Gemini no explican cómo descargarlos. Otra posibilidad es pedir el gráfico desde el principio en un archivo HTML, como el de la recta.</p>
 <p>Si se descarga en formato HTML, se abre en el navegador y se comprueba que los controles funcionan. También es útil guardar dos capturas, una del estado inicial y otra del final. Con ellas se puede hacer la actividad si falla la conexión.</p>
 </div></details><details class="pliego"><summary><h2 id="otras-opciones"><i class="marca" title="Herramientas y ajustes" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></svg></i>Otras opciones</h2><span>Simulaciones ya hechas y aplicaciones propias.</span></summary><div class="dentro">
 <p><strong>Una simulación ya hecha.</strong> Para muchos temas es la opción más segura. PhET, de la Universidad de Colorado, ofrece simulaciones gratuitas de ciencias y matemáticas, y afirma que evalúa cada una para garantizar su eficacia educativa (<a class="cita" data-ref="ref-7" target="_blank" rel="noopener" href="https://phet.colorado.edu/es/about">PhET, 2026</a>). Tiene una sobre <a target="_blank" rel="noopener" href="https://phet.colorado.edu/es/simulations/graphing-slope-intercept">la pendiente y el punto de corte de una recta</a>. El chat interesa cuando no existe la que se busca o se necesitan otros datos.</p>
-<p><strong>Una aplicación propia.</strong> Compensa crearla si se va a utilizar varios cursos, si debe funcionar sin conexión o si el alumnado va a manejarla. Se explica en <a href="asistentes-propios.html">Asistentes propios y vibe coding</a>.</p>
+<p><strong>Una aplicación propia.</strong> Compensa crearla cuando hace falta algo más que un gráfico, como preguntas, pistas o varias pantallas. Se explica en <a href="asistentes-propios.html">Asistentes propios y vibe coding</a>.</p>
 <figure class="suelta alta" data-dibujo="graficointeractivo"><svg class="dibujo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800"><g stroke="var(--l)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="var(--suelo)" stroke="none" d="M0 0h400v800H0Z"/><rect fill="var(--p)" x="16" y="44" width="368" height="264" rx="8"/><path fill="var(--c)" d="M16 74V52a8 8 0 0 1 8-8H376a8 8 0 0 1 8 8V74Z"/><g fill="var(--t)" stroke="none"><rect x="24" y="81" width="172" height="106" rx="6"/><rect x="204" y="81" width="172" height="106" rx="6"/><rect x="24" y="195" width="172" height="106" rx="6"/><rect x="204" y="195" width="172" height="106" rx="6"/></g><path fill="var(--c)" d="M66 95V135C82 131 98 131 110 139C122 131 138 131 154 135V95Z"/><path fill="var(--p)" d="M110 97C98 88 84 87 72 90V128C84 125 98 126 110 134ZM110 97C122 88 136 87 148 90V128C136 125 122 126 110 134Z"/><path stroke-width="2" d="M80 99c8-1 15 0 22 4M80 108c8-1 15 0 22 4M80 117c8-1 15 0 22 4M140 99c-8-1-15 0-22 4M140 108c-8-1-15 0-22 4M140 117c-8-1-15 0-22 4"/><rect fill="var(--p)" x="246" y="92" width="88" height="6" rx="3"/><rect fill="var(--c)" x="246" y="92" width="26" height="6" rx="3"/><circle fill="var(--naranja)" cx="272" cy="95" r="8"/><rect fill="var(--p)" x="246" y="111" width="88" height="6" rx="3"/><rect fill="var(--c)" x="246" y="111" width="62" height="6" rx="3"/><circle fill="var(--naranja)" cx="308" cy="114" r="8"/><path fill="var(--p)" d="M72 227C90 197 130 197 148 227C130 257 90 257 72 227Z"/><circle fill="var(--c)" cx="110" cy="227" r="14"/><circle fill="var(--l)" stroke="none" cx="110" cy="227" r="6.5"/><path fill="var(--p)" d="M264 200H316a6 6 0 0 1 6 6V221a6 6 0 0 1-6 6H282L270 237V227H264a6 6 0 0 1-6-6V206a6 6 0 0 1 6-6Z"/><path stroke-width="2" d="M268 209h44M268 218h32"/><path stroke="var(--p)" stroke-width="9" d="M264 205L316 231"/><path stroke="var(--rojo)" stroke-width="5" d="M256 201L324 235"/><path fill="var(--l)" stroke="none" d="M195 311h10v5h9l-14 10-14-10h9Z"/><rect fill="var(--p)" x="16" y="328" width="368" height="221" rx="8"/><path fill="var(--c)" d="M16 358V336a8 8 0 0 1 8-8H376a8 8 0 0 1 8 8V358Z"/><path stroke="var(--verde)" stroke-width="4" d="M29 374l6 6 11-13M29 418l6 6 11-13M29 443l6 6 11-13M29 487l6 6 11-13M29 531l6 6 11-13"/><g transform="translate(-12 0)"><rect fill="var(--t2)" x="268" y="392" width="104" height="96" rx="5"/><rect fill="var(--p)" stroke-width="2" x="274" y="398" width="92" height="84"/><path fill="var(--t2)" d="M262 488h116v4a6 6 0 0 1-6 6H268a6 6 0 0 1-6-6Z"/><path stroke-width="1" opacity=".3" d="M288 403v58M298 403v58M318 403v58M328 403v58M338 403v58M348 403v58M358 403v58M280 408h80M280 418h80M280 428h80M280 438h80M280 458h80"/><path stroke-width="2" d="M280 448h80M308 403v58"/><path stroke="var(--c)" stroke-width="3.5" d="M280 456L331 405"/><circle fill="var(--naranja)" stroke-width="2" cx="308" cy="428" r="4.5"/><path stroke-width="3" d="M286 473h68"/><circle fill="var(--naranja)" stroke-width="2" cx="326" cy="473" r="5"/></g><path fill="var(--l)" stroke="none" d="M195 552h10v5h9l-14 10-14-10h9Z"/><rect fill="var(--p)" x="16" y="569" width="368" height="135" rx="8"/><path fill="var(--c)" d="M16 599V577a8 8 0 0 1 8-8H376a8 8 0 0 1 8 8V599Z"/><rect fill="var(--suelo)" x="40" y="607" width="54" height="48" rx="2"/><path stroke-width="2" d="M46 642h42M57 612v38"/><path stroke="var(--c)" stroke-width="3.5" d="M47 646L79 622"/><g transform="translate(80 621) rotate(40)" stroke-width="2"><path fill="var(--p)" d="M0 0L10-5V5Z"/><path fill="var(--sol)" d="M10-5H36V5H10Z"/><path fill="var(--rojo)" d="M36-5h6V5h-6Z"/></g><path stroke-width="2" d="M172 611h27M193 606l6 5-6 5"/><rect fill="var(--suelo)" x="147" y="628" width="78" height="8" rx="4"/><rect fill="var(--c)" x="147" y="628" width="42" height="8" rx="4"/><circle fill="var(--naranja)" cx="187" cy="632" r="11"/><path fill="var(--p)" stroke-width="2" transform="translate(189 632)" d="M0 0V20L5 15.500 8.500 23 12 21.500 8.600 14H15Z"/><g transform="translate(-4 0)"><path fill="var(--sol)" d="M264 641c-4-28 2-37 12-37s16 9 12 37Z"/><path fill="var(--c)" d="M260 655c0-28 32-28 32 0Z"/><circle fill="var(--barro)" cx="276" cy="623" r="9.500"/></g><g transform="translate(3 0)"><path fill="var(--verde)" d="M326 655c0-28 32-28 32 0Z"/><circle fill="var(--barro)" cx="342" cy="623" r="10"/><path fill="var(--l)" stroke-width="2" d="M332 620c0-15 20-15 20 0-6-4-14-4-20 0Z"/></g><path fill="var(--suelo)" stroke-width="2" d="M298 604H320a4 4 0 0 1 4 4V614a4 4 0 0 1-4 4H301L290 623 294 614V608a4 4 0 0 1 4-4Z"/><path fill="var(--t2)" stroke-width="2" d="M300 624H318a4 4 0 0 1 4 4L329 628 322 634V635a4 4 0 0 1-4 4H300a4 4 0 0 1-4-4V628a4 4 0 0 1 4-4Z"/><path stroke-width="1.5" d="M301 611h16M302 631.500h13"/><rect fill="var(--t2)" x="16" y="714" width="368" height="74" rx="8"/><rect fill="var(--p)" stroke-width="2" x="28" y="721" width="52" height="27" rx="2"/><rect fill="var(--p)" stroke-width="2" x="28" y="754" width="52" height="27" rx="2"/><path stroke-width="1.5" d="M33 741h42M53 725v19M33 774h42M53 758v19"/><path stroke="var(--c)" stroke-width="3" d="M37 743L69 725M43 777L62 758"/><g fill="var(--l)" stroke="none" font-family="Atkinson, sans-serif" font-size="17"><text x="200" y="30" font-size="20" font-weight="700" text-anchor="middle">Un gráfico interactivo para clase</text><g fill="var(--sobre)" font-size="19" font-weight="700" text-anchor="middle"><text x="200" y="65">Decidir</text><text x="200" y="349">Comprobar</text><text x="200" y="590">En clase</text></g><g text-anchor="middle"><text font-weight="700"><tspan x="110" y="158">El concepto</tspan><tspan x="110" y="177">y el curso</tspan></text><text><tspan x="290" y="141" font-weight="700">Lo que se mueve:</tspan><tspan x="290" y="160">uno o dos</tspan><tspan x="290" y="179">controles</tspan></text><text font-weight="700"><tspan x="110" y="271">Lo que</tspan><tspan x="110" y="290">se observa</tspan></text><text><tspan x="290" y="255" font-weight="700">Lo que no debe</tspan><tspan x="290" y="274" font-weight="700">aparecer:</tspan><tspan x="290" y="293">la explicación</tspan></text><text><tspan x="74" y="675" font-weight="700">1. Predecir</tspan><tspan x="74" y="694">en papel</tspan></text><text><tspan x="186" y="675" font-weight="700">2. Mover</tspan><tspan x="186" y="694">despacio</tspan></text><text><tspan x="309" y="675" font-weight="700">3. Explicar</tspan><tspan x="309" y="694">la diferencia</tspan></text></g><text><tspan x="56" y="380" font-weight="700">Fórmula:</tspan><tspan> dos o tres</tspan><tspan x="56" y="399">valores a mano</tspan></text><text x="56" y="424" font-weight="700">Unidades</text><text><tspan x="56" y="449" font-weight="700">Ejes:</tspan><tspan> la escala</tspan><tspan x="56" y="468">no cambia sola</tspan></text><text><tspan x="56" y="493" font-weight="700">Extremos:</tspan><tspan> mínimo,</tspan><tspan x="56" y="512">máximo y cero</tspan></text><text x="56" y="537" font-weight="700">Equipo del aula</text><text><tspan x="94" y="736" font-weight="700">Por si falla:</tspan><tspan> dos capturas</tspan><tspan x="94" y="756">guardadas, la del inicio</tspan><tspan x="94" y="776">y la del final</tspan></text></g></g></svg><figcaption>Del concepto a la clase. Se decide qué se mueve y qué se observa, se comprueba el gráfico y el grupo predice antes de verlo.</figcaption></figure>
 </div></details><details class="pliego"><summary><h2 id="referencias"><i class="marca" title="Referencias" aria-hidden="true"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14" />
   <path d="M12 6v14" />
@@ -245,9 +474,9 @@
 </div></div></details></article><p class="siguiente">Página siguiente: <a href="diversidad-y-dua.html">Diversidad y DUA</a></p></main></div>
 <footer><div class="ancho">
 <p>Adaptación actualizada de <a target="_blank" rel="noopener" href="https://descargas.intef.es/cedec/proyectoedia/guias/contenidos/inteligencia_artificial/">«Inteligencia artificial en educación»</a>, de Juan José de Haro, publicada por el Cedec (INTEF) en el Proyecto EDIA con licencia CC BY-SA 4.0. Se han modificado la estructura y los contenidos. El Cedec no ha revisado esta versión ni responde de ella.</p>
-<p>© 2026 <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>. <a target="_blank" rel="noopener" href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.0&amp;t=Inteligencia%20artificial%20en%20educaci%C3%B3n&amp;u=https%3A%2F%2Fiaeducacion.github.io%2F">Evaluación VCER de la versión 1.0: Recomendable (100 %), diciembre de 2026</a>. <a href="novedades.html">Versión 1.15, 29 de diciembre de 2026</a>.</p>
+<p>© 2026 <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/">Juan José de Haro</a>. Contenidos con licencia <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Uso de IA: <a target="_blank" rel="noopener" href="https://jjdeharo.github.io/miae/?nivel=4">nivel 4 del MIAE</a>. <a target="_blank" rel="noopener" href="https://vibe-coding-educativo.github.io/vibe-responsable/vcer/?r=recomendable&amp;p=100&amp;f=2026-12&amp;v=1.0&amp;t=Inteligencia%20artificial%20en%20educaci%C3%B3n&amp;u=https%3A%2F%2Fiaeducacion.github.io%2F">Evaluación VCER de la versión 1.0: Recomendable (100 %), diciembre de 2026</a>. <a href="novedades.html">Versión 1.16, 29 de diciembre de 2026</a>.</p>
 </div></footer>
-<dialog id="buscar" aria-label="Buscar en la guía" data-indice="recursos/indice.js?v=20f0a25b" data-motor="recursos/buscador.js?v=5ed74f70"><form role="search"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" />
+<dialog id="buscar" aria-label="Buscar en la guía" data-indice="recursos/indice.js?v=cb50aba8" data-motor="recursos/buscador.js?v=5ed74f70"><form role="search"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34" />
   <circle cx="11" cy="11" r="8" /></svg><input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar en la guía" placeholder="¿Qué se busca?"><button type="button" class="cerrar" aria-label="Cerrar el buscador"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></svg></button></form>
 <div class="hallazgos"><div class="sugerencias"><p>Por ejemplo:</p><button type="button">edad mínima</button><button type="button">corregir exámenes</button><button type="button">detectar si lo ha hecho la IA</button><button type="button">hacer una rúbrica</button><button type="button">subir un PDF</button></div><p class="parecido" hidden>No hay nada exacto. Lo más parecido:</p><p class="nada" hidden>No se ha encontrado nada. Se puede probar con otras palabras.</p><p class="fallo" hidden>El buscador no se ha podido cargar. Se puede volver a intentar.</p><ol></ol></div><p class="oculto cuantos" role="status"></p></dialog>

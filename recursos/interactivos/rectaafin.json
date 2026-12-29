@@ -1,0 +1,15 @@
+{
+ "modelo": "Claude Sonnet 5.6",
+ "fecha": "2026-12-28",
+ "prompts": [
+  "Crea un gráfico interactivo para 3.º de ESO sobre la función afín. Muestra la recta y = mx + n, con m = 1 y n = 2 al empezar. Pon un control para m, de −3 a 3, y otro para n, de −4 a 4, los dos de 0,5 en 0,5. Quiero que se vea qué punto no se mueve al cambiar m. Los dos ejes van siempre de −10 a 10, con la misma escala y con cuadrícula, y no cambian al mover los controles. Usa números grandes para proyectarlo. No escribas la explicación en el gráfico. Tiene que verse bien en el móvil y en la pantalla del aula, y los controles se deben poder mover con el ratón y con el dedo. Entrégalo en un único archivo HTML que funcione sin conexión.",
+  "En el móvil, en vertical, el gráfico queda diminuto: los controles y el botón ocupan casi toda la pantalla y los números de los ejes no se leen. Corrígelo así: en pantallas estrechas, el gráfico tiene que ser un cuadrado que ocupe todo el ancho disponible, y los controles van debajo, más compactos pero fáciles de mover con el dedo. La página puede ser más alta que la pantalla y desplazarse; el gráfico no debe encogerse para que quepa todo. Agranda también los números de los ejes en el móvil para que se lean sin ampliar; si no caben, escribe menos números, pero deja la cuadrícula de uno en uno. Además, separa un poco los números del eje vertical, porque el punto naranja tapa parte del 2. No cambies nada más: los ejes siguen de −10 a 10 y la disposición en pantalla ancha está bien. Devuélveme el archivo HTML completo.",
+  "En la pantalla ancha, los números −2 y 0 del eje horizontal están casi pegados y se leen como «−20». Corrígelo: separa el 0 del −2 para que se distingan bien desde el fondo del aula, por ejemplo acercando el 0 al eje vertical o haciéndolo un poco más pequeño. Comprueba que el punto naranja no tape el 0 cuando n vale 0 o −1. No cambies nada más: los ejes siguen de −10 a 10, y la versión para móvil se queda como está. Devuélveme el archivo HTML completo."
+ ],
+ "altos": [
+  557,
+  637,
+  829,
+  436
+ ]
+}

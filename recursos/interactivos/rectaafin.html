@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Función afín y = mx + n</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    height: 100vh; height: 100dvh; min-height: 320px;
+    padding: 10px; gap: 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "eq" "graf" "ctrl";
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: #fff; color: #111;
+  }
+  #ecuacion {
+    grid-area: eq; text-align: center; white-space: nowrap;
+    font-size: clamp(28px, min(9vw, 6vh), 56px); font-weight: 700;
+  }
+  #grafico { grid-area: graf; position: relative; min-height: 0; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #controles { grid-area: ctrl; width: 100%; max-width: 640px; justify-self: center; }
+  label {
+    display: block; font-weight: 700;
+    font-size: clamp(22px, min(6vw, 4.5vh), 44px);
+  }
+  .m { color: #1456d9; }
+  .n { color: #b34700; }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none;
+    width: 100%; height: 48px; margin: 0;
+    background: transparent; cursor: pointer; touch-action: none;
+  }
+  input[type=range]::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: #c5ced9; }
+  input[type=range]::-moz-range-track { height: 12px; border-radius: 6px; background: #c5ced9; }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 44px; height: 44px; margin-top: -16px;
+    border-radius: 50%; border: 4px solid #fff;
+    background: currentColor; box-shadow: 0 0 0 2px currentColor;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 36px; height: 36px; border-radius: 50%; border: 4px solid #fff;
+    background: currentColor; box-shadow: 0 0 0 2px currentColor;
+  }
+  button {
+    display: block; margin: 6px auto 0; padding: 8px 20px;
+    font: inherit; font-size: clamp(16px, 2.5vh, 26px);
+    border: 2px solid #555; border-radius: 8px; background: #fff; color: #111; cursor: pointer;
+  }
+
+  @media (orientation: landscape) {
+    body {
+      grid-template-columns: minmax(0, 1fr) clamp(230px, 34vw, 640px);
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas: "graf ." "graf eq" "graf ctrl" "graf .";
+      column-gap: 20px;
+    }
+    #ecuacion { font-size: min(3.9vw, 11vh); }
+    label { font-size: clamp(22px, min(3.2vw, 7vh), 52px); }
+  }
+
+  /* Móvil en vertical: gráfico cuadrado a todo el ancho y página desplazable */
+  @media (orientation: portrait) and (max-width: 600px) {
+    body {
+      height: auto; min-height: 0; padding: 8px;
+      grid-template-rows: auto auto auto;
+    }
+    #grafico { width: 100%; aspect-ratio: 1 / 1; }
+    svg { overflow: visible; }
+    #controles {
+      display: grid; grid-template-columns: 96px minmax(0, 1fr);
+      align-items: center; column-gap: 10px; row-gap: 4px;
+    }
+    label { font-size: 21px; white-space: nowrap; }
+    button { grid-column: 1 / -1; justify-self: center; min-height: 44px; margin: 0; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="ecuacion" aria-live="polite"></div>
+
+<div id="grafico">
+  <svg viewBox="0 0 1000 1000" role="img" aria-label="Gráfica de la función afín">
+    <defs><clipPath id="marco"><rect x="40" y="40" width="920" height="920"/></clipPath></defs>
+    <g id="fondo"></g>
+    <g id="numeros"></g>
+    <g id="rastro" clip-path="url(#marco)" stroke="#1456d9" stroke-width="4" opacity="0.3"></g>
+    <line id="recta" clip-path="url(#marco)" stroke="#1456d9" stroke-width="9"/>
+    <circle id="punto" r="17" fill="#e8590c" stroke="#111" stroke-width="4"/>
+    <text id="coord" font-size="46" font-weight="700" fill="#b34700"
+          stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke"></text>
+  </svg>
+</div>
+
+<div id="controles">
+  <label class="m" for="m">m = <output id="valorM"></output></label>
+  <input class="m" type="range" id="m" min="-3" max="3" step="0.5" autocomplete="off">
+  <label class="n" for="n">n = <output id="valorN"></output></label>
+  <input class="n" type="range" id="n" min="-4" max="4" step="0.5" autocomplete="off">
+  <button type="button" id="borrar">Borrar rastro</button>
+</div>
+
+<script>
+  const U = 46;                          // unidades del dibujo por cada unidad del eje
+  const X = x => 500 + x * U;
+  const Y = y => 500 - y * U;
+  const $ = id => document.getElementById(id);
+
+  function crear(padre, tipo, atributos, texto) {
+    const e = document.createElementNS('http://www.w3.org/2000/svg', tipo);
+    for (const k in atributos) e.setAttribute(k, atributos[k]);
+    if (texto !== undefined) e.textContent = texto;
+    padre.appendChild(e);
+    return e;
+  }
+
+  const fmt = v => String(v).replace('.', ',').replace('-', '−');
+
+  // Cuadrícula y ejes: se dibujan una sola vez
+  const fondo = $('fondo');
+  for (let i = -10; i <= 10; i++) {
+    const estilo = { stroke: '#bcc6d2', 'stroke-width': 2 };
+    crear(fondo, 'line', { x1: X(i), y1: Y(-10), x2: X(i), y2: Y(10), ...estilo });
+    crear(fondo, 'line', { x1: X(-10), y1: Y(i), x2: X(10), y2: Y(i), ...estilo });
+  }
+  const eje = { stroke: '#111', 'stroke-width': 5 };
+  crear(fondo, 'line', { x1: X(-10), y1: Y(0), x2: X(10) + 30, y2: Y(0), ...eje });
+  crear(fondo, 'line', { x1: X(0), y1: Y(-10), x2: X(0), y2: Y(10) - 30, ...eje });
+  crear(fondo, 'path', { d: `M${X(10)+40} ${Y(0)} l-20 -10 v20 z`, fill: '#111' });
+  crear(fondo, 'path', { d: `M${X(0)} ${Y(10)-40} l-10 20 h20 z`, fill: '#111' });
+
+  // Números: en el móvil en vertical son más grandes y van de 5 en 5
+  const movil = window.matchMedia('(orientation: portrait) and (max-width: 600px)');
+
+  function dibujarNumeros() {
+    const g = $('numeros');
+    g.replaceChildren();
+    const paso = movil.matches ? 5 : 2;
+    const bajo = movil.matches ? 56 : 42;    // distancia bajo el eje x
+    const lado = 30;                         // separación a la izquierda del eje y
+    const numero = { 'font-size': movil.matches ? 58 : 38, 'font-weight': 600, fill: '#111',
+                     stroke: '#fff', 'stroke-width': 8, 'paint-order': 'stroke' };
+    for (let v = -10; v <= 10; v++) {
+      if (v === 0 || v % paso !== 0) continue;
+      crear(g, 'text', { x: X(v), y: Y(0) + bajo, 'text-anchor': 'middle', ...numero }, fmt(v));
+      crear(g, 'text', { x: X(0) - lado, y: Y(v), dy: '0.35em', 'text-anchor': 'end', ...numero }, fmt(v));
+    }
+    // El 0, en pantalla ancha, es más pequeño y va más cerca del eje para no juntarse con el −2
+    const cero = movil.matches ? numero : { ...numero, 'font-size': 30 };
+    const ladoCero = movil.matches ? lado : 22;
+    crear(g, 'text', { x: X(0) - ladoCero, y: Y(0) + bajo, 'text-anchor': 'end', ...cero }, '0');
+    crear(g, 'text', { x: 978, y: Y(0) - 20, 'text-anchor': 'middle', 'font-style': 'italic', ...numero }, 'x');
+    crear(g, 'text', { x: X(0) + 34, y: 30, 'font-style': 'italic', ...numero }, 'y');
+  }
+
+  movil.addEventListener('change', dibujarNumeros);
+  dibujarNumeros();
+
+  // Parte que cambia
+  let m = 1, n = 2;
+  const anteriores = new Set();          // valores de m ya vistos con la n actual
+
+  const extremos = pendiente => ({
+    x1: X(-10), y1: Y(-10 * pendiente + n),
+    x2: X(10),  y2: Y(10 * pendiente + n)
+  });
+
+  function ecuacion() {
+    let der = '';
+    if (m !== 0) {
+      const coef = m === 1 ? '' : m === -1 ? '−' : fmt(m);
+      der = `<span class="m">${coef}</span><i>x</i>`;
+      if (n !== 0) der += `${n > 0 ? ' + ' : ' − '}<span class="n">${fmt(Math.abs(n))}</span>`;
+    } else {
+      der = `<span class="n">${fmt(n)}</span>`;
+    }
+    return `<i>y</i> = ${der}`;
+  }
+
+  function dibujar() {
+    $('rastro').replaceChildren();
+    for (const p of anteriores) {
+      if (p !== m) crear($('rastro'), 'line', extremos(p));
+    }
+    for (const [k, v] of Object.entries(extremos(m))) $('recta').setAttribute(k, v);
+
+    $('punto').setAttribute('cx', X(0));
+    $('punto').setAttribute('cy', Y(n));
+
+    // Coloca las coordenadas sin tapar la recta ni los números del eje x
+    const arriba = m <= 0;
+    let c = arriba ? n + 0.9 : n - 0.9;
+    if (c > -1.4 && c < 0.15) c = arriba ? 0.55 : -1.55;
+    const coord = $('coord');
+    coord.setAttribute('x', X(0.5));
+    coord.setAttribute('y', Y(c));
+    coord.setAttribute('dy', '0.35em');
+    coord.textContent = `(0${Number.isInteger(n) ? ',' : ';'} ${fmt(n)})`;
+
+    $('ecuacion').innerHTML = ecuacion();
+    $('valorM').textContent = fmt(m);
+    $('valorN').textContent = fmt(n);
+  }
+
+  $('m').value = m;
+  $('n').value = n;
+  $('m').addEventListener('input', e => {
+    anteriores.add(m);
+    m = Number(e.target.value);
+    dibujar();
+  });
+  $('n').addEventListener('input', e => {
+    anteriores.clear();
+    n = Number(e.target.value);
+    dibujar();
+  });
+  $('borrar').addEventListener('click', () => { anteriores.clear(); dibujar(); });
+
+  dibujar();
+</script>
+</body>
+</html>

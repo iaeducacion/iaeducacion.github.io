@@ -666,6 +666,22 @@
    "dato": "Cuentas de usuario en LearningML",
    "url": "https://learningml.org/nota-legal/",
    "cita": "posibilitar la creación de cuentas de usuario para usar todas las funcionalidades de la aplicación"
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Simulaciones de Gemini, exclusión de las cuentas educativas y de Workspace en abril de 2026",
+   "url": "https://blog.google/innovation-and-ai/products/gemini-app/3d-models-charts/",
+   "cita": "Not yet available for Education and Workspace accounts"
+  },
+  {
+   "paginas": [
+    "graficos-y-simulaciones"
+   ],
+   "dato": "Simulaciones de Gemini, usuarios que cumplan una edad mínima",
+   "url": "https://workspaceupdates.googleblog.com/2026/08/generate-interactive-simulations-and-models-in-the-Gemini-app.html",
+   "cita": "users that meet minimum age"
   }
  ]
 }
