@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later
-   Una guía de campo: cada apartado tiene su lámina, su color y su lengüeta en el canto. */
+   Una guía de campo: cada apartado tiene su lámina, su dibujo y su color. */
 @font-face { font-family: Atkinson; src: url("fuentes/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: Atkinson; src: url("fuentes/atkinson-hyperlegible-next-latin-wght-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
 :root { color-scheme: light; --fondo: #e4ece9; --p: #fff; --tinta: #12332f; --suave: #48625e; --raya: #c3d1cd; --l: #12332f;
@@ -62,17 +62,22 @@ header .ancho { display: flex; align-items: center; justify-content: space-betwe
   .es-portada footer { padding-block: .5rem .75rem; } .es-portada footer p { margin: .2rem 0; font-size: .9rem; line-height: 1.4; }
 }
 
-/* Página: índice con lengüetas, hoja y apartados */
+/* Página: índice, hoja y apartados */
 .libro { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 3rem; }
-.libro > main { background: var(--p); border-radius: 0 10px 10px 10px; min-width: 0; padding: clamp(1.1rem, 3vw, 2.75rem); transition: background-color .25s; }
+.libro > main { background: var(--p); border-radius: 10px; min-width: 0; padding: clamp(1.1rem, 3vw, 2.75rem); transition: background-color .25s; }
 .indice summary { cursor: pointer; }
 .plegable > summary { background: var(--p); padding: .7rem 1rem; font-weight: 650; border-radius: 8px; margin-bottom: .8rem; }
-.indice details details, .indice .plegable div details { --s: 0; }
-.plegable div details > summary { list-style: none; background: var(--c); color: var(--sobre); font-weight: 650; padding: .55rem .9rem; border-radius: 6px; margin-bottom: 3px; transition: margin .2s; }
+/* Solo la página en que se está lleva el color entero; el apartado abierto, su tono suave, y los demás, fondo de papel */
+.plegable > div { display: grid; gap: .4rem; }
+.plegable div details { background: var(--p); border-radius: 10px; transition: background-color .2s; } .plegable div details[open] { background: color-mix(in srgb, var(--c) 20%, var(--p)); }
+.plegable div summary { list-style: none; display: flex; align-items: center; gap: .7rem; min-height: 2.9rem; padding: .3rem .8rem .3rem .6rem; border-radius: 10px; font-weight: 650; line-height: 1.2; transition: background-color .15s; }
 .plegable div summary::-webkit-details-marker { display: none; }
-.plegable div ul { list-style: none; margin: 0; padding: .4rem 0 .8rem .9rem; font-size: .97rem; }
-.plegable div li { padding: .2rem 0; line-height: 1.3; }
-.indice [aria-current] { font-weight: 750; text-decoration: none; }
+.plegable div summary .dibujo { flex: none; width: 2.4rem; } .plegable div summary span { flex: 1; }
+.plegable div summary::after { content: ""; flex: none; width: .5rem; height: .5rem; margin-top: -.25rem; border: solid var(--c, var(--suave)); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; } .plegable div details[open] > summary::after { transform: translateY(.25rem) rotate(225deg); }
+.plegable div details:not([open]) > summary:hover { background: var(--t); }
+.plegable div ul { list-style: none; margin: 0; padding: 0 .4rem .45rem; font-size: .97rem; }
+.plegable li > :is(a, span) { display: block; padding: .4rem .6rem; border-radius: 7px; line-height: 1.3; text-decoration: none; } .plegable li a:hover { background: var(--p); }
+.plegable li [aria-current], .plegable li [aria-current]:hover { background: var(--c); color: var(--sobre); font-weight: 650; }
 details::details-content { block-size: 0; overflow: clip; transition: block-size .28s ease, content-visibility .28s allow-discrete; }
 details[open]::details-content { block-size: auto; }
 
@@ -117,12 +122,9 @@ figure { margin: .4rem 0; } figcaption { color: var(--suave); margin-top: .5rem;
   .sola .turno { grid-template-columns: minmax(0, 1fr); max-width: 56rem; }
 }
 @media (min-width: 62rem) {
-  .libro { grid-template-columns: 15.5rem minmax(0, 1fr); }
-  .indice { position: sticky; top: 4.2rem; align-self: start; max-height: calc(100vh - 5rem); overflow-y: auto; }
+  .libro { grid-template-columns: 16.5rem minmax(0, 1fr); gap: 1.4rem; }
+  .indice { position: sticky; top: 3.6rem; align-self: start; max-height: calc(100vh - 4.4rem); overflow-y: auto; }
   .plegable > summary { display: none; }
-  .plegable div details > summary { border-radius: 8px 0 0 8px; margin-left: 1.4rem; }
-  .plegable div details[open] > summary, .plegable div details > summary:hover { margin-left: 0; }
-  .plegable div ul { padding-right: 1rem; }
 }
 @media (max-width: 40rem) {
   .lamina { grid-template-columns: 4.6rem 1fr; gap: .9rem; padding: .9rem .8rem; border-right-width: .7rem; align-items: start; }
@@ -130,7 +132,6 @@ figure { margin: .4rem 0; } figcaption { color: var(--suave); margin-top: .5rem;
   .lamina ul { display: block; } .lamina li { padding: .2rem 0; }
   .cabeza { grid-template-columns: 1fr; } .cabeza .dibujo { width: 5.5rem; }
   .aqui ul { display: block; } .aqui li { padding: .25rem 0; }
-  .libro > main { border-radius: 10px; }
   .fichas :is(table, tbody, tr, td) { display: block; } .fichas thead { display: none; }
   .fichas td { padding: .15rem 0; border: 0; } .fichas td:first-child { font-weight: 700; } .fichas tr { padding: .6rem 0; border-bottom: 1px solid var(--raya); }
   .fichas td:not(:first-child)::before { content: attr(data-t); display: block; color: var(--suave); font-size: .92em; }
@@ -142,7 +143,8 @@ article h2:has(.marca), .resumen h2 { position: relative; padding-left: 3.25rem;
 .aqui a { display: inline-flex; align-items: center; gap: .45rem; } .aqui .icono { flex: none; width: 1.15rem; height: 1.15rem; color: var(--c); }
 .rotulo { display: flex; align-items: center; gap: .5rem; color: var(--c); font-weight: 700; } .voz { display: inline-flex; align-items: center; gap: .4rem; } .voz .icono { width: 1.2rem; height: 1.2rem; }
 blockquote.ejemplo { background: var(--p) !important; border: 1px solid var(--raya); border-left: 5px solid var(--c); border-radius: 4px !important; }
-.plegable .leyenda > summary { margin-top: .8rem; } .leyenda li { display: grid; grid-template-columns: 1.25rem 1fr; gap: .6rem; align-items: start; } .leyenda .icono { color: var(--c); }
+.plegable div .leyenda, .plegable div .leyenda[open] { background: none; } .plegable div .leyenda > summary { min-height: 2.5rem; padding-left: .8rem; font-weight: 400; color: var(--suave); } .plegable div .leyenda ul { padding-inline: .8rem; }
+.leyenda li { display: grid; grid-template-columns: 1.25rem 1fr; gap: .6rem; align-items: start; padding: .2rem 0; line-height: 1.3; } .plegable .leyenda li > span { padding: 0; } .leyenda .icono { color: var(--c); }
 /* Páginas largas (ADR 4): resumen, apartados plegados, conversación por pasos, pestañas y citas en una ventana */
 .resumen { margin: 1.6rem 0 0; padding: 1rem 1.4rem 1.1rem; background: var(--t); border-radius: 10px; } .resumen h2 { margin: 0; font-size: 1.25rem; color: var(--c); } .resumen ul { margin: .5rem 0 0; padding-left: 1.2rem; max-width: 72ch; } .resumen li { margin: .3rem 0; } .resumen li::marker { color: var(--c); }
 .mando { font: inherit; font-weight: 650; min-height: 2.75rem; padding: .4rem 1rem; border: 1px solid var(--c); border-radius: 6px; background: var(--p); color: var(--c); cursor: pointer; } .mando:hover:not(:disabled) { background: var(--t); } .mando:disabled { opacity: .45; cursor: default; } .mando.lleno { background: var(--c); color: var(--sobre); } .mando.lleno:hover:not(:disabled) { background: color-mix(in srgb, var(--c) 85%, var(--tinta)); }

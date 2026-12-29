@@ -12,7 +12,7 @@ La guía original tiene 91 páginas y unas 71.000 palabras. El 28-12-2026 fallab
 - Unas 20 páginas en seis apartados. Se retira la biblioteca de prompts, la cuarta parte de la guía, y en su lugar se enseña a conversar con la IA.
 - Se cita el original en todas las páginas, se dice que hay cambios y que el Cedec no ha revisado esta versión.
 - Tipografía Atkinson Hyperlegible Next (OFL) dentro de la web: no se carga nada de terceros.
-- Cada apartado tiene un color y un dibujo, con lengüetas como las del canto de una guía de campo.
+- Cada apartado tiene un color y un dibujo. En el índice lateral, cada uno lleva su dibujo sobre fondo claro, el abierto va en un tono suave de su color y solo la página en que se está lleva el color entero. Antes eran seis bloques de color intenso, como las lengüetas de una guía de campo; a Juan José de Haro le resultaban desagradables (29-12-2026).
 
 - Se publica en la raíz de la organización `iaeducacion` de GitHub.
 

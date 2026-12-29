@@ -122,11 +122,11 @@ def enlace(p, nombre, raiz, actual=None):
 
 
 def lenguetas(raiz, actual):
-    """El índice lateral: una lengüeta de color por apartado, como en el canto de una guía de campo."""
+    """El índice lateral: cada apartado con el dibujo que lo identifica en la portada; el abierto, en su color."""
     s = ""
     for a in INDICE:
         aqui = any(p == actual for p, _ in a["paginas"])
-        s += (f'<details class="s-{a["id"]}" name="indice"{" open" if aqui else ""}><summary>{e(a["nombre"])}</summary><ul>'
+        s += (f'<details class="s-{a["id"]}" name="indice"{" open" if aqui else ""}><summary>{dibujo(a["id"])}<span>{e(a["nombre"])}</span></summary><ul>'
               + "".join(f"<li>{enlace(p, n, raiz, actual)}</li>" for p, n in a["paginas"]) + "</ul></details>")
     return s
 
