@@ -1,10 +1,9 @@
 Hay tres reglas que resuelven casi todas las dudas: utilizar las herramientas que autoriza el centro, no escribir datos personales y no dejar en manos de la IA ninguna decisión sobre el alumnado.
 
 ::: resumen
-- El alumnado solo utiliza las herramientas que autoriza el centro.
-- En el chat no se escribe nada que permita identificar a una persona. Quitar el nombre puede no ser suficiente.
-- Cada servicio tiene su edad mínima, y cumplirla no sustituye la autorización del centro.
-- La IA no califica ni toma decisiones sobre el alumnado. Está prohibido utilizarla para deducir sus emociones.
+- Quitar el nombre no siempre basta: la suma de varios detalles también identifica a una persona.
+- Cumplir la edad mínima de un servicio no sustituye la autorización del centro.
+- Está prohibido utilizar la IA para deducir las emociones del alumnado, salvo por motivos médicos o de seguridad.
 :::
 
 ## Datos que no se escriben

@@ -1,6 +1,15 @@
 {
  "novedades": [
   {
+   "version": "1.12",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "texto": "Las conversaciones de las páginas largas se recorren con flechas y bocadillos, los apartados se abren de uno en uno y los resúmenes son más cortos."
+    }
+   ]
+  },
+  {
    "version": "1.11",
    "fecha": "2026-12-29",
    "cambios": [
@@ -15,7 +24,7 @@
    "cambios": [
     {
      "pagina": "metodo-socratico",
-     "texto": "página nueva sobre el método socrático con la IA, con una conversación completa que se sigue paso a paso, ejemplos de cinco materias, lo que dicen los estudios y una sesión de clase."
+     "texto": "página nueva sobre el método socrático con la IA, con una conversación completa que se puede seguir mensaje a mensaje, ejemplos de cinco materias, lo que dicen los estudios y una sesión de clase."
     }
    ]
   },

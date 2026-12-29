@@ -1,10 +1,9 @@
 Algunos asistentes pueden responder con un gráfico que tiene controles: se cambia un valor y se ve el efecto. El docente lo prepara sin programar y lo proyecta, de modo que el alumnado no necesita ninguna cuenta.
 
 ::: resumen
-- Se pide un gráfico con uno o dos controles que deje ver una sola idea, sin la explicación escrita.
-- El docente lo comprueba antes de clase: fórmula, unidades, ejes y valores extremos.
+- Un buen gráfico deja ver una sola idea, con uno o dos controles.
+- El docente lo comprueba antes de clase.
 - El alumnado escribe su predicción antes de que se mueva nada.
-- Si ya existe una buena simulación, como las de PhET, suele ser la opción más segura.
 :::
 
 ## Asistentes que lo ofrecen
@@ -21,7 +20,7 @@ Algunos asistentes pueden responder con un gráfico que tiene controles: se camb
 
 La nota de Google sobre Workspace no menciona expresamente las cuentas de los centros educativos. En ese caso conviene comprobar antes si la función aparece.
 
-## Qué indicar en la petición
+## Datos para la petición
 
 {{dentro|Cuatro datos y un mensaje completo para la función afín.}}
 

@@ -1,10 +1,9 @@
 Una buena actividad con IA deja al alumnado la parte que debe aprender. La IA puede preguntar, dar pistas, hacer de público o llevar la contraria, y el alumnado piensa, decide y comprueba.
 
 ::: resumen
-- La IA pregunta, da pistas o lleva la contraria. Pensar, decidir y comprobar le corresponde al alumnado.
-- Antes de empezar se decide qué debe aprenderse, qué quedará como muestra del trabajo y cuál es la alternativa sin IA.
-- Ninguna tarea para casa debería depender de tener una cuenta o una suscripción.
-- Un chatbot puede parecer un buen confidente, pero no acompaña ni pide ayuda. Hay [una sesión de tutoría](#una-sesión-de-tutoría-sobre-los-chatbots-como-confidentes) para tratarlo sin pantallas.
+- Antes de empezar se decide qué debe aprender el alumnado sin que la IA lo resuelva.
+- Siempre hay una alternativa sin IA, y ninguna tarea para casa depende de tener una cuenta.
+- Un chatbot no sustituye a una persona de confianza. Hay [una sesión de tutoría](#una-sesión-de-tutoría-sobre-los-chatbots-como-confidentes) para tratarlo sin pantallas.
 :::
 
 ## Ayuda sin la solución

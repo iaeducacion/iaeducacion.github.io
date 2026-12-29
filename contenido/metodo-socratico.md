@@ -1,7 +1,6 @@
 Con el método socrático, la inteligencia artificial (IA) no explica: pregunta. El alumnado dice lo que piensa, da razones y descubre por sí mismo qué no encaja. Toma su nombre de Sócrates, el filósofo griego que enseñaba conversando.
 
 ::: resumen
-- La IA pregunta y el alumnado razona, en lugar de recibir la explicación.
 - Hay que pedírselo expresamente: una sola pregunta cada vez y sin dar la respuesta.
 - Sirve para comprender ideas y argumentar. Para memorizar fechas o vocabulario es mejor el repaso corriente.
 - En un estudio con 400 adultos ayudó más que explicar los errores, aunque solo en problemas como los practicados.
@@ -91,7 +90,7 @@ Cada mensaje parte de una idea incompleta o equivocada que es habitual en clase.
 **A dónde lleva:** se puede mantener la postura, matizarla o cambiarla. Lo que importa es que las razones no se contradigan.
 :::
 
-## Lo que dicen los estudios
+## Resultados de los estudios
 
 {{dentro|Hay resultados a favor, pero no todos coinciden.}}
 

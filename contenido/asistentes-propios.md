@@ -2,9 +2,8 @@ Un asistente propio guarda unas instrucciones y unos documentos para no tener qu
 
 ::: resumen
 - Un asistente propio compensa cuando se repite a menudo la misma tarea.
-- Antes de compartirlo se prueba con errores, preguntas de otro tema y peticiones insistentes. No debe contener datos personales.
-- Con *vibe coding* se crean aplicaciones explicando a la IA lo que se quiere. El docente las prueba en ordenador y en móvil.
-- Si la aplicación es para el alumnado, se pide que funcione sin IA en su interior.
+- Antes de compartirlo se prueba con errores, y no debe contener datos personales.
+- También se pueden crear aplicaciones sin saber programar. Las del alumnado deben funcionar sin IA en su interior.
 :::
 
 ## Utilidad de un asistente propio

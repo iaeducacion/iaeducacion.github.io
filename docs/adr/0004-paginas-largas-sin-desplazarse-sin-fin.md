@@ -10,9 +10,9 @@ Las páginas nuevas rondan las 2.000 palabras. Juan José de Haro no quiere que 
 
 Una página es larga si lleva la marca `{{dentro|…}}`. Entonces:
 
-- **Resumen**: `::: resumen`, tras la entrada, con tres o cuatro conclusiones. No anuncia el contenido.
+- **Resumen**: `::: resumen`, tras la entrada, a la vista y con tres puntos de una sola idea. Si falta algo que evitaría un error, se añade, hasta cinco. No anuncia el contenido.
 - **Apartados plegados**: cada uno con una frase que dice qué hay dentro. El primero queda abierto. Al abrir otro se pliega el anterior, salvo si se ha pulsado «Desplegar todo». Sustituyen a la lista de apartados.
-- **Conversación por pasos**: un mensaje y su respuesta cada vez, con «Anterior» y «Siguiente», o entera. Deja pensar antes de ver cómo sigue.
+- **Conversación por pasos**: un mensaje y su respuesta cada vez, con dos flechas y un bocadillo por mensaje, que lleva directamente a él, o entera. Deja pensar antes de ver cómo sigue.
 - **Pestañas**: `::: pestanas`, un `###` por ejemplo equivalente.
 - **Citas**: al pulsarlas se abre una ventana con la referencia y el enlace a la fuente. Las referencias siguen al pie de la página.
 

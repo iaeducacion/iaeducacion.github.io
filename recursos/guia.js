@@ -95,12 +95,15 @@
       const barra = document.createElement('div'), n = document.createElement('output'); barra.className = 'mandos';
       const pon = () => {
         c.classList.toggle('porpasos', !entera); pasos.forEach((p, i) => entera || i === k ? p.removeAttribute('hidden') : p.setAttribute('hidden', 'until-found'));
-        barra.hidden = entera; antes.disabled = !k; despues.disabled = k === pasos.length - 1; n.textContent = `${k + 1} de ${pasos.length}`; modo.textContent = entera ? 'Ver paso a paso' : 'Ver entera';
+        barra.hidden = entera; antes.disabled = !k; despues.disabled = k === pasos.length - 1; n.textContent = `Mensaje ${k + 1} de ${pasos.length}`; globos.forEach((g, i) => { g.className = i < k ? 'visto' : ''; if (i === k) g.setAttribute('aria-current', 'step'); else g.removeAttribute('aria-current'); }); modo.textContent = entera ? 'Ver mensaje a mensaje' : 'Ver entera';
       };
       const ve = i => { k = i; pon(); if (c.getBoundingClientRect().top < 70 || pasos[k].getBoundingClientRect().bottom > innerHeight - 70) c.scrollIntoView({ block: 'start' }); if (document.activeElement === document.body) (despues.disabled ? antes : despues).focus({ preventScroll: true }); };
-      const antes = boton('Anterior', 'mando', () => ve(k - 1)), despues = boton('Siguiente', 'mando lleno', () => ve(k + 1)), modo = boton('', 'enlace', () => { entera = !entera; pon(); c.scrollIntoView({ block: 'start' }); });
+      const flecha = (rotulo, clase, trazo, i) => { const b = boton('', clase, () => ve(k + i)); b.title = rotulo; b.setAttribute('aria-label', rotulo); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${trazo}"/></svg>`; return b; };
+      const antes = flecha('Mensaje anterior', 'flecha', 'M19 12H5m7-7-7 7 7 7', -1), despues = flecha('Mensaje siguiente', 'flecha lleno', 'M5 12h14m-7-7 7 7-7 7', 1);
+      const globos = pasos.map((p, i) => { const b = boton('', '', () => ve(i)); b.title = `Mensaje ${i + 1}`; b.setAttribute('aria-label', b.title); b.innerHTML = `<svg viewBox="0 0 32 30" aria-hidden="true"><path d="M7 2h18a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H15l-6 5v-5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z"/><text x="16" y="17.5">${i + 1}</text></svg>`; return b; });
+      const fila = document.createElement('div'); fila.className = 'globos'; fila.append(...globos); n.className = 'solo-lector'; const modo = boton('', 'enlace', () => { entera = !entera; pon(); c.scrollIntoView({ block: 'start' }); });
       pasos.forEach((p, i) => p.addEventListener('beforematch', () => { k = i; pon(); }));       // lo que encuentra «Buscar en la página»
-      const arriba = document.createElement('p'); arriba.className = 'modo'; arriba.append(modo); barra.append(antes, n, despues); c.prepend(arriba); c.append(barra); pon();
+      const arriba = document.createElement('p'); arriba.className = 'modo'; arriba.append(modo); barra.append(antes, fila, despues, n); c.prepend(arriba); c.append(barra); pon();
     });
     $$('.pestanas').forEach((c, x) => {
       const hojas = $$(':scope > section', c), lista = document.createElement('div'); lista.className = 'lista-pestanas'; lista.setAttribute('role', 'tablist');

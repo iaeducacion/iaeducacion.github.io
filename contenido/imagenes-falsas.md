@@ -1,10 +1,10 @@
 Con la inteligencia artificial (IA) se puede fabricar en minutos una imagen falsa de una persona real. Si aparece un caso en el centro, lo primero es proteger a la persona afectada, frenar la difusión y activar el protocolo.
 
 ::: resumen
-- La imagen no se reenvía a nadie, tampoco para avisar o pedir consejo.
-- Se apoya a la persona afectada, sin culparla, y se avisa a la dirección y a la persona coordinadora de bienestar. [Ver los primeros pasos](#los-primeros-pasos).
+- La imagen no se reenvía a nadie, tampoco para avisar.
+- Se apoya a la persona afectada y se avisa a la dirección. [Ver los primeros pasos](#los-primeros-pasos).
 - Si es menor, la ley obliga al docente a comunicar de inmediato los indicios de violencia.
-- La AEPD tiene un canal urgente para retirar contenido sexual o violento publicado en Internet. Para resolver dudas está el 017, el teléfono de INCIBE.
+- Para resolver dudas está el 017, el teléfono gratuito de INCIBE.
 :::
 
 ## Un daño real con una imagen falsa
@@ -17,7 +17,7 @@ El daño crece con cada reenvío. Por eso conviene que el alumnado sepa qué hac
 
 {{figura:reenvios|Cada reenvío multiplica las copias. Cuando una persona no comparte la imagen y avisa a un adulto, esa rama se corta.}}
 
-## Lo que dicen las normas
+## Prohibiciones y responsabilidad legal
 
 {{dentro|La prohibición europea y la responsabilidad por difundir.}}
 
@@ -106,7 +106,7 @@ Al ordenar las tarjetas pueden valer varias soluciones. Lo importante es que nad
 
 Si alguien cuenta un caso real durante la sesión, no se comenta delante del grupo. Se le atiende después en privado y se siguen los pasos de esta página, empezando por avisar a la dirección y a la persona coordinadora de bienestar.
 
-## Lo que conviene hablar con las familias
+## Ideas para hablar con las familias
 
 {{dentro|Seis ideas para una reunión o un mensaje.}}
 

@@ -1,10 +1,9 @@
 Algunos asistentes mantienen una conversación hablada y contestan a lo que se les enseña con la cámara del móvil. Resulta práctico cuando no se puede escribir o cuando cuesta describir con palabras lo que se tiene delante.
 
 ::: resumen
-- En clase, solo el docente maneja la herramienta; el alumnado participa sin entrar en el servicio.
-- Antes se pregunta a la dirección qué herramienta y qué cuenta se pueden utilizar.
-- La IA describe con seguridad detalles que no están. Lo que dice se comprueba, y nunca decide si algo es seguro o comestible.
-- No se graban voces ni caras del alumnado. El micrófono se activa solo cuando hace falta.
+- En clase, solo el docente maneja la herramienta, y antes pregunta en el centro cuál puede utilizar.
+- No se graban voces ni caras del alumnado.
+- La IA describe detalles que no están. Sus respuestas se comprueban, y nunca decide si algo es seguro o comestible.
 :::
 
 ## En qué se diferencia del chat escrito

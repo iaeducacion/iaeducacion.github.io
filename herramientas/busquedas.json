@@ -108,7 +108,7 @@
 {"q": "guardo pantallazos como prueba o los borro", "vale": ["imagenes-falsas#las-capturas-de-pantalla"]},
 {"q": "pedir que quiten un video de internet ya", "vale": ["imagenes-falsas#la-vía-adecuada-en-cada-situación", "imagenes-falsas#la-solicitud-desde-el-centro"]},
 {"q": "actividad tutoria sobre montajes humillantes", "vale": ["imagenes-falsas#una-sesión-de-tutoría"]},
-{"q": "madre preocupada por deepfakes que le digo", "vale": ["imagenes-falsas#lo-que-conviene-hablar-con-las-familias", "imagenes-falsas#los-primeros-pasos"]},
+{"q": "madre preocupada por deepfakes que le digo", "vale": ["imagenes-falsas#ideas-para-hablar-con-las-familias", "imagenes-falsas#los-primeros-pasos"]},
 {"q": "enseñarles a no creerse todo lo que dice", "vale": ["pensamiento-critico#tres-preguntas-para-revisar-una-respuesta", "pensamiento-critico#un-texto-con-errores-para-revisar", "pensamiento-critico#otras-actividades-de-revisión"]},
 {"q": "copilot o gemini si tenemos cuentas de la conselleria", "vale": ["asistentes#cómo-elegir", "privacidad-y-normativa#herramientas-autorizadas"]},
 {"q": "merece la pena pagar la suscripcion", "vale": ["asistentes#plan-gratuito-o-de-pago"]},
@@ -181,6 +181,6 @@
 {"q": "enseñar como aprende una maquina", "vale": ["software-libre#entrenamiento-de-un-modelo-en-clase"]},
 {"q": "metodo socratico", "vale": ["metodo-socratico#", "metodo-socratico#un-ejemplo-completo-por-qué-hay-estaciones", "metodo-socratico#cómo-pedírselo-a-la-ia"]},
 {"q": "que la ia no les de la respuesta y les pregunte", "vale": ["metodo-socratico#cómo-pedírselo-a-la-ia", "metodo-socratico#", "actividades-con-ia#ayuda-sin-la-solución"]},
-{"q": "funciona el metodo socratico", "vale": ["metodo-socratico#lo-que-dicen-los-estudios"]},
+{"q": "funciona el metodo socratico", "vale": ["metodo-socratico#resultados-de-los-estudios"]},
 {"q": "preguntas socraticas de historia", "vale": ["metodo-socratico#ejemplos-para-varias-materias"]}
 ]
