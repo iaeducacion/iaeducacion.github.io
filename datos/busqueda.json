@@ -121,6 +121,12 @@
   "actividades-y-materiales#una-ficha-a-partir-de-un-error": "ejercicios de refuerzo, ficha de matemáticas",
   "actividades-con-ia#ayuda-sin-la-solución": "que no les dé la respuesta, que dé pistas",
   "imagenes-falsas#un-daño-real-con-una-imagen-falsa": "foto trucada de una alumna",
-  "graficos-y-simulaciones#": "gráfico interactivo, simulación, animación, función que se mueve, GeoGebra"
+  "graficos-y-simulaciones#": "gráfico interactivo, simulación, animación, función que se mueve, GeoGebra",
+  "metodo-socratico#un-ejemplo-completo-por-qué-hay-estaciones": "ejemplo de método socrático, conversación socrática, diálogo con preguntas, mayéutica",
+  "metodo-socratico#cómo-pedírselo-a-la-ia": "prompt socrático, que la IA pregunte y no dé la respuesta, tutor socrático",
+  "metodo-socratico#ejemplos-para-varias-materias": "preguntas socráticas de biología, matemáticas, lengua, historia, filosofía",
+  "metodo-socratico#lo-que-dicen-los-estudios": "funciona el método socrático, evidencia, estudio Carnegie Mellon",
+  "metodo-socratico#cuándo-conviene-y-cuándo-no": "cuándo usar el método socrático, sirve para memorizar",
+  "metodo-socratico#una-sesión-con-una-sola-pantalla": "actividad de clase con el método socrático, sin cuentas del alumnado"
  }
 }

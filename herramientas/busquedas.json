@@ -178,5 +178,9 @@
 {"q": "bot para repasar examen", "vale": ["asistentes-propios#ejemplo-un-tutor-para-repasar", "asistentes-propios#utilidad-de-un-asistente-propio"]},
 {"q": "crear un jueguito sin programar", "vale": ["asistentes-propios#aplicaciones-con-vibe-coding"]},
 {"q": "ia sin conexion", "vale": ["software-libre#un-asistente-en-el-ordenador", "software-libre#voz-imagen-y-traducción", "software-libre#libre-abierto-y-local"]},
-{"q": "enseñar como aprende una maquina", "vale": ["software-libre#entrenamiento-de-un-modelo-en-clase"]}
+{"q": "enseñar como aprende una maquina", "vale": ["software-libre#entrenamiento-de-un-modelo-en-clase"]},
+{"q": "metodo socratico", "vale": ["metodo-socratico#", "metodo-socratico#un-ejemplo-completo-por-qué-hay-estaciones", "metodo-socratico#cómo-pedírselo-a-la-ia"]},
+{"q": "que la ia no les de la respuesta y les pregunte", "vale": ["metodo-socratico#cómo-pedírselo-a-la-ia", "metodo-socratico#", "actividades-con-ia#ayuda-sin-la-solución"]},
+{"q": "funciona el metodo socratico", "vale": ["metodo-socratico#lo-que-dicen-los-estudios"]},
+{"q": "preguntas socraticas de historia", "vale": ["metodo-socratico#ejemplos-para-varias-materias"]}
 ]

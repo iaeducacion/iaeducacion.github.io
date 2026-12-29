@@ -1,6 +1,15 @@
 {
  "novedades": [
   {
+   "version": "1.11",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "texto": "Las seis páginas más largas tienen un resumen al principio y los apartados plegados, para encontrar antes lo que se busca. El contenido es el mismo."
+    }
+   ]
+  },
+  {
    "version": "1.10",
    "fecha": "2026-12-29",
    "cambios": [

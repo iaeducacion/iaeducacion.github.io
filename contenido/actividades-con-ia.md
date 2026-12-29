@@ -1,6 +1,15 @@
 Una buena actividad con IA deja al alumnado la parte que debe aprender. La IA puede preguntar, dar pistas, hacer de público o llevar la contraria, y el alumnado piensa, decide y comprueba.
 
+::: resumen
+- La IA pregunta, da pistas o lleva la contraria. Pensar, decidir y comprobar le corresponde al alumnado.
+- Antes de empezar se decide qué debe aprenderse, qué quedará como muestra del trabajo y cuál es la alternativa sin IA.
+- Ninguna tarea para casa debería depender de tener una cuenta o una suscripción.
+- Un chatbot puede parecer un buen confidente, pero no acompaña ni pide ayuda. Hay [una sesión de tutoría](#una-sesión-de-tutoría-sobre-los-chatbots-como-confidentes) para tratarlo sin pantallas.
+:::
+
 ## Ayuda sin la solución
+
+{{dentro|Una conversación en la que la IA ayuda a encontrar un error sin decirlo.}}
 
 Un estudiante de 2.º de ESO ha fallado una ecuación. Pide a la IA que le ayude a encontrar el error y le prohíbe decírselo.
 
@@ -13,6 +22,8 @@ Este uso se puede enseñar en clase, con el chat en la pantalla del aula, antes 
 A veces la IA olvida la condición y da la respuesta. En ese caso basta con recordársela.
 
 ## Ideas para distintas materias
+
+{{dentro|Seis actividades, con lo que hace la IA y lo que hace el alumnado.}}
 
 | Actividad | Papel de la IA | Trabajo del alumnado |
 |---|---|---|
@@ -27,6 +38,8 @@ En la entrevista histórica hay que dejar claro que la IA imita al personaje. Su
 
 ## Preparación de la tarea
 
+{{dentro|Tres preguntas que conviene contestar antes.}}
+
 Antes de proponer la actividad se contesta a tres preguntas:
 
 1. **¿Qué debe aprender el alumnado?** Esa parte se hace sin que la IA la resuelva.
@@ -37,9 +50,13 @@ Si la actividad funciona igual de bien sin IA, no es necesario utilizarla.
 
 ## Trabajo en casa
 
+{{dentro|Por qué es preferible utilizar la IA en clase.}}
+
 En casa no hay supervisión ni las mismas condiciones para todo el alumnado. Es preferible que el uso de la IA se haga en clase y que ninguna tarea para casa dependa de tener una cuenta o una suscripción.
 
 ## Una sesión de tutoría sobre los chatbots como confidentes
+
+{{dentro|50 minutos para 2.º de ESO, con el caso, los servicios de ayuda y un mensaje para las familias.}}
 
 Un chatbot es un programa con el que se conversa, como los asistentes de IA. Hay quien lo utiliza para contarle sus problemas. En una encuesta a menores de 9 a 16 años en España, el 9,2 % había hablado con la IA de sus preocupaciones durante el último mes ([Garmendia et al., 2026, p. 32](https://www.ehu.eus/documents/d/eukidsonline/ia_eu_kids_spain_2026-pdf)). Muchas veces nadie lo sabe. En Estados Unidos, el 63 % de los jóvenes que habían pedido consejo a un chatbot al sentirse mal no se lo había dicho a nadie ([RAND, 2026](https://www.rand.org/news/press/2026/06/nearly-1-in-5-us-adolescents-and-young-adults-use-ai.html)).
 

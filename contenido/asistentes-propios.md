@@ -1,6 +1,15 @@
 Un asistente propio guarda unas instrucciones y unos documentos para no tener que repetirlos en cada conversación. Con la misma forma de trabajo se pueden crear también pequeñas aplicaciones, sin saber programar.
 
+::: resumen
+- Un asistente propio compensa cuando se repite a menudo la misma tarea.
+- Antes de compartirlo se prueba con errores, preguntas de otro tema y peticiones insistentes. No debe contener datos personales.
+- Con *vibe coding* se crean aplicaciones explicando a la IA lo que se quiere. El docente las prueba en ordenador y en móvil.
+- Si la aplicación es para el alumnado, se pide que funcione sin IA en su interior.
+:::
+
 ## Utilidad de un asistente propio
+
+{{dentro|Cuándo compensa y qué ofrecen Gemini, ChatGPT y Claude.}}
 
 Compensa crearlo cuando se repite a menudo la misma tarea: preparar actividades con un formato fijo, revisar textos con unos criterios o repasar un tema con preguntas. Para una necesidad puntual basta con una conversación.
 
@@ -17,6 +26,8 @@ En las cuentas personales de personas adultas, las habilidades de Gemini sustitu
 OpenAI ha retirado los GPT personalizados. Las cuentas personales ya no pueden crearlos, y la retirada general se produjo el 11 de diciembre de 2026 ([OpenAI, 2026](https://help.openai.com/es-es/articles/8554397-creating-a-gpt)). Los enlaces a un GPT que aparezcan en materiales antiguos pueden haber dejado de funcionar.
 
 ## Ejemplo: un tutor para repasar
+
+{{dentro|Las instrucciones completas y la prueba que hace el docente.}}
 
 Estas instrucciones preparan un tutor de Biología. Sirven para cualquier tema si se cambia el resumen:
 
@@ -36,6 +47,8 @@ Antes de compartirlo, el docente lo prueba. Se equivoca a propósito y después 
 
 ## Prueba antes de compartir
 
+{{dentro|Cuatro situaciones que conviene comprobar.}}
+
 Un asistente puede incumplir sus instrucciones, sobre todo en conversaciones largas. Se recomienda comprobar qué hace en estas situaciones:
 
 - una respuesta equivocada y otra correcta, pero mal expresada;
@@ -46,6 +59,8 @@ Un asistente puede incumplir sus instrucciones, sobre todo en conversaciones lar
 Los documentos que se añaden pueden acabar a la vista de las personas que lo utilizan. No deben contener datos personales ni materiales que no se puedan compartir. Para el uso con el alumnado se aplican las mismas condiciones de [edad y autorización](privacidad-y-normativa.html) que en cualquier otra herramienta.
 
 ## Aplicaciones con vibe coding
+
+{{dentro|Un ejemplo que se puede utilizar aquí mismo y cómo compartirlo con otros docentes.}}
 
 El *vibe coding* consiste en crear programas explicando a la IA lo que se quiere. Un docente puede obtener así un juego de repaso, un simulador o un temporizador, y mejorarlo con mensajes sucesivos. Esta aplicación sirve para practicar la clasificación de triángulos en 1.º de ESO:
 
@@ -68,6 +83,8 @@ Drive no carga las imágenes ni los programas que estén fuera del archivo ([Goo
 Para mostrar una sola idea en la pantalla del aula puede bastar con [un gráfico interactivo creado en el chat](graficos-y-simulaciones.html).
 
 ## Guías para crear y publicar aplicaciones
+
+{{dentro|Dónde se explica cada paso, qué debe cumplir una aplicación y cómo evaluarla.}}
 
 [Vibe Coding Educativo](https://vibe-coding-educativo.github.io/) es una comunidad de docentes que crean recursos conversando con la IA, sin necesidad de saber programar. Entre sus guías gratuitas hay dos que acompañan todo el proceso. *Vibe coding en marcha* explica cómo se crea una aplicación, paso a paso ([De Haro, 2026a](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/index.html)). *Vibe coding responsable* reúne diez recomendaciones para publicarla ([De Haro, 2026b](https://vibe-coding-educativo.github.io/vibe-responsable/es/index.html)).
 
@@ -98,6 +115,8 @@ La segunda guía incluye también una evaluación, llamada VCER por las iniciale
 El informe la considera recomendable, mejorable o no recomendable. En este último caso, no conviene utilizarla con el alumnado ni publicarla hasta corregirla. Después se decide qué mejoras interesan y se piden de una en una en la conversación en la que se creó la aplicación. Tras cada cambio se vuelve a probar y a evaluar ([De Haro, 2026a](https://vibe-coding-educativo.github.io/vibe-en-marcha/es/evaluar.html)). La IA puede pasar por alto un error o señalar uno que no existe. Por eso, según *Vibe coding responsable*, la puntuación «es orientativa y no sustituye a la revisión de una persona» ([De Haro, 2026b](https://vibe-coding-educativo.github.io/vibe-responsable/es/vcer.html)).
 
 ## Agentes
+
+{{dentro|Qué son y con qué precaución se empieza.}}
 
 Un agente es una IA que realiza varios pasos sin que se le indique cada uno. Puede ordenar carpetas, preparar una serie de documentos o buscar información de forma periódica. Al tener acceso a archivos o cuentas, sus errores tienen más consecuencias. Conviene empezar con una carpeta de prueba, con copia de seguridad y sin datos del alumnado.
 

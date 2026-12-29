@@ -1,6 +1,15 @@
 Con la inteligencia artificial (IA) se puede fabricar en minutos una imagen falsa de una persona real. Si aparece un caso en el centro, lo primero es proteger a la persona afectada, frenar la difusión y activar el protocolo.
 
+::: resumen
+- La imagen no se reenvía a nadie, tampoco para avisar o pedir consejo.
+- Se apoya a la persona afectada, sin culparla, y se avisa a la dirección y a la persona coordinadora de bienestar. [Ver los primeros pasos](#los-primeros-pasos).
+- Si es menor, la ley obliga al docente a comunicar de inmediato los indicios de violencia.
+- La AEPD tiene un canal urgente para retirar contenido sexual o violento publicado en Internet. Para resolver dudas está el 017, el teléfono de INCIBE.
+:::
+
 ## Un daño real con una imagen falsa
+
+{{dentro|Por qué hace daño aunque se sepa que es un montaje.}}
 
 Una foto corriente de una red social basta para crear un desnudo falso o una escena humillante. Quien aparece en ella sufre las burlas y la vergüenza aunque todo el mundo sepa que es un montaje. Puede ocurrirle a una estudiante, a un compañero o a un docente.
 
@@ -10,6 +19,8 @@ El daño crece con cada reenvío. Por eso conviene que el alumnado sepa qué hac
 
 ## Lo que dicen las normas
 
+{{dentro|La prohibición europea y la responsabilidad de quien difunde.}}
+
 Desde el 2 de diciembre de 2026, el Reglamento europeo de IA prohíbe los sistemas destinados a crear contenido íntimo de una persona identificable sin su consentimiento. También prohíbe los que generan material de abuso sexual infantil. Las herramientas generales para crear imágenes se pueden seguir utilizando si sus proveedores aplican medidas para evitar esos usos ([Ministerio para la Transformación Digital y de la Función Pública, 2026](https://digital.gob.es/comunicacion/notas-prensa/secretaria-digitalizacion-e-inteligencia-artificial/2026/12/manana-entra-en-vigor-la-prohibicion-europea-de-generar-deepfake)).
 
 Esas obligaciones no alcanzan a las personas que utilizan la IA en actividades puramente personales. Sus actos pueden incumplir otras normas, como la de protección de datos, el derecho a la propia imagen o el Código Penal, según la misma nota.
@@ -17,6 +28,8 @@ Esas obligaciones no alcanzan a las personas que utilizan la IA en actividades p
 La edad tampoco deja sin consecuencias a quien difunde. La ley de responsabilidad penal de los menores se aplica desde los 14 hasta los 18 años. Con menos de 14 años intervienen las normas de protección de menores ([Ley Orgánica 5/2000, artículos 1 y 3](https://www.boe.es/buscar/act.php?id=BOE-A-2000-641)).
 
 ## Los primeros pasos
+
+{{dentro|Qué hacer ante un caso real, a quién comunicarlo y qué ocurre con las capturas.}}
 
 Ante un caso real se sigue el protocolo del centro. Estos pasos ayudan a no empeorar la situación mientras se pone en marcha:
 
@@ -45,6 +58,8 @@ Lo más práctico es acordar con la dirección cómo se hace cada comunicación 
 Las capturas requieren más cuidado. El Instituto Nacional de Ciberseguridad (INCIBE) aconsejó guardar capturas, enlaces y fechas sin alterarlos a una madre que ya había denunciado ([INCIBE, 2026](https://www.incibe.es/linea-de-ayuda-en-ciberseguridad/casos-reales/difusion-en-tiktok-de-imagenes-sexualizadas-con-ia-de-una-menor)). También advierte de que no se permite difundir ni poseer contenido sexual de menores ([INCIBE, s. f.-b](https://www.incibe.es/menores/ayuda/preguntas-frecuentes)). Si la imagen es sexual y afecta a un menor, es prudente que el docente no la copie ni la guarde. Se pregunta a la policía cómo conservar las pruebas.
 
 ## La vía adecuada en cada situación
+
+{{dentro|Red social, mensajería o montaje humillante: a quién se acude en cada caso.}}
 
 La AEPD tiene un [Canal prioritario](https://www.aepd.es/canalprioritario) para pedir la retirada urgente de contenido sexual o violento publicado en Internet sin permiso. Puede utilizarlo la persona afectada o cualquiera que conozca la difusión ([AEPD, s. f.-a](https://www.aepd.es/preguntas-frecuentes/15-canal-prioritario-para-contenidos-sensibles-en-internet/FAQ-1502-en-que-casos-puedo-acudir-a-este-canal)).
 
@@ -75,6 +90,8 @@ Estos datos se entregan solo a la Agencia, por su canal oficial, y nunca se escr
 
 ## Una sesión de tutoría
 
+{{dentro|50 minutos para 3.º de ESO, con un caso inventado y sin pantallas.}}
+
 La propuesta está pensada para 3.º de ESO, dura unos 50 minutos y no necesita pantallas. Se trabaja con un caso inventado y no se muestra ninguna imagen. Antes conviene hablar con orientación, por si alguien del grupo ha vivido algo parecido.
 
 > Un domingo, Vera recibe en un grupo de mensajería una foto de Noa, una compañera de otra clase. Parece un desnudo, pero alguien la ha hecho con una aplicación. Varias personas responden con risas y una pregunta si puede pasarla. El lunes, la imagen aparece también en una red social.
@@ -91,6 +108,8 @@ Si alguien cuenta un caso real durante la sesión, no se comenta delante del gru
 
 ## Lo que conviene hablar con las familias
 
+{{dentro|Seis ideas para una reunión o un mensaje.}}
+
 Una reunión de tutoría o un mensaje breve pueden recoger estas ideas:
 
 - **Pedir ayuda no trae castigo.** Es más fácil que un menor lo cuente si sabe que no le quitarán el móvil por ello.
@@ -101,6 +120,8 @@ Una reunión de tutoría o un mensaje breve pueden recoger estas ideas:
 - **Mejor no subir fotos ajenas a una IA.** Conviene evitarlo aunque el resultado no se vaya a publicar.
 
 ## Límites de estos consejos
+
+{{dentro|Lo que no garantizan y lo que no le toca al docente.}}
 
 Pedir la retirada no garantiza que desaparezcan todas las copias. Tampoco es tarea del docente investigar quién hizo la imagen ni decidir si existe un delito. Para comunicar el caso no hace falta esa certeza, porque la ley solo exige que haya indicios ([Ley Orgánica 8/2021, artículo 16](https://www.boe.es/buscar/act.php?id=BOE-A-2021-9347)). Esta página orienta los primeros pasos y no sustituye el protocolo de cada Administración educativa.
 

@@ -1,6 +1,15 @@
 Hay tres reglas que resuelven casi todas las dudas: utilizar las herramientas que autoriza el centro, no escribir datos personales y no dejar en manos de la IA ninguna decisión sobre el alumnado.
 
+::: resumen
+- El alumnado solo utiliza las herramientas que autoriza el centro.
+- En el chat no se escribe nada que permita identificar a una persona. Quitar el nombre puede no ser suficiente.
+- Cada servicio tiene su edad mínima, y cumplirla no sustituye la autorización del centro.
+- La IA no califica ni toma decisiones sobre el alumnado. Está prohibido utilizarla para deducir sus emociones.
+:::
+
 ## Datos que no se escriben
+
+{{dentro|Qué identifica a una persona y cómo pedir lo mismo sin decirlo.}}
 
 Un dato personal es cualquier información que permita identificar a alguien. No hace falta el nombre: «el alumno de 2.º B que llegó de Perú en enero» también identifica.
 
@@ -17,6 +26,8 @@ Quitar el nombre puede no ser suficiente. En un grupo pequeño, la suma de vario
 
 ## Herramientas autorizadas
 
+{{dentro|Quién las autoriza y dónde consultar el análisis del INTEF.}}
+
 La Agencia Española de Protección de Datos (AEPD) indica que el alumnado solo debería utilizar en el centro herramientas seleccionadas y autorizadas por el responsable ([AEPD, 2026, p. 86](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)). En los centros públicos, el responsable es la Administración educativa; en los concertados y privados, la entidad titular. Antes de empezar conviene preguntar a la dirección qué servicios se pueden utilizar y con qué cuentas.
 
 Para orientarse antes de preguntar, el Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF) ha analizado 1.144 herramientas digitales desde la protección de datos y las clasifica con los colores de un semáforo ([INTEF, 2026, p. 4](https://intef.es/wp-content/uploads/2026/07/Orientaciones_sobre_el_uso_de_herramientas_digital.pdf#page=4)). Entre ellas están ChatGPT, Claude, Copilot, Gemini y Le Chat, de Mistral AI. La [Guía de privacidad educativa](https://guia-privacidad-edu.github.io/) permite buscar cada herramienta y ver sus condiciones de uso con el alumnado y con el profesorado. Que una herramienta aparezca en la lista no sustituye la autorización del centro.
@@ -24,6 +35,8 @@ Para orientarse antes de preguntar, el Instituto Nacional de Tecnologías Educat
 Las cuentas del centro suelen ofrecer más garantías que las personales. Google, por ejemplo, indica que las conversaciones de Gemini con cuentas educativas no se utilizan para mejorar sus modelos ni las leen revisores ([Google, 2026a](https://support.google.com/gemini/answer/14620100?hl=es&co=DASHER._Family%3DEducation)). Con una cuenta personal, algunas conversaciones sí las examinan personas, y Google pide que no se incluya información confidencial ([Google, 2026b](https://support.google.com/gemini/answer/13594961?hl=es)).
 
 ## Edad mínima
+
+{{dentro|La de cada asistente, y lo que añade Cataluña.}}
 
 En España, una persona puede autorizar el tratamiento de sus datos a partir de los 14 años. Antes es necesario el consentimiento de la familia o de los tutores ([Ley Orgánica 3/2018, artículo 7](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673)). Además, cada servicio establece su propia edad:
 
@@ -43,9 +56,13 @@ Las comunidades autónomas pueden fijar además sus propias condiciones. En Cata
 
 ## Entrenamiento con las conversaciones
 
+{{dentro|Qué se puede desactivar en los ajustes.}}
+
 Muchos servicios utilizan las conversaciones de las cuentas personales para mejorar sus modelos. Se puede desactivar en los ajustes de privacidad o de control de datos. Existen también conversaciones temporales, que no quedan en el historial. Desactivar estas opciones reduce el riesgo, pero no permite escribir datos del alumnado.
 
 ## Reglamento europeo de IA
+
+{{dentro|Los cinco puntos que más afectan a un centro.}}
 
 El Reglamento (UE) 2024/1689 regula los sistemas de IA según su riesgo. Estos son los puntos que más afectan a un centro ([texto consolidado de julio de 2026](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:02024R1689-20260727)):
 
@@ -58,6 +75,8 @@ El Reglamento (UE) 2024/1689 regula los sistemas de IA según su riesgo. Estos s
 Preparar una rúbrica o unas preguntas con un asistente no equivale a evaluar con IA. La situación cambia si se le entregan los trabajos del alumnado para que los puntúe. Esta guía desaconseja hacerlo.
 
 ## Comprobación rápida
+
+{{dentro|Seis preguntas antes de utilizar una herramienta con el alumnado.}}
 
 Antes de utilizar una herramienta con el alumnado, todas las respuestas deberían ser afirmativas:
 

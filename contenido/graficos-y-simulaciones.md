@@ -1,6 +1,15 @@
 Algunos asistentes pueden responder con un gráfico que tiene controles: se cambia un valor y se ve el efecto. El docente lo prepara sin programar y lo proyecta, de modo que el alumnado no necesita ninguna cuenta.
 
+::: resumen
+- Se pide un gráfico con uno o dos controles que deje ver una sola idea, sin la explicación escrita.
+- El docente lo comprueba antes de clase: fórmula, unidades, ejes y valores extremos.
+- El alumnado escribe su predicción antes de que se mueva nada.
+- Si ya existe una buena simulación, como las de PhET, suele ser la opción más segura.
+:::
+
 ## Asistentes que lo ofrecen
+
+{{dentro|Disponibilidad en ChatGPT, Claude y Gemini.}}
 
 | Asistente | Disponibilidad | Conviene saber |
 |---|---|---|
@@ -13,6 +22,8 @@ Algunos asistentes pueden responder con un gráfico que tiene controles: se camb
 La nota de Google sobre Workspace no menciona expresamente las cuentas de los centros educativos. En ese caso conviene comprobar antes si la función aparece.
 
 ## Qué indicar en la petición
+
+{{dentro|Cuatro datos y un mensaje completo para la función afín.}}
 
 Un gráfico útil para clase deja ver una sola idea. Antes de pedirlo se deciden cuatro cosas:
 
@@ -29,6 +40,8 @@ Si el asistente contesta solo con texto, se repite la petición de otra forma: �
 
 ## Una conversación para decidir el gráfico
 
+{{dentro|Un docente de Física y Química prepara una simulación sobre los gases.}}
+
 Cuando no está claro qué conviene mover, primero se habla del diseño y al final se obtiene el prompt. Un docente de Física y Química prepara así una simulación sobre la presión y el volumen de un gas.
 
 {{conversacion}}
@@ -36,6 +49,8 @@ Cuando no está claro qué conviene mover, primero se habla del diseño y al fin
 La conversación termina con el prompt y no muestra el gráfico. Falta decidir la escala del eje vertical y enviar el prompt a un asistente que cree gráficos. Después se comprueba el resultado con las tres parejas de valores.
 
 ## Ideas para distintas materias
+
+{{dentro|Cuatro ejemplos, de Primaria a 4.º de ESO.}}
 
 | Materia y curso | Qué se mueve | Qué se pregunta |
 |---|---|---|
@@ -45,6 +60,8 @@ La conversación termina con el prompt y no muestra el gráfico. Falta decidir l
 | Economía, 4.º de ESO | Los años y el tipo de interés de un ahorro | ¿Se gana lo mismo cada año? |
 
 ## Actividad: predecir, mover y explicar
+
+{{dentro|40 minutos para 3.º de ESO con la pantalla del aula.}}
 
 La predicción se escribe antes de mover nada. En un estudio sobre demostraciones en clase, quienes solo miraban no entendían mejor los conceptos que quienes no las habían visto. Quienes predecían antes el resultado mostraron una comprensión significativamente mayor ([Crouch et al., 2004](https://works.swarthmore.edu/fac-physics/203)). El estudio no analizó gráficos creados con IA, pero la forma de trabajar se puede aplicar a ellos.
 
@@ -63,6 +80,8 @@ La explicación debería recoger dos ideas. La recta sigue pasando por el punto 
 
 ## Comprobaciones antes de proyectarlo
 
+{{dentro|Seis puntos que se revisan con antelación.}}
+
 El gráfico puede tener un error o no aparecer. Anthropic avisa, por ejemplo, de que la calidad y la complejidad de los que crea Claude varían ([Anthropic, 2026](https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork)). Por eso se prepara con antelación y se revisa:
 
 - **La fórmula.** Se calculan a mano dos o tres valores. En y = 2x + 2, si x vale 3, la recta tiene que pasar por 8.
@@ -74,11 +93,15 @@ El gráfico puede tener un error o no aparecer. Anthropic avisa, por ejemplo, de
 
 ## Cómo conservarlo para la clase
 
+{{dentro|Descargarlo y tener capturas por si falla la conexión.}}
+
 Un gráfico del chat puede no estar disponible más tarde. Los de Claude son «efímeros por defecto», aunque se pueden descargar como archivo o guardar como artefacto, que es un documento aparte de la conversación ([Anthropic, 2026](https://support.claude.com/es/articles/13979539-custom-visuals-in-chat-and-cowork)). Las páginas consultadas de ChatGPT y Gemini no explican cómo descargarlos.
 
 Si se descarga en formato HTML, se abre en el navegador y se comprueba que los controles funcionan. También es útil guardar dos capturas, una del estado inicial y otra del final. Con ellas se puede hacer la actividad si falla la conexión.
 
 ## Otras opciones
+
+{{dentro|Simulaciones ya hechas y aplicaciones propias.}}
 
 **Una simulación ya hecha.** Para muchos temas es la opción más segura. PhET, de la Universidad de Colorado, ofrece simulaciones gratuitas de ciencias y matemáticas, y afirma que evalúa cada una para garantizar su eficacia educativa ([PhET, 2026](https://phet.colorado.edu/es/about)). Tiene una sobre [la pendiente y el punto de corte de una recta](https://phet.colorado.edu/es/simulations/graphing-slope-intercept). El chat interesa cuando no existe la que se busca o se necesitan otros datos.
 

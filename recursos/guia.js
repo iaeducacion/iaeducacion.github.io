@@ -108,14 +108,14 @@
         const a = e.target.closest('a.cita'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
         e.preventDefault();
         const p = document.createElement('p'), ir = document.createElement('a'); p.innerHTML = document.getElementById(a.dataset.ref).innerHTML; p.querySelector('a')?.remove();
-        ir.href = a.href; ir.target = '_blank'; ir.rel = 'noopener'; ir.textContent = 'Abrir la fuente'; v.replaceChildren(p, ir); v.showPopover();
+        ir.href = a.href; ir.target = '_blank'; ir.rel = 'noopener'; ir.textContent = 'Abrir la fuente'; v.replaceChildren(p, ir); v.showPopover(); desde = scrollY;
         const r = a.getClientRects()[0], w = v.offsetWidth, h = v.offsetHeight, abajo = r.bottom + 8 + h < innerHeight;
         v.style.left = Math.max(16, Math.min(r.left, document.documentElement.clientWidth - w - 16)) + 'px'; v.style.top = Math.max(16, abajo ? r.bottom + 8 : r.top - h - 8) + 'px'; ir.focus({ preventScroll: true });
       });
-      addEventListener('scroll', () => v.matches(':popover-open') && v.hidePopover(), { passive: true });
+      let desde = 0; addEventListener('scroll', () => v.matches(':popover-open') && Math.abs(scrollY - desde) > 80 && v.hidePopover(), { passive: true });
     }
     // Un enlace a un apartado lo abre; al imprimir sale todo
-    const ve = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && !id.includes('~')) hay(id)?.scrollIntoView({ block: 'start' }); };
+    const ve = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && !id.includes('~')) { const h = hay(id); h?.scrollIntoView({ block: 'start', behavior: 'instant' }); setTimeout(() => { if (h && Math.abs(h.getBoundingClientRect().top - 90) > 60 && h.getBoundingClientRect().top < innerHeight) h.scrollIntoView({ block: 'start', behavior: 'instant' }); }, 250); } };
     addEventListener('hashchange', ve); if (pliegos.length) ve();
     document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) hay(decodeURIComponent(a.hash.slice(1))); });
     let quien = [];

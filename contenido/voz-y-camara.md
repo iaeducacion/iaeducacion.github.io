@@ -1,12 +1,23 @@
 Algunos asistentes mantienen una conversación hablada y contestan a lo que se les enseña con la cámara del móvil. Resulta práctico cuando no se puede escribir o cuando cuesta describir con palabras lo que se tiene delante.
 
+::: resumen
+- En clase, solo el docente maneja la herramienta; el alumnado participa sin entrar en el servicio.
+- Antes se pregunta a la dirección qué herramienta y qué cuenta se pueden utilizar.
+- La IA describe con seguridad detalles que no están. Lo que dice se comprueba, y nunca decide si algo es seguro o comestible.
+- No se graban voces ni caras del alumnado. El micrófono se activa solo cuando hace falta.
+:::
+
 ## En qué se diferencia del chat escrito
+
+{{dentro|Para qué va mejor hablar y para qué es preferible escribir.}}
 
 Al hablar se responde deprisa y se puede interrumpir a la IA. Funciona bien para practicar un diálogo, ensayar una explicación o aclarar una duda con las manos ocupadas. Para preparar un documento o revisar datos es preferible el chat escrito, que se relee con calma.
 
 {{figura:camara|El docente enfoca una planta y pregunta por lo que ve. La respuesta se comprueba después en una guía de campo.}}
 
 ## Usos en distintas materias
+
+{{dentro|Seis situaciones, con lo que hay que comprobar en cada una.}}
 
 | Situación | Qué se hace | Qué se comprueba |
 |---|---|---|
@@ -21,6 +32,8 @@ La IA describe con seguridad detalles que no están o que confunde. En el labora
 
 ## Con qué cuenta se utiliza
 
+{{dentro|Lo que pide la protección de datos, con el caso de Cataluña.}}
+
 En las actividades de clase de esta página, solo el docente maneja la herramienta. El alumnado participa sin entrar en el servicio, por lo que no utiliza cuentas privadas ni necesita ninguna otra. La Agencia Española de Protección de Datos (AEPD) señala que «no deberían exigirse tareas que obliguen al alumno a crear cuentas personales en servicios externos» ([AEPD, 2026, p. 87](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)).
 
 Algunas comunidades autónomas concretan más. En Cataluña, las normas de protección de datos de los centros piden para la IA generativa el uso exclusivo de herramientas autorizadas ([Departament d'Educació i Formació Professional, 2026a, p. 52](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/GEST_Proteccio_dades.pdf)). Al tratar la enseñanza en línea, indican que solo se utilicen las plataformas corporativas que autoriza el Departament (p. 42). En la práctica, el alumnado no entra con su cuenta privada y el docente tampoco elige la herramienta por su cuenta. Para los menores de 14 años, las [orientaciones catalanas de 2026](https://repositori.educacio.gencat.cat/handle/20.500.12694/8382) plantean actividades como las de esta página, en las que el docente maneja la herramienta y el alumnado observa y participa ([Mira, 2026](https://naciodigital.cat/societat/educacio-concreta-la-resposta-a-la-ia-a-les-aules-orientacions-pels-alumnes-i-autoritzacio-de-les-families.html)).
@@ -31,7 +44,13 @@ En cualquier comunidad, antes de la actividad conviene preguntar a la dirección
 
 ## Cómo se inicia la conversación
 
-En **Gemini** se utiliza la aplicación del móvil ([Google, 2026a](https://support.google.com/gemini/answer/15274899?hl=es)):
+{{dentro|Los botones de Gemini y de ChatGPT, paso a paso.}}
+
+::: pestanas
+
+### Gemini
+
+Se utiliza la aplicación del móvil ([Google, 2026a](https://support.google.com/gemini/answer/15274899?hl=es)):
 
 1. Se abre la aplicación, se toca «Live», en la parte inferior, y se empieza a hablar.
 2. Para enseñar algo se toca «Cámara». Con el mismo botón se apaga.
@@ -39,7 +58,9 @@ En **Gemini** se utiliza la aplicación del móvil ([Google, 2026a](https://supp
 4. Con «Silenciar» se desactiva el micrófono. Gemini puede seguir hablando y la cámara continúa encendida si ya lo estaba.
 5. Con «Finalizar» se cierra la conversación y se muestra la transcripción.
 
-En **ChatGPT** los pasos son parecidos ([OpenAI, 2026](https://help.openai.com/es-es/articles/20001274-chatgpt-voice)):
+### ChatGPT
+
+Los pasos son parecidos ([OpenAI, 2026](https://help.openai.com/es-es/articles/20001274-chatgpt-voice)):
 
 1. En el móvil se toca el icono de Voz de la barra de mensajes. En el ordenador se entra en ChatGPT.com y se elige «Iniciar Voz».
 2. Si lo solicita, se permite el uso del micrófono.
@@ -47,9 +68,13 @@ En **ChatGPT** los pasos son parecidos ([OpenAI, 2026](https://help.openai.com/e
 4. En esos mismos planes, la pantalla del móvil se comparte durante la conversación con el botón «+» y la opción «Compartir pantalla». Para terminar, se vuelve a ChatGPT y se toca el control de pantalla compartida.
 5. El control de salida termina la conversación. La transcripción queda en el historial de chats.
 
+:::
+
 Conviene ensayarlo una vez antes de la clase, sobre todo el botón de silenciar.
 
 ## Mensajes para empezar
+
+{{dentro|Un diálogo en inglés y una hoja ante la cámara.}}
 
 Es útil explicar las reglas del diálogo en el primer turno, ya que por voz es más incómodo corregirlas después:
 
@@ -60,6 +85,8 @@ Con la cámara ayuda pedirle que separe lo que ve de lo que supone:
 > Te voy a enseñar una hoja. Dime primero solo lo que ves: forma, borde y nervios. Después, indica qué tendría que mirar para saber de qué árbol es. Si no lo distingues bien, dímelo.
 
 ## Una sesión de lengua extranjera
+
+{{dentro|45 minutos en los que solo el docente habla con la IA.}}
 
 La actividad ocupa unos 45 minutos. Solo habla con la IA el docente, con la herramienta y la cuenta que autorice el centro. El micrófono podría recoger las voces de la clase, así que se guarda silencio mientras está activado.
 
@@ -78,11 +105,15 @@ El último paso es el más importante, porque en él habla toda la clase. Una re
 
 ## Apoyo a la accesibilidad
 
+{{dentro|Qué puede aportar y qué no reemplaza.}}
+
 El docente puede utilizar la voz si tiene dificultades para escribir o para leer la pantalla. La cámara puede leerle un cartel o describirle una lámina. Al ser una ayuda que a veces se equivoca, se combina con los apoyos que ya utiliza y no los reemplaza.
 
 Para un alumno o una alumna se empieza por el dictado y la lectura en voz alta que ya tenga autorizados el centro. Conversar con la IA supone entregarle su voz, que es un dato personal ([Departament d'Educació i Formació Professional, 2026a, p. 32](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/GEST_Proteccio_dades.pdf)) y puede quedar guardada en el servicio. En [Diversidad y DUA](diversidad-y-dua.html) se explican otras formas de ofrecer un mismo contenido.
 
 ## Herramientas
+
+{{dentro|Qué ofrecen ChatGPT y Gemini, y en qué planes.}}
 
 | Asistente | Voz | Cámara y pantalla |
 |---|---|---|
@@ -94,6 +125,8 @@ Para un alumno o una alumna se empieza por el dictado y la lectura en voz alta q
 Los planes de la tabla corresponden a las cuentas personales. Con una cuenta del centro, quien administra el servicio decide si la aplicación de Gemini está activada ([Google, 2026c](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=es)).
 
 ## Antes de activar el micrófono o la cámara
+
+{{dentro|Cinco precauciones para no recoger más de lo necesario.}}
 
 - **Avisar a las personas presentes.** Google indica que se pida permiso a los demás antes de grabarlos o incluirlos en la conversación ([Google, 2026a](https://support.google.com/gemini/answer/15274899?hl=es)). En clase no se graban voces ni caras del alumnado.
 - **Enfocar solo el objeto.** Fuera del encuadre quedan listas, cuadernos con nombre, pantallas y orlas.

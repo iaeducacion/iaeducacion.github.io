@@ -1,6 +1,6 @@
 # 4. Páginas largas que no obligan a desplazarse sin fin
 
-Fecha: 2026-12-29 · Estado: aceptado, a falta de que Juan José de Haro vea la primera página
+Fecha: 2026-12-29 · Estado: aceptado. Juan José de Haro aprobó la primera página, sobre el método socrático, y se aplicó a las seis más largas
 
 ## Contexto
 
