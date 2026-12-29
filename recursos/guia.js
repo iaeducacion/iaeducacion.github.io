@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 (() => {
+  const guion = document.currentScript.src;
   // El buscador (ADR 2): el índice y el motor se piden la primera vez que se abre
   function buscador() {
     const $ = (s, d = document) => d.querySelector(s), $$ = (s, d = document) => [...d.querySelectorAll(s)];
@@ -60,21 +61,37 @@
   const solo = p => { if (!libre) document.querySelectorAll('.pliego[open]').forEach(x => { if (x !== p) x.open = false; }); };
   const hay = (id, d = id && document.getElementById(id)) => { d?.closest('.pestanas > section')?.dispatchEvent(new Event('beforematch')); const p = d?.closest('.pliego'); if (p && !p.open) { solo(p); p.open = true; } return d; };
   const boton = (t, clase, alPulsar) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.className = clase; b.onclick = alPulsar; return b; };
-  // Compartir la página: siempre su dirección pública, aunque se esté viendo una copia
+  // Compartir la página: un toque copia su dirección pública, aunque se esté viendo una copia. Donde se puede, el aviso ofrece además enviarla
   function compartir() {
-    const abre = document.querySelector('.abre-compartir'); if (!('popover' in HTMLElement.prototype)) { abre.remove(); return; }
-    const url = document.querySelector('link[rel=canonical]').href, v = document.createElement('div'); v.id = 'compartir'; v.popover = 'auto';
-    const op = (t, s, haz) => { const b = boton('', '', haz), n = document.createElement('b'), d = document.createElement('span'); n.textContent = t; d.textContent = s; b.append(n, d); v.append(b); return b; };
-    if (navigator.share) op('Enviar', 'Con la aplicación que se elija', () => { v.hidePopover(); navigator.share({ title: document.title, url }).catch(() => {}); });
-    const copia = op('Copiar el enlace', 'Para pegarlo en un mensaje o una publicación', async () => {
-      let bien = true; try { await navigator.clipboard.writeText(url); } catch (_) { const c = document.createElement('textarea'); c.value = url; v.append(c); c.select(); bien = document.execCommand('copy'); c.remove(); }
-      copia.firstChild.textContent = bien ? 'Enlace copiado' : 'No se ha podido copiar'; setTimeout(() => { v.hidePopover(); copia.firstChild.textContent = 'Copiar el enlace'; }, 1400);
-    });
-    copia.firstChild.setAttribute('role', 'status'); document.body.append(v);
-    abre.popoverTargetElement = v; v.addEventListener('toggle', e => abre.setAttribute('aria-expanded', e.newState === 'open'));
-    const pon = () => { const r = abre.getBoundingClientRect(); v.style.top = r.bottom + 8 + 'px'; v.style.left = Math.max(16, Math.min(r.right - v.offsetWidth, innerWidth - v.offsetWidth - 16)) + 'px'; };
-    v.addEventListener('toggle', e => e.newState === 'open' && pon()); addEventListener('resize', () => v.hidePopover());
+    const abre = document.querySelector('.abre-compartir'), url = document.querySelector('link[rel=canonical]').href;
+    const v = document.createElement('div'), t = document.createElement('b'); v.id = 'compartir'; if ('popover' in v) v.popover = 'manual'; else v.hidden = true;
+    t.setAttribute('role', 'status'); v.append(t); document.body.append(v); let reloj;
+    const cierra = () => { clearTimeout(reloj); if ('popover' in v) v.hidePopover(); else v.hidden = true; };
+    if (navigator.share) v.append(boton('Enviar con una aplicación', '', () => { cierra(); navigator.share({ title: document.title, url }).catch(() => {}); }));
+    abre.onclick = async () => {
+      let bien = true; try { await navigator.clipboard.writeText(url); } catch (_) { const c = document.createElement('textarea'); c.value = url; c.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(c); c.select(); bien = document.execCommand('copy'); c.remove(); abre.focus(); }
+      if ('popover' in v) v.showPopover(); else v.hidden = false;
+      t.textContent = bien ? 'Enlace copiado' : 'No se ha podido copiar el enlace';
+      const r = abre.getBoundingClientRect(); v.style.top = r.bottom + 8 + 'px'; v.style.left = Math.max(16, Math.min(r.right - v.offsetWidth, innerWidth - v.offsetWidth - 16)) + 'px';
+      clearTimeout(reloj); reloj = setTimeout(cierra, navigator.share ? 5000 : 2200);
+    };
+    t.onclick = cierra; addEventListener('resize', cierra); document.addEventListener('pointerdown', e => { if (!v.contains(e.target) && !abre.contains(e.target)) cierra(); });
   }
+  // Una imagen, en PNG para pegarla en un documento: con la letra de la guía y siempre en colores claros, que son los que se imprimen bien
+  const enPng = async d => {
+    const muestra = document.createElement('i'), pincel = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), copia = d.cloneNode(true), tono = {};
+    muestra.className = 'claro ' + [...document.querySelector('.libro').classList].find(c => c.startsWith('s-')); muestra.hidden = true; const punto = document.createElement('i'); muestra.append(punto); document.body.append(muestra);
+    let x = new XMLSerializer().serializeToString(copia).replace(/var\((--[\w-]+)\)/g, (_, n) => tono[n] ||= (() => { punto.style.color = `var(${n})`; pincel.fillStyle = getComputedStyle(punto).color; pincel.fillRect(0, 0, 1, 1); return `rgb(${[...pincel.getImageData(0, 0, 1, 1).data].slice(0, 3)})`; })());
+    muestra.remove();
+    const [, , w, h] = d.getAttribute('viewBox').split(' ').map(Number), k = w > h ? 2.5 : 3;
+    let letra = ''; try { const f = await fetch(new URL('fuentes/atkinson-hyperlegible-next-latin-wght-normal.woff2', guion)); const b = await f.blob(); const u = await new Promise((si, no) => { const l = new FileReader(); l.onload = () => si(l.result); l.onerror = no; l.readAsDataURL(b); }); letra = `<style>@font-face{font-family:Atkinson;src:url("${u}") format("woff2");font-weight:200 800}</style>`; } catch (_) {}
+    x = x.replace(/<svg ([^>]*)>/, `<svg $1 width="${w * k}" height="${h * k}">${letra}`);
+    const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(x); await im.decode();
+    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = w * k; c.height = h * k;
+    const pinta = () => { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); };
+    pinta(); if (/AppleWebKit(?!.*Chrom)/.test(navigator.userAgent)) { await new Promise(r => setTimeout(r, 120)); pinta(); }       // Safari carga la letra después de dar la imagen por lista
+    return new Promise((si, no) => c.toBlob(b => b ? si(b) : no(), 'image/png'));
+  };
   // Las imágenes se ven en grande al pulsarlas (ADR 6). Los iconos y el dibujo de cada apartado, no
   function ampliar() {
     const figuras = [...document.querySelectorAll('figure > .dibujo')]; if (!figuras.length) return;
@@ -92,7 +109,10 @@
       hoja.classList.toggle('agarra', hoja.scrollWidth > hoja.clientWidth + 1 || hoja.scrollHeight > hoja.clientHeight + 1);
     };
     const menos = b('Alejar', 'M5 12h14', () => pon(z - .25)), igual = b('Volver al tamaño inicial', '', () => pon(1)), mas = b('Acercar', 'M5 12h14M12 5v14', () => pon(z + .25)), cierra = b('Cerrar', 'M18 6 6 18M6 6l12 12', () => v.close());
-    igual.classList.add('igual'); cierra.classList.add('cierra'); barra.append(menos, igual, mas, cierra); hoja.append(papel); v.append(barra, hoja, pie); document.querySelector('.libro').append(v);
+    const cara = (t, d) => { copiar.innerHTML = trazo(d) + `<span role="status">${t}</span>`; }, reposo = () => cara('Copiar', 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2'); let vuelve;
+    const copiar = boton('', 'flecha copia', async () => {       // la promesa va dentro: Safari solo deja copiar en el mismo toque
+      clearTimeout(vuelve); cara('Copiando…', 'M5 12v.01M12 12v.01M19 12v.01'); try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': enPng(papel.firstChild) })]); cara('Copiada', 'M20 6 9 17l-5-5'); } catch (_) { cara('No copiada', 'M12 3v11M12 19v.01'); } vuelve = setTimeout(reposo, 2200); }); copiar.title = 'Copiar la imagen'; reposo();
+    igual.classList.add('igual'); cierra.classList.add('cierra'); barra.append(menos, igual, mas); if (navigator.clipboard?.write && window.ClipboardItem) barra.append(copiar); barra.append(cierra); hoja.append(papel); v.append(barra, hoja, pie); document.querySelector('.libro').append(v);
     let agarre = null, movido = false;       // con el ratón se arrastra, igual que con el dedo
     v.addEventListener('pointerdown', () => { movido = false; });
     hoja.onpointerdown = e => { if (e.pointerType === 'mouse' && !e.button) agarre = [e.clientX, e.clientY, hoja.scrollLeft, hoja.scrollTop]; };

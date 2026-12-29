@@ -149,7 +149,7 @@ def pagina(archivo, titulo, descripcion, cuerpo, clase=""):
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header><div class="ancho"><a class="sitio" href="{r}index.html"><img src="{r}recursos/logo.svg" alt="" width="34" height="34"><span>{TITULO}</span></a>
-<div class="utiles"><button type="button" class="abre-compartir" title="Compartir esta página" aria-label="Compartir esta página" aria-expanded="false">{icono("share-2")}</button><button type="button" class="abre-buscar" title="Buscar en la guía" aria-keyshortcuts="Control+K /">{icono("search")}<span>Buscar</span></button>
+<div class="utiles"><button type="button" class="abre-compartir" title="Copiar el enlace de esta página" aria-label="Copiar el enlace de esta página">{icono("link")}</button><button type="button" class="abre-buscar" title="Buscar en la guía" aria-keyshortcuts="Control+K /">{icono("search")}<span>Buscar</span></button>
 <button type="button" class="tema" title="Cambiar entre tema claro y oscuro" aria-label="Cambiar entre tema claro y oscuro">{icono("moon")}{icono("sun")}</button></div></div></header>
 {cuerpo}
 <footer><div class="ancho">
