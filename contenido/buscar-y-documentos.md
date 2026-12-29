@@ -8,7 +8,7 @@ Un docente copia en el chat las normas de préstamo de una biblioteca y hace tre
 
 Pedir la frase exacta permite comprobar la respuesta con rapidez, buscándola en el documento. Permitir que la IA diga «no aparece» reduce el riesgo de que invente.
 
-{{figura:documento|La respuesta se comprueba buscando la frase en el documento.}}
+{{figura:fraseexacta|La frase que da la IA se busca en el documento. Si está allí con las mismas palabras, se puede leer lo que la rodea.}}
 
 ## Trabajo con varios documentos
 
@@ -48,7 +48,13 @@ Para una dirección o un dato sencillo, un buscador corriente suele ser suficien
 | [Google Académico](https://scholar.google.es/) | Búsqueda general de artículos, libros y tesis |
 | [Elicit](https://elicit.com/) | Busca artículos y resume sus resultados con IA; tiene un plan gratuito |
 
-Las dos primeras no necesitan IA y permiten comprobar que un artículo existe. Elicit advierte de que no sabe valorar si un estudio es más fiable que otro ([Elicit, 2026](https://support.elicit.com/en/articles/549569)). Por tanto, un resumen no sustituye la lectura del artículo.
+Las dos primeras no necesitan IA. La IA puede inventar referencias que parecen reales, y encontrar el título en Google Académico no basta para saber que el artículo existe. Algunos títulos falsos ya aparecen allí como entradas, según una nota de la Universidad de California en Berkeley sobre un estudio de publicaciones científicas ([Counts, 2026](https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/)).
+
+Para comprobarlo se abre el documento o su ficha en la web de la revista. La autoría, el título y el año se comparan con los de la referencia que se ha recibido. El artículo se cita solo si coinciden; si no se encuentra ni el documento ni la ficha, no se cita. En un trabajo de investigación de 1.º de Bachillerato, cada estudiante puede hacerlo con todos los artículos que vaya a citar.
+
+{{figura:comprobarcita|Del título a la cita. Se busca el artículo, se abre el documento o su ficha en la revista y se comparan los datos.}}
+
+Elicit advierte de que no sabe valorar si un estudio es más fiable que otro ([Elicit, 2026](https://support.elicit.com/en/articles/549569)). Por tanto, un resumen no sustituye la lectura del artículo.
 
 ## Informes de investigación
 
@@ -61,6 +67,8 @@ Los asistentes leen textos impresos y manuscritos en una imagen. Pueden converti
 ## Referencias
 
 ::: referencias
+Counts, L. (2026, 23 de diciembre). *Fake citations are spreading through academic research, and peer review misses nearly half of them*. Haas School of Business, University of California, Berkeley. <https://newsroom.haas.berkeley.edu/fake-citations-are-spreading-through-academic-research-and-peer-review-misses-nearly-half-of-them/>
+
 Elicit. (2026). *Elicit's limitations*. <https://support.elicit.com/en/articles/549569>
 
 Google. (2026a). *Generar tarjetas didácticas o cuestionarios en Gemini Notebook*. <https://support.google.com/notebooklm/answer/16958963?hl=es>
