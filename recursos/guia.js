@@ -55,7 +55,10 @@
   }
 
   // Las páginas largas (ADR 4). Todo se ve sin JavaScript; aquí se añaden los pasos, las pestañas y las ventanas de las citas
-  const hay = (id, d = id && document.getElementById(id)) => { d?.closest('.pestanas > section')?.dispatchEvent(new Event('beforematch')); const p = d?.closest('.pliego'); if (p) p.open = true; return d; };
+  // Al abrir un apartado se pliega el que estaba abierto, salvo tras «Desplegar todo»
+  let libre = false;
+  const solo = p => { if (!libre) document.querySelectorAll('.pliego[open]').forEach(x => { if (x !== p) x.open = false; }); };
+  const hay = (id, d = id && document.getElementById(id)) => { d?.closest('.pestanas > section')?.dispatchEvent(new Event('beforematch')); const p = d?.closest('.pliego'); if (p && !p.open) { solo(p); p.open = true; } return d; };
   const boton = (t, clase, alPulsar) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.className = clase; b.onclick = alPulsar; return b; };
   // Compartir la página: siempre su dirección pública, aunque se esté viendo una copia
   function compartir() {
@@ -75,9 +78,16 @@
   function larga() {
     const $$ = (s, d = document) => [...d.querySelectorAll(s)], pliegos = $$('.pliego');
     if (pliegos.length) {
-      const todos = boton('', 'mando', () => { const abrir = pliegos.some(p => !p.open); pliegos.forEach(p => p.open = abrir); });
+      const todos = boton('', 'mando', () => { const abrir = pliegos.some(p => !p.open); libre = abrir; pliegos.forEach(p => p.open = abrir); });
       const pon = () => todos.textContent = pliegos.some(p => !p.open) ? 'Desplegar todo' : 'Plegar todo'; pon();
       pliegos.forEach(p => p.addEventListener('toggle', pon));
+      pliegos.forEach(p => p.firstElementChild.addEventListener('click', e => {      // el título pulsado se queda donde estaba
+        if (p.open || libre) return;
+        const s = e.currentTarget, y = s.getBoundingClientRect().top, fija = () => { const d = s.getBoundingClientRect().top - y; if (Math.abs(d) > 1) scrollBy({ top: d, behavior: 'instant' }); };
+        const raiz = document.documentElement; raiz.style.overflowAnchor = 'none';
+        const fin = performance.now() + 450, sigue = () => { fija(); if (performance.now() < fin) requestAnimationFrame(sigue); else raiz.style.overflowAnchor = ''; };      // mientras dura la animación de plegar
+        solo(p); sigue();
+      }));
       const d = document.createElement('p'); d.className = 'todos'; d.append(todos); pliegos[0].before(d);
     }
     $$('.charla[data-pasos]').forEach(c => {
