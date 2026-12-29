@@ -63,7 +63,7 @@ La conversación termina con el prompt y no muestra el gráfico. Falta decidir l
 
 {{dentro|40 minutos para 3.º de ESO con la pantalla del aula.}}
 
-La predicción se escribe antes de mover nada. En un estudio sobre demostraciones en clase, quienes solo miraban no entendían mejor los conceptos que quienes no las habían visto. Quienes predecían antes el resultado mostraron una comprensión significativamente mayor ([Crouch et al., 2004](https://works.swarthmore.edu/fac-physics/203)). El estudio no analizó gráficos creados con IA, pero la forma de trabajar se puede aplicar a ellos.
+La predicción se escribe antes de mover nada. En un estudio sobre demostraciones en clase, los estudiantes que solo miraban no entendían mejor los conceptos que los que no las habían visto. Los que predecían antes el resultado mostraron una comprensión significativamente mayor ([Crouch et al., 2004](https://works.swarthmore.edu/fac-physics/203)). El estudio no analizó gráficos creados con IA, pero la forma de trabajar se puede aplicar a ellos.
 
 Esta propuesta para 3.º de ESO dura unos 40 minutos y solo necesita la pantalla del aula:
 

@@ -101,7 +101,7 @@ Con las notas en papel no hace falta guardar la conversación. En Cataluña es i
 
 Donde el centro permita guardar el historial, se puede proyectar además la transcripción, sin mostrar las otras conversaciones. Puede tener errores: OpenAI avisa de que las de ChatGPT «no son registros literales y pueden no coincidir exactamente con lo que se ha dicho» ([OpenAI, 2026](https://help.openai.com/es-es/articles/20001274-chatgpt-voice)).
 
-El último paso es el más importante, porque en él habla toda la clase. Una revisión de 16 estudios encontró un efecto positivo moderado de los sistemas de diálogo en la expresión oral en otra lengua ([Hou y Min, 2026](https://doi.org/10.1017/S0958344025100268)). En ellos conversa quien está aprendiendo, por lo que la demostración del docente no sustituye a la práctica.
+El último paso es el más importante, porque en él habla toda la clase. Una revisión de 16 estudios encontró un efecto positivo moderado de los sistemas de diálogo en la expresión oral en otra lengua ([Hou y Min, 2026](https://doi.org/10.1017/S0958344025100268)). En ellos conversa la persona que está aprendiendo, por lo que la demostración del docente no sustituye a la práctica.
 
 ## Apoyo a la accesibilidad
 
@@ -122,7 +122,7 @@ Para un alumno o una alumna se empieza por el dictado y la lectura en voz alta q
 
 *Datos comprobados el {{comprobado}}.*
 
-Los planes de la tabla corresponden a las cuentas personales. Con una cuenta del centro, quien administra el servicio decide si la aplicación de Gemini está activada ([Google, 2026c](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=es)).
+Los planes de la tabla corresponden a las cuentas personales. Con una cuenta del centro, la persona que administra el servicio decide si la aplicación de Gemini está activada ([Google, 2026c](https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/turn-the-gemini-app-on-or-off?hl=es)).
 
 ## Antes de activar el micrófono o la cámara
 

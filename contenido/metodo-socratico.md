@@ -1,7 +1,7 @@
-Con el método socrático, la inteligencia artificial (IA) no explica: pregunta. Quien estudia dice lo que piensa, da razones y descubre por sí mismo qué no encaja. Toma su nombre de Sócrates, el filósofo griego que enseñaba conversando.
+Con el método socrático, la inteligencia artificial (IA) no explica: pregunta. El alumnado dice lo que piensa, da razones y descubre por sí mismo qué no encaja. Toma su nombre de Sócrates, el filósofo griego que enseñaba conversando.
 
 ::: resumen
-- La IA pregunta y quien estudia razona, en lugar de recibir la explicación.
+- La IA pregunta y el alumnado razona, en lugar de recibir la explicación.
 - Hay que pedírselo expresamente: una sola pregunta cada vez y sin dar la respuesta.
 - Sirve para comprender ideas y argumentar. Para memorizar fechas o vocabulario es mejor el repaso corriente.
 - En un estudio con 400 adultos ayudó más que explicar los errores, aunque solo en problemas como los practicados.
@@ -86,7 +86,7 @@ Cada mensaje parte de una idea incompleta o equivocada que es habitual en clase.
 
 > Estoy en 1.º de Bachillerato. Sostengo que mentir está mal siempre. Ponme casos difíciles, de uno en uno, y pregúntame si mantengo lo que digo y por qué. No me digas qué piensan los filósofos hasta que yo termine.
 
-**Una buena pregunta:** ¿dirías la verdad a quien busca a una persona para hacerle daño?
+**Una buena pregunta:** ¿dirías la verdad a alguien que busca a una persona para hacerle daño?
 
 **A dónde lleva:** se puede mantener la postura, matizarla o cambiarla. Lo que importa es que las razones no se contradigan.
 :::
@@ -98,7 +98,7 @@ Cada mensaje parte de una idea incompleta o equivocada que es habitual en clase.
 El apoyo más claro viene de un experimento de la Universidad Carnegie Mellon con 400 adultos que aprendían a plantear ecuaciones ([Asher et al., 2026](https://arxiv.org/abs/2611.20061v1)). Tras cada error, unos recibían la solución o una explicación y otros conversaban con un tutor de IA que les hacía preguntas:
 
 - **Corrigieron por sí mismos** el 64 % de sus errores, con las preguntas del tutor.
-- **Obtuvieron 9 puntos más sobre 100** que quienes recibieron explicaciones, en problemas como los practicados.
+- **Obtuvieron 9 puntos más sobre 100** que los que recibieron explicaciones, en problemas como los practicados.
 - **Tardaron casi el doble**, pero la sesión les pareció más interesante y menos frustrante.
 
 La ventaja no apareció en problemas de otro tipo, y fue una sola sesión con personas adultas. En otro experimento, con 122 estudiantes de 14 a 18 años, la IA socrática logró más participación, pero no una mejora significativa del aprendizaje ([Blasco y Charisi, 2024](https://scale.stanford.edu/ai/repository/impact-large-language-models-students-randomised-study-socratic-vs-non-socratic-ai)).

@@ -58,7 +58,7 @@ En casa no hay supervisión ni las mismas condiciones para todo el alumnado. Es 
 
 {{dentro|50 minutos para 2.º de ESO, con el caso, los servicios de ayuda y un mensaje para las familias.}}
 
-Un chatbot es un programa con el que se conversa, como los asistentes de IA. Hay quien lo utiliza para contarle sus problemas. En una encuesta a menores de 9 a 16 años en España, el 9,2 % había hablado con la IA de sus preocupaciones durante el último mes ([Garmendia et al., 2026, p. 32](https://www.ehu.eus/documents/d/eukidsonline/ia_eu_kids_spain_2026-pdf)). Muchas veces nadie lo sabe. En Estados Unidos, el 63 % de los jóvenes que habían pedido consejo a un chatbot al sentirse mal no se lo había dicho a nadie ([RAND, 2026](https://www.rand.org/news/press/2026/06/nearly-1-in-5-us-adolescents-and-young-adults-use-ai.html)).
+Un chatbot es un programa con el que se conversa, como los asistentes de IA. Algunas personas lo utilizan para contarle sus problemas. En una encuesta a menores de 9 a 16 años en España, el 9,2 % había hablado con la IA de sus preocupaciones durante el último mes ([Garmendia et al., 2026, p. 32](https://www.ehu.eus/documents/d/eukidsonline/ia_eu_kids_spain_2026-pdf)). Muchas veces nadie lo sabe. En Estados Unidos, el 63 % de los jóvenes que habían pedido consejo a un chatbot al sentirse mal no se lo había dicho a nadie ([RAND, 2026](https://www.rand.org/news/press/2026/06/nearly-1-in-5-us-adolescents-and-young-adults-use-ai.html)).
 
 {{figura:confidente|El chatbot devuelve a cada mensaje una respuesta amable. Una amistad escucha, pregunta y puede acompañar a pedir ayuda.}}
 
@@ -77,7 +77,7 @@ La última fila se explica en [Privacidad, edades y normativa](privacidad-y-norm
 
 ### Preparación con orientación
 
-Es un tema delicado y conviene preparar la sesión con orientación, por si alguien del grupo lo está pasando mal. La actividad ayuda a pensar y a saber a quién acudir, pero no es una intervención psicológica. A nadie se le pregunta si habla con una IA ni se le pide que cuente su experiencia. Es mejor evitar el tono de alarma o de burla, porque quien ya lo hace puede sentirse señalado.
+Es un tema delicado y conviene preparar la sesión con orientación, por si alguien del grupo lo está pasando mal. La actividad ayuda a pensar y a saber a quién acudir, pero no es una intervención psicológica. A nadie se le pregunta si habla con una IA ni se le pide que cuente su experiencia. Es mejor evitar el tono de alarma o de burla, porque la persona que ya lo hace puede sentirse señalada.
 
 ### Desarrollo de la sesión
 

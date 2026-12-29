@@ -258,7 +258,7 @@ for a in INDICE:
 texto = "window.INDICE=" + json.dumps(SITIOS, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.IGUALES=" + json.dumps(BUSQUEDA["iguales"], ensure_ascii=False) + ";\n"
 (RAIZ / "recursos/indice.js").write_text(texto, encoding="utf-8")
 for f in [RAIZ / "index.html", *(RAIZ / x["p"] for x in SITIOS if not x["a"])]:
-    f.write_text(f.read_text(encoding="utf-8").replace('"recursos/indice.js?v="', f'"recursos/indice.js?v={huella("recursos/indice.js")}"'), encoding="utf-8")
+    f.write_text(re.sub(r"(?<=\d) %", "\u00a0%", f.read_text(encoding="utf-8")).replace('"recursos/indice.js?v="', f'"recursos/indice.js?v={huella("recursos/indice.js")}"'), encoding="utf-8")
 if perdidas := set(BUSQUEDA["preguntas"]) - {f'{x["p"][:-5]}#{x["a"]}' for x in SITIOS}: print("datos/busqueda.json habla de apartados que ya no existen:", ", ".join(sorted(perdidas)))
 # Una página retirada sigue llevando a la que la sustituye, para que no se rompan los enlaces de otras webs
 RETIRADAS = json.loads(leer("datos/retiradas.json")) if (RAIZ / "datos/retiradas.json").exists() else {}
