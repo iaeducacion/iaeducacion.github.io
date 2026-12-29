@@ -19,6 +19,8 @@ Quitar el nombre puede no ser suficiente. En un grupo pequeño, la suma de vario
 
 La Agencia Española de Protección de Datos (AEPD) indica que el alumnado solo debería utilizar en el centro herramientas seleccionadas y autorizadas por el responsable ([AEPD, 2026, p. 86](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)). En los centros públicos, el responsable es la Administración educativa; en los concertados y privados, la entidad titular. Antes de empezar conviene preguntar a la dirección qué servicios se pueden utilizar y con qué cuentas.
 
+Para orientarse antes de preguntar, el Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF) ha analizado 1.144 herramientas digitales desde la protección de datos y las clasifica con los colores de un semáforo ([INTEF, 2026, p. 4](https://intef.es/wp-content/uploads/2026/07/Orientaciones_sobre_el_uso_de_herramientas_digital.pdf#page=4)). Entre ellas están ChatGPT, Claude, Copilot, Gemini y Le Chat, de Mistral AI. La [Guía de privacidad educativa](https://guia-privacidad-edu.github.io/) permite buscar cada herramienta y ver sus condiciones de uso con el alumnado y con el profesorado. Que una herramienta aparezca en la lista no sustituye la autorización del centro.
+
 Las cuentas del centro suelen ofrecer más garantías que las personales. Google, por ejemplo, indica que las conversaciones de Gemini con cuentas educativas no se utilizan para mejorar sus modelos ni las leen revisores ([Google, 2026a](https://support.google.com/gemini/answer/14620100?hl=es&co=DASHER._Family%3DEducation)). Con una cuenta personal, algunas conversaciones sí las examinan personas, y Google pide que no se incluya información confidencial ([Google, 2026b](https://support.google.com/gemini/answer/13594961?hl=es)).
 
 ## Edad mínima
@@ -80,6 +82,8 @@ Generalitat de Catalunya. (s. f.). *L'ús de la intel·ligència artificial*. <h
 Google. (2026a). *Usar las aplicaciones de Gemini con una cuenta de trabajo o de centro educativo*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/14620100?hl=es&co=DASHER._Family%3DEducation>
 
 Google. (2026b). *Centro de Privacidad de las Aplicaciones de Gemini*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/13594961?hl=es>
+
+Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado. (2026). *Orientaciones sobre el uso de herramientas digitales en el ámbito educativo desde la perspectiva de la protección de datos* (versión 3.0). <https://intef.es/wp-content/uploads/2026/07/Orientaciones_sobre_el_uso_de_herramientas_digital.pdf>
 
 Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. *Boletín Oficial del Estado*, 294. <https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673>
 

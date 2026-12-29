@@ -1,6 +1,16 @@
 {
  "novedades": [
   {
+   "version": "1.7",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "pagina": "privacidad-y-normativa",
+     "texto": "Las 1.144 herramientas digitales que el INTEF ha analizado desde la protección de datos y un buscador para consultar las condiciones de cada una."
+    }
+   ]
+  },
+  {
    "version": "1.6",
    "fecha": "2026-12-28",
    "cambios": [
