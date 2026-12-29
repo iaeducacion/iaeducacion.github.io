@@ -594,6 +594,78 @@
    "dato": "Cómo se abren las tarjetas y los cuestionarios de Gemini Notebook",
    "url": "https://support.google.com/gemininotebook/answer/16958963?hl=es",
    "cita": "En el panel \"Studio\", selecciona \"Tarjetas didácticas\" o \"Cuestionarios\" para empezar."
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "Ámbitos del marco europeo de alfabetización en IA",
+   "url": "https://ailiteracyframework.org/es/",
+   "cita": "Las competencias se organizan en cuatro ámbitos"
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "Número de competencias del marco de alfabetización en IA",
+   "url": "https://education.ec.europa.eu/es/whats-new/news/new-ai-literacy-framework-helps-schools-prepare-learners-for-the-age-of-artificial-intelligence",
+   "cita": "19 competences organised around knowledge, skills and attitudes"
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "Versión interactiva del marco, solo en inglés",
+   "url": "https://ailiteracyframework.org/es/",
+   "cita": "Esta función solo está disponible en inglés por el momento."
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "Descarga del marco completo en español",
+   "url": "https://ailiteracyframework.org/es/",
+   "cita": "Descarga el PDF completo para descubrir las competencias clave"
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "Botón para incorporar las frases en LearningML",
+   "url": "https://learningml.org/lml-doc/03-editor-modelos/",
+   "cita": "Añadir ejemplos de texto"
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "Botón para entrenar textos en LearningML",
+   "url": "https://learningml.org/lml-doc/03-editor-modelos/",
+   "cita": "Aprender a reconocer textos"
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "LearningML guarda los ejemplos en el ordenador",
+   "url": "https://learningml.org/lml-doc/03-editor-modelos/",
+   "cita": "Guardar conjunto de datos en tu ordenador"
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "LearningML recupera los ejemplos guardados",
+   "url": "https://learningml.org/lml-doc/03-editor-modelos/",
+   "cita": "Subir conjunto de datos desde tu ordenador"
+  },
+  {
+   "paginas": [
+    "aprender-sobre-ia"
+   ],
+   "dato": "Cuentas de usuario en LearningML",
+   "url": "https://learningml.org/nota-legal/",
+   "cita": "posibilitar la creación de cuentas de usuario para usar todas las funcionalidades de la aplicación"
   }
  ]
 }

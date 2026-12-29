@@ -1,6 +1,24 @@
 {
  "novedades": [
   {
+   "version": "1.14",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "pagina": "aprender-sobre-ia",
+     "texto": "Página nueva para decidir qué enseñar sobre la IA y trabajarlo sin cuentas, con actividades breves para Primaria y Secundaria, dos sesiones completas y una herramienta para probar reglas en la pantalla del aula."
+    },
+    {
+     "pagina": "software-libre",
+     "texto": "La actividad para entrenar un modelo con LearningML pasa a la página nueva sobre qué debe aprender el alumnado, ahora con los pasos para hacerla."
+    },
+    {
+     "pagina": "buscar-y-documentos",
+     "texto": "Se explica cómo comprobar que un artículo existe antes de citarlo, porque algunos títulos falsos ya aparecen en Google Académico. Se añaden un dibujo y una infografía."
+    }
+   ]
+  },
+  {
    "version": "1.13",
    "fecha": "2026-12-29",
    "cambios": [

@@ -40,17 +40,7 @@ El uso local reduce los riesgos para la privacidad, pero no exime de cumplir la 
 
 ## Entrenamiento de un modelo en clase
 
-[LearningML](https://web.learningml.org/) está pensado para enseñar cómo aprende una máquina. El alumnado reúne ejemplos de textos o imágenes, entrena un modelo, comprueba sus aciertos y lo utiliza en un programa de Scratch.
-
-Una actividad de dos sesiones puede desarrollarse así:
-
-1. Los equipos recogen frases amables y desagradables, escritas por ellos mismos.
-2. Entrenan un modelo para distinguirlas.
-3. Otro equipo intenta engañarlo con ironías o palabras nuevas.
-4. Se añaden ejemplos y se comprueba si mejora.
-5. Se debate qué ocurriría si ese modelo decidiera a quién se expulsa de un chat.
-
-Con esta actividad se entiende que los errores dependen en gran parte de los ejemplos elegidos.
+[LearningML](https://learningml.org/) está pensado para enseñar cómo aprende una máquina: se reúnen ejemplos, se entrena un modelo y se utiliza en Scratch. La actividad, de dos sesiones, se explica en [Qué debe aprender el alumnado sobre la IA](aprender-sobre-ia.html), junto a otra con tarjetas que no necesita ordenador.
 
 ## Referencias
 

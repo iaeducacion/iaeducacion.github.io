@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Es un ave?</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    padding: 1rem;
+    background: #ffffff;
+    color: #111111;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: clamp(1.25rem, 0.9rem + 0.7vw, 1.75rem);
+    line-height: 1.35;
+  }
+  main { max-width: 80rem; margin: 0 auto; }
+  h1 { margin: 0 0 0.6em; font-size: 1.7em; }
+  h2 { margin: 0; font-size: 1.3em; }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  legend { padding: 0; margin-bottom: 0.4em; font-weight: 700; }
+
+  .casilla {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0.5em 0.9em;
+    border: 3px solid #333333;
+    border-radius: 0.5em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .casilla input {
+    width: 1.3em;
+    height: 1.3em;
+    margin: 0;
+    flex: none;
+    accent-color: #0b3d91;
+    cursor: pointer;
+  }
+  .casilla:has(input:checked) { background: #e3ecfb; border-color: #0b3d91; }
+
+  #regla {
+    margin: 0.7em 0;
+    padding: 0.6em 0.8em;
+    background: #fff4c2;
+    border-left: 0.4em solid #111111;
+    font-size: 1.35em;
+    font-weight: 700;
+  }
+
+  .botones { display: flex; flex-wrap: wrap; gap: 0.6em; }
+  button {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.55em 1em;
+    max-width: 100%;
+    border: 3px solid #0b3d91;
+    border-radius: 0.5em;
+    background: #0b3d91;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  button.secundario { background: #ffffff; color: #0b3d91; }
+  button:disabled {
+    background: #e6e6e6;
+    color: #333333;
+    border: 3px dashed #555555;
+    cursor: not-allowed;
+  }
+
+  input:focus-visible,
+  button:focus-visible,
+  h2:focus-visible {
+    outline: 4px solid #b34700;
+    outline-offset: 3px;
+  }
+
+  section { margin-top: 1.2em; }
+  .cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3em 1em;
+    padding-bottom: 0.3em;
+    border-bottom: 3px solid #111111;
+  }
+  .recuento { margin: 0; font-size: 1.3em; font-weight: 800; }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11em), 1fr));
+    gap: 0.6em;
+    margin: 0.7em 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+    padding: 0.6em;
+    border-radius: 0.5em;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  li.acierta { background: #e4f4e4; border: 4px solid #145214; }
+  li.falla   { background: #fde8e8; border: 4px dashed #8b0000; }
+  .nombre { font-size: 1.2em; font-weight: 800; }
+  .veredicto { font-size: 1.15em; font-weight: 800; }
+  .acierta .veredicto { color: #145214; }
+  .falla .veredicto { color: #8b0000; }
+
+  .solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Es un ave?</h1>
+
+  <fieldset>
+    <legend>Rasgos de la regla</legend>
+    <label class="casilla">
+      <input type="checkbox" id="c-vuela" data-rasgo="vuela" data-frase="vuela" autocomplete="off">
+      Vuela
+    </label>
+    <label class="casilla">
+      <input type="checkbox" data-rasgo="huevos" data-frase="pone huevos" autocomplete="off">
+      Pone huevos
+    </label>
+    <label class="casilla">
+      <input type="checkbox" data-rasgo="pico" data-frase="tiene pico" autocomplete="off">
+      Tiene pico
+    </label>
+    <label class="casilla" id="caja-plumas" hidden>
+      <input type="checkbox" id="c-plumas" data-rasgo="plumas" data-frase="tiene plumas" autocomplete="off">
+      Tiene plumas
+    </label>
+  </fieldset>
+
+  <p id="regla"></p>
+
+  <div class="botones">
+    <button type="button" id="b-probar">Probar con animales nuevos</button>
+    <button type="button" id="b-anadir" hidden>Añadir otro rasgo</button>
+    <button type="button" id="b-reiniciar" class="secundario">Volver a empezar</button>
+  </div>
+
+  <div id="resultados">
+    <section aria-labelledby="t-conocidos">
+      <div class="cabecera">
+        <h2 id="t-conocidos">Ejemplos conocidos</h2>
+        <p class="recuento" id="r-conocidos"></p>
+      </div>
+      <ul id="l-conocidos"></ul>
+    </section>
+
+    <section id="s-nuevos" aria-labelledby="t-nuevos" hidden>
+      <div class="cabecera">
+        <h2 id="t-nuevos" tabindex="-1">Animales nuevos</h2>
+        <p class="recuento" id="r-nuevos"></p>
+      </div>
+      <ul id="l-nuevos"></ul>
+    </section>
+  </div>
+
+  <p class="solo-lectores" role="status" id="aviso"></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  function animal(nombre, vuela, huevos, pico, plumas, ave) {
+    return { nombre, vuela, huevos, pico, plumas, ave };
+  }
+  const SI = true, NO = false;
+
+  const conocidos = [
+    animal("Golondrina", SI, SI, SI, SI, SI),
+    animal("Águila",     SI, SI, SI, SI, SI),
+    animal("Gaviota",    SI, SI, SI, SI, SI),
+    animal("Paloma",     SI, SI, SI, SI, SI),
+    animal("Perro",      NO, NO, NO, NO, NO),
+    animal("Vaca",       NO, NO, NO, NO, NO),
+    animal("Trucha",     NO, SI, NO, NO, NO),
+    animal("Rana",       NO, SI, NO, NO, NO)
+  ];
+
+  const nuevos = [
+    animal("Pato",         SI, SI, SI, SI, SI),
+    animal("Pingüino",     NO, SI, SI, SI, SI),
+    animal("Avestruz",     NO, SI, SI, SI, SI),
+    animal("Murciélago",   SI, NO, NO, NO, NO),
+    animal("Mariposa",     SI, SI, NO, NO, NO),
+    animal("Ornitorrinco", NO, SI, SI, NO, NO)
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const casillas = Array.from(document.querySelectorAll("input[type=checkbox]"));
+
+  let verNuevos = false;
+  let verPlumas = false;
+
+  function unir(frases) {
+    if (frases.length === 1) return frases[0];
+    return frases.slice(0, -1).join(", ") + " y " + frases[frases.length - 1];
+  }
+
+  // Pinta las tarjetas de un grupo y devuelve el texto del recuento
+  function pintar(grupo, rasgos, lista, recuento) {
+    let aciertos = 0;
+    lista.textContent = "";
+
+    grupo.forEach((a) => {
+      const diceAve = rasgos.every((r) => a[r]);
+      const acierta = diceAve === a.ave;
+      if (acierta) aciertos++;
+
+      const tarjeta = document.createElement("li");
+      tarjeta.className = acierta ? "acierta" : "falla";
+      tarjeta.innerHTML =
+        '<span class="nombre">' + a.nombre + '</span>' +
+        '<span>La regla dice: <strong>' + (diceAve ? "ave" : "no es ave") + '</strong></span>' +
+        '<span class="veredicto"><span aria-hidden="true">' + (acierta ? "✔" : "✘") + '</span> ' +
+        (acierta ? "Acierta" : "Falla") + '</span>';
+      lista.appendChild(tarjeta);
+    });
+
+    const texto = "Aciertos: " + aciertos + " de " + grupo.length;
+    recuento.textContent = texto;
+    return texto;
+  }
+
+  function actualizar() {
+    const marcadas = casillas.filter((c) => c.checked);
+    const rasgos = marcadas.map((c) => c.dataset.rasgo);
+    const hayRegla = rasgos.length > 0;
+
+    const regla = hayRegla
+      ? "Es un ave si " + unir(marcadas.map((c) => c.dataset.frase))
+      : "Elige al menos un rasgo";
+    $("regla").textContent = regla;
+
+    $("caja-plumas").hidden = !verPlumas;
+    $("b-probar").hidden = verNuevos;
+    $("b-probar").disabled = !hayRegla;
+    $("b-anadir").hidden = !verNuevos || verPlumas;
+    $("s-nuevos").hidden = !verNuevos;
+    $("resultados").hidden = !hayRegla;
+
+    let resumen = regla + ".";
+    if (hayRegla) {
+      resumen += " Ejemplos conocidos. " +
+        pintar(conocidos, rasgos, $("l-conocidos"), $("r-conocidos")) + ".";
+      if (verNuevos) {
+        resumen += " Animales nuevos. " +
+          pintar(nuevos, rasgos, $("l-nuevos"), $("r-nuevos")) + ".";
+      }
+    }
+    $("aviso").textContent = resumen;
+  }
+
+  function reiniciar() {
+    verNuevos = false;
+    verPlumas = false;
+    casillas.forEach((c) => { c.checked = c.id === "c-vuela"; });
+    actualizar();
+  }
+
+  casillas.forEach((c) => c.addEventListener("change", actualizar));
+
+  $("b-probar").addEventListener("click", () => {
+    verNuevos = true;
+    actualizar();
+    $("t-nuevos").focus();
+  });
+
+  $("b-anadir").addEventListener("click", () => {
+    verPlumas = true;
+    actualizar();
+    $("c-plumas").focus();
+  });
+
+  $("b-reiniciar").addEventListener("click", () => {
+    reiniciar();
+    window.scrollTo(0, 0);
+    $("c-vuela").focus({ preventScroll: true });
+  });
+
+  reiniciar();
+})();
+</script>
+</body>
+</html>

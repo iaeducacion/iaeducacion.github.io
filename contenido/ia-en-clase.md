@@ -49,6 +49,8 @@ Esta propuesta ocupa unos 50 minutos y solo necesita la pantalla del aula:
 4. **Mejora (10 minutos).** El grupo propone un segundo mensaje y se observa qué cambia.
 5. **Cierre (5 minutos).** Cada persona escribe en qué puede ayudarle la IA y en qué no.
 
+Para continuar, en [Qué debe aprender el alumnado sobre la IA](aprender-sobre-ia.html) hay actividades sin cuentas para Primaria y Secundaria.
+
 ## Referencias
 
 ::: referencias
