@@ -1,6 +1,16 @@
 {
  "novedades": [
   {
+   "version": "1.10",
+   "fecha": "2026-12-29",
+   "cambios": [
+    {
+     "pagina": "metodo-socratico",
+     "texto": "página nueva sobre el método socrático con la IA, con una conversación completa que se sigue paso a paso, ejemplos de cinco materias, lo que dicen los estudios y una sesión de clase."
+    }
+   ]
+  },
+  {
    "version": "1.9",
    "fecha": "2026-12-29",
    "cambios": [

@@ -1,0 +1,90 @@
+{
+ "voz": "Estudiante",
+ "origen": "Conversación mantenida el 29 de diciembre de 2026 para esta guía. Las respuestas son de Claude Sonnet 5.6 y los mensajes del estudiante los escribió Claude Opus 5.6.",
+ "mensajes": [
+  {
+   "de": "docente",
+   "texto": "Estoy en 2.º de ESO y quiero entender por qué hay estaciones. Usa el método socrático: yo digo lo que pienso y tú me haces una sola pregunta cada vez, corta. Pídeme razones y, si me contradigo, pregúntame por ello. No me des la explicación ni me digas la respuesta.\n\nEmpiezo: creo que en verano hace más calor porque la Tierra está más cerca del Sol.",
+   "nota": [
+    "Dice lo que piensa.",
+    "Pone las condiciones y empieza por su propia idea, aunque no esté seguro. Sin ella, la IA no tendría sobre qué preguntar."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Vale, partimos de tu idea: en verano hace más calor porque la Tierra está más cerca del Sol.\n\nCuando en España es verano, ¿qué estación crees que es en Argentina?"
+  },
+  {
+   "de": "docente",
+   "texto": "Allí es invierno. Lo sé porque en Navidad van en manga corta y aquí con abrigo.",
+   "nota": [
+    "Busca una prueba.",
+    "No se queda en «es invierno»: cuenta cómo lo sabe. Ese dato es el que hará tambalear su idea."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Buena prueba: si en nuestro invierno allí es verano, tiene sentido que en nuestro verano allí sea invierno.\n\nEspaña y Argentina están en el mismo planeta: **¿cómo encaja eso con tu idea de la distancia al Sol?**"
+  },
+  {
+   "de": "docente",
+   "texto": "No encaja. Si fuera por la distancia, sería verano en toda la Tierra a la vez. Entonces no sé por qué es. ¿Será que España se acerca más al Sol porque la Tierra está inclinada?",
+   "nota": [
+    "Ve que no encaja.",
+    "Nadie le ha dicho que esté mal. Abandona la primera idea y propone otra, que todavía contiene un error."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Has visto muy bien el problema, y la inclinación es algo interesante que investigar.\n\nComparada con los 150 millones de kilómetros que nos separan del Sol, y sabiendo que la Tierra mide unos 13 000 km de ancho, **¿crees que acercarse un poco por inclinarse puede cambiar mucho la temperatura? ¿Por qué?**"
+  },
+  {
+   "de": "docente",
+   "texto": "No, porque 13 000 km al lado de 150 millones no es casi nada. Pero la inclinación tiene que hacer algo. En verano el Sol está más alto a mediodía y los días son más largos.",
+   "nota": [
+    "Descarta y observa.",
+    "Compara las dos cifras y aporta dos observaciones suyas: la altura del Sol y la duración del día."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Muy buen razonamiento, y has aportado dos observaciones clave. Vamos primero con la altura del Sol.\n\nSi en una habitación a oscuras apuntas una linterna al suelo, primero en vertical y luego muy inclinada, **¿qué cambia en la mancha de luz y qué crees que significa eso para el calor?**"
+  },
+  {
+   "de": "docente",
+   "texto": "Lo he probado con la linterna del móvil. Recta hace un círculo pequeño y muy brillante. Inclinada, la mancha es más grande y se ve más floja. Es la misma luz repartida en más suelo, así que cada trozo se calienta menos.",
+   "nota": [
+    "Hace la prueba.",
+    "Un experimento de un minuto sustituye a la explicación. La conclusión sale de lo que ha visto."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "¡Gran experimento! Has pasado de observar la mancha a explicar por qué calienta menos.\n\nAhora aplícalo al planeta: **con lo que sabes de la altura del Sol a mediodía, ¿a qué posición de la linterna se parece más tu verano y a cuál tu invierno, y por qué?**"
+  },
+  {
+   "de": "docente",
+   "texto": "Ya lo tengo. Escribo mi conclusión: hay estaciones porque la Tierra gira alrededor del Sol con el eje inclinado. En verano nuestro hemisferio está inclinado hacia el Sol: los rayos llegan más rectos y calientan más, y hay más horas de luz. En invierno pasa lo contrario, y por eso en Argentina va al revés. ¿Hay algo que no se sostenga? No me lo corrijas, pregúntame.",
+   "nota": [
+    "Escribe la conclusión.",
+    "La pregunta anterior ya estaba contestada y da el paso siguiente. Pide que le busquen fallos, sin correcciones."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Tu conclusión se sostiene bien, y la has construido con tus propias pruebas. Queda un punto por justificar para que quede redonda.\n\nDices que en verano nuestro hemisferio está inclinado hacia el Sol y en invierno no: **¿cómo puede pasar eso? ¿Es que el eje cambia de dirección durante el año, o hay otra razón?**"
+  },
+  {
+   "de": "docente",
+   "texto": "El eje no cambia, apunta siempre hacia el mismo sitio. Lo que cambia es dónde está la Tierra: en junio nuestro lado queda hacia el Sol y en diciembre, al otro lado de la órbita, queda hacia fuera. Lo voy a comprobar con el dibujo del libro.",
+   "nota": [
+    "Cierra el hueco.",
+    "Quedaba por explicar por qué cambia la inclinación hacia el Sol. Lo comprobará en el libro, sin fiarse solo del chat."
+   ]
+  },
+  {
+   "de": "ia",
+   "texto": "Eso explica justo lo que faltaba, y comprobarlo con el dibujo es muy buena idea.\n\nCuando lo mires, busca los dibujos de junio y diciembre: **¿qué le pasa en cada uno al hemisferio de Argentina, y coincide con lo que sabes de sus Navidades?**"
+  }
+ ]
+}
