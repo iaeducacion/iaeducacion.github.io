@@ -75,6 +75,39 @@
     const pon = () => { const r = abre.getBoundingClientRect(); v.style.top = r.bottom + 8 + 'px'; v.style.left = Math.max(16, Math.min(r.right - v.offsetWidth, innerWidth - v.offsetWidth - 16)) + 'px'; };
     v.addEventListener('toggle', e => e.newState === 'open' && pon()); addEventListener('resize', () => v.hidePopover());
   }
+  // Las imágenes se ven en grande al pulsarlas (ADR 6). Los iconos y el dibujo de cada apartado, no
+  function ampliar() {
+    const figuras = [...document.querySelectorAll('figure > .dibujo')]; if (!figuras.length) return;
+    const trazo = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    const v = document.createElement('dialog'), hoja = document.createElement('div'), papel = document.createElement('div'), pie = document.createElement('p'), barra = document.createElement('div');
+    v.id = 'ampliada'; v.setAttribute('aria-label', 'Imagen en grande'); hoja.className = 'hoja'; hoja.tabIndex = 0; papel.className = 'papel'; barra.className = 'zoom';
+    const b = (rotulo, d, haz) => { const x = boton('', 'flecha', haz); x.title = rotulo; x.setAttribute('aria-label', rotulo); if (d) x.innerHTML = trazo(d); return x; };
+    let base = 0, z = 1, ancho = 0, origen;
+    // Se abre a lo ancho: una infografía vertical que cupiera entera se vería más pequeña que en la página
+    const mide = () => { const [, , w, h] = papel.firstChild.getAttribute('viewBox').split(' ').map(Number), W = hoja.clientWidth, H = hoja.clientHeight - 16; base = Math.min(W, Math.max(H * w / h, ancho * 1.5)); if (w > h) base = Math.max(base, Math.min(H * w / h, ancho * 1.6)); };      // en el móvil, la apaisada se recorre de lado
+    const pon = n => {
+      const cx = (hoja.scrollLeft + hoja.clientWidth / 2) / hoja.scrollWidth, cy = (hoja.scrollTop + hoja.clientHeight / 2) / hoja.scrollHeight;
+      z = Math.max(.5, Math.min(4, n)); papel.style.width = base * z + 'px'; igual.textContent = Math.round(z * 100) + '\u00a0%'; menos.disabled = z <= .5; mas.disabled = z >= 4;
+      hoja.scrollLeft = cx * hoja.scrollWidth - hoja.clientWidth / 2; hoja.scrollTop = cy * hoja.scrollHeight - hoja.clientHeight / 2;
+      hoja.classList.toggle('agarra', hoja.scrollWidth > hoja.clientWidth + 1 || hoja.scrollHeight > hoja.clientHeight + 1);
+    };
+    const menos = b('Alejar', 'M5 12h14', () => pon(z - .25)), igual = b('Volver al tamaño inicial', '', () => pon(1)), mas = b('Acercar', 'M5 12h14M12 5v14', () => pon(z + .25)), cierra = b('Cerrar', 'M18 6 6 18M6 6l12 12', () => v.close());
+    igual.classList.add('igual'); cierra.classList.add('cierra'); barra.append(menos, igual, mas, cierra); hoja.append(papel); v.append(barra, hoja, pie); document.querySelector('.libro').append(v);
+    let agarre = null, movido = false;       // con el ratón se arrastra, igual que con el dedo
+    v.addEventListener('pointerdown', () => { movido = false; });
+    hoja.onpointerdown = e => { if (e.pointerType === 'mouse' && !e.button) agarre = [e.clientX, e.clientY, hoja.scrollLeft, hoja.scrollTop]; };
+    addEventListener('pointermove', e => { if (!agarre) return; const x = e.clientX - agarre[0], y = e.clientY - agarre[1]; if (Math.abs(x) + Math.abs(y) > 4) movido = true; hoja.scrollLeft = agarre[2] - x; hoja.scrollTop = agarre[3] - y; });
+    addEventListener('pointerup', () => { agarre = null; });
+    v.addEventListener('click', e => { if ((e.target === hoja || e.target === v) && !movido) v.close(); });
+    v.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey) return; if (e.key === '+') pon(z + .25); else if (e.key === '-') pon(z - .25); else if (e.key === '0') pon(1); });
+    v.addEventListener('close', () => { papel.replaceChildren(); origen?.focus({ preventScroll: true }); }); addEventListener('resize', () => { if (v.open) { mide(); pon(z); } });
+    figuras.forEach(d => {
+      const marco = document.createElement('div'), texto = d.parentElement.querySelector('figcaption')?.textContent || '';
+      const abre = boton('', 'amplia', () => { origen = abre; ancho = d.getBoundingClientRect().width; papel.replaceChildren(d.cloneNode(true)); pie.textContent = texto; v.showModal(); mide(); z = 1; pon(1); hoja.scrollTo(0, 0); hoja.focus({ preventScroll: true }); });
+      abre.title = 'Ver en grande'; abre.setAttribute('aria-label', 'Ver en grande: ' + texto); abre.innerHTML = `<i>${trazo('M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7')}</i>`;
+      marco.className = 'marco'; d.before(marco); marco.append(d, abre);
+    });
+  }
   function larga() {
     const $$ = (s, d = document) => [...d.querySelectorAll(s)], pliegos = $$('.pliego');
     if (pliegos.length) {
@@ -157,6 +190,6 @@
       catch (_) { getSelection().selectAllChildren(c); b.textContent = 'Seleccionado: cópialo con Ctrl+C'; }
       setTimeout(() => b.textContent = rotulo, 2500);
     });
-    larga(); compartir(); buscador();
+    larga(); ampliar(); compartir(); buscador();
   });
 })();
