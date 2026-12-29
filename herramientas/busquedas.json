@@ -182,5 +182,7 @@
 {"q": "metodo socratico", "vale": ["metodo-socratico#", "metodo-socratico#un-ejemplo-completo-por-qué-hay-estaciones", "metodo-socratico#cómo-pedírselo-a-la-ia"]},
 {"q": "que la ia no les de la respuesta y les pregunte", "vale": ["metodo-socratico#cómo-pedírselo-a-la-ia", "metodo-socratico#", "actividades-con-ia#ayuda-sin-la-solución"]},
 {"q": "funciona el metodo socratico", "vale": ["metodo-socratico#resultados-de-los-estudios"]},
-{"q": "preguntas socraticas de historia", "vale": ["metodo-socratico#ejemplos-para-varias-materias"]}
+{"q": "preguntas socraticas de historia", "vale": ["metodo-socratico#ejemplos-para-varias-materias"]},
+{"q": "como repasar un examen con la ia", "vale": ["estudiar-con-la-ia#una-rutina-para-estudiar", "estudiar-con-la-ia#un-repaso-comentado", "estudiar-con-la-ia#"]},
+{"q": "modo de estudio chatgpt", "vale": ["estudiar-con-la-ia#funciones-preparadas-para-estudiar"]}
 ]

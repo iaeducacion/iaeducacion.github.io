@@ -78,8 +78,9 @@
   function larga() {
     const $$ = (s, d = document) => [...d.querySelectorAll(s)], pliegos = $$('.pliego');
     if (pliegos.length) {
-      const todos = boton('', 'mando', () => { const abrir = pliegos.some(p => !p.open); libre = abrir; pliegos.forEach(p => p.open = abrir); });
-      const pon = () => todos.textContent = pliegos.some(p => !p.open) ? 'Desplegar todo' : 'Plegar todo'; pon();
+      const todos = boton('', 'despliega', () => { const abrir = pliegos.some(p => !p.open); libre = abrir; pliegos.forEach(p => p.open = abrir); });
+      const rotulo = document.createElement('span'); todos.innerHTML = '<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg></i>'; todos.prepend(rotulo);
+      const pon = () => { const abre = pliegos.some(p => !p.open); rotulo.textContent = abre ? 'Desplegar todo' : 'Plegar todo'; todos.classList.toggle('abierto', !abre); }; pon();
       pliegos.forEach(p => p.addEventListener('toggle', pon));
       pliegos.forEach(p => p.firstElementChild.addEventListener('click', e => {      // el título pulsado se queda donde estaba
         if (p.open || libre) return;
