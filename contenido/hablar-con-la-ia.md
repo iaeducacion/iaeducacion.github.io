@@ -1,4 +1,4 @@
-La inteligencia artificial (IA) generativa da mejores resultados cuando se conversa con ella. Se le explica la situación, se lee la respuesta con atención y se le piden cambios hasta que el resultado sirve para la clase.
+La inteligencia artificial (IA) generativa da mejores resultados cuando se conversa con ella. Se le explica la situación, se lee la respuesta con atención y se le piden cambios hasta que el resultado sirve para la clase. Vale cualquier asistente que autorice el centro. Los principales tienen un plan gratuito, como muestra la [Comparación de asistentes](asistentes.html).
 
 ## Una conversación comentada
 

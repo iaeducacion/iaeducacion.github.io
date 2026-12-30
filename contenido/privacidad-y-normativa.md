@@ -45,8 +45,8 @@ En España, una persona puede autorizar el tratamiento de sus datos a partir de 
 |---|---|
 | [ChatGPT](https://help.openai.com/es-es/articles/8313401-is-chatgpt-safe-for-all-ages) | 13 años, con permiso de la familia hasta los 18 |
 | [Claude](https://www.anthropic.com/legal/consumer-terms) | 18 años |
-| [Copilot](https://www.microsoft.com/es-es/microsoft-copilot/for-individuals/termsofuse) | 13 años o la que fije cada país |
-| [Gemini](https://support.google.com/gemini/answer/13278668?hl=es) | 13 años o la que fije cada país |
+| [Copilot](https://www.microsoft.com/es-es/microsoft-copilot/for-individuals/termsofuse) | 13 años como mínimo, o más según el país; no precisa la de España |
+| [Gemini](https://support.google.com/gemini/answer/13278668?hl=es) | 13 años o la que fije cada país. La [cuenta de Google](https://support.google.com/accounts/answer/1350409?hl=es) se gestiona en España desde los 14 |
 | [Vibe, de Mistral AI](https://legal.mistral.ai/terms/eu-consumers-terms-of-service) | 13 años, con permiso de la familia si es necesario |
 
 *Datos comprobados el {{comprobado}}.*
@@ -59,7 +59,7 @@ Las comunidades autónomas pueden fijar además sus propias condiciones. En Cata
 
 {{dentro|Qué se puede desactivar en los ajustes.}}
 
-Muchos servicios utilizan las conversaciones de las cuentas personales para mejorar sus modelos. Se puede desactivar en los ajustes de privacidad o de control de datos. Existen también conversaciones temporales, que no quedan en el historial. Desactivar estas opciones reduce el riesgo, pero no permite escribir datos del alumnado.
+Muchos servicios utilizan las conversaciones de las cuentas personales para mejorar sus modelos. Ese uso se puede desactivar en los ajustes de privacidad o de control de datos. En ChatGPT, por ejemplo, se desactiva «Mejorar el modelo para todos» y se conserva el historial ([OpenAI, s. f.](https://help.openai.com/es-es/articles/7730893-preguntas-frecuentes-sobre-los-controles-de-datos)). Existen también conversaciones temporales, que no quedan en el historial. Estas precauciones reducen el riesgo, pero no permiten escribir datos del alumnado.
 
 ## Reglamento europeo de IA
 

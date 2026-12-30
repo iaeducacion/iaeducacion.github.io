@@ -1,6 +1,24 @@
 {
  "novedades": [
   {
+   "version": "1.18",
+   "fecha": "2026-12-30",
+   "cambios": [
+    {
+     "pagina": "privacidad-y-normativa",
+     "texto": "La tabla de edades indica que en España la cuenta de Google se gestiona desde los 14 años."
+    },
+    {
+     "pagina": "privacidad-y-normativa",
+     "texto": "Privacidad y normativa explica que se puede conservar el historial de ChatGPT sin que las conversaciones entrenen el modelo."
+    },
+    {
+     "pagina": "hablar-con-la-ia",
+     "texto": "Hablar con la IA indica qué asistente se puede usar para empezar y enlaza la comparación."
+    }
+   ]
+  },
+  {
    "version": "1.17",
    "fecha": "2026-12-29",
    "cambios": [

@@ -1,5 +1,5 @@
 {
- "comprobado": "2026-12-28",
+ "comprobado": "2026-12-30",
  "fuentes": [
   {
    "paginas": [
@@ -698,6 +698,22 @@
    "dato": "Cómo se guarda un documento con contraseña en LibreOffice",
    "url": "https://help.libreoffice.org/latest/es/text/shared/guide/protection.html",
    "cita": "marque la casilla Guardar con contraseña"
+  },
+  {
+   "paginas": [
+    "privacidad-y-normativa"
+   ],
+   "dato": "Edad para gestionar una cuenta de Google en España",
+   "url": "https://support.google.com/accounts/answer/1350409?hl=es",
+   "cita": "España: al menos 14 años"
+  },
+  {
+   "paginas": [
+    "privacidad-y-normativa"
+   ],
+   "dato": "ChatGPT permite conservar el historial sin entrenamiento",
+   "url": "https://help.openai.com/es-es/articles/7730893-preguntas-frecuentes-sobre-los-controles-de-datos",
+   "cita": "Puedes desactivar Mejorar el modelo para todos y conservar tu historial de chats."
   }
  ]
 }
