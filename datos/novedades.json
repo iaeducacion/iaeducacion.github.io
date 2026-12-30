@@ -1,6 +1,16 @@
 {
  "novedades": [
   {
+   "version": "1.19",
+   "fecha": "2026-12-30",
+   "cambios": [
+    {
+     "pagina": "privacidad-y-normativa",
+     "texto": "Se añade que en Galicia los centros públicos solo pueden utilizar los sistemas de IA autorizados y deben informar de su uso al alumnado y a las familias."
+    }
+   ]
+  },
+  {
    "version": "1.18",
    "fecha": "2026-12-30",
    "cambios": [

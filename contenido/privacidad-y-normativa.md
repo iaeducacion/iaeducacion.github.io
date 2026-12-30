@@ -37,7 +37,7 @@ Las cuentas del centro suelen ofrecer más garantías que las personales. Google
 
 ## Edad mínima
 
-{{dentro|La de cada asistente, y lo que añade Cataluña.}}
+{{dentro|La de cada asistente, y lo que añaden Cataluña y Galicia.}}
 
 En España, una persona puede autorizar el tratamiento de sus datos a partir de los 14 años. Antes es necesario el consentimiento de la familia o de los tutores ([Ley Orgánica 3/2018, artículo 7](https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673)). Además, cada servicio establece su propia edad:
 
@@ -54,6 +54,10 @@ En España, una persona puede autorizar el tratamiento de sus datos a partir de 
 Cumplir la edad no basta para utilizar el servicio en clase, porque también se necesita la autorización del centro. La AEPD añade que no deberían exigirse tareas que obliguen a crear cuentas personales en servicios externos ([AEPD, 2026, p. 87](https://www.aepd.es/guias/guia-proteccion-datos-ambito-educativo.pdf)).
 
 Las comunidades autónomas pueden fijar además sus propias condiciones. En Cataluña, por ejemplo, los centros no permiten que los menores de 14 años utilicen por su cuenta la IA generativa de propósito general. La web de la Generalitat indica que entre los 14 y los 18 años hace falta una autorización ([Generalitat de Catalunya, s. f.](https://web.gencat.cat/ca/inici/actualitat/aquest-curs-al-dia/digitalitzacio-responsable/us-intel-ligencia-artificial)). La guía para los centros de 2026 lo precisa: con carácter general el consentimiento no es obligatorio, pero se recomienda que el centro recoja la autorización de la familia o de los tutores. Es necesaria cuando la exigen las condiciones de la herramienta ([Departament d'Educació i Formació Professional, 2026a, pp. 12-13](https://repositori.educacio.gencat.cat/handle/20.500.12694/8382)). Las normas de protección de datos de los centros piden también el uso exclusivo de herramientas autorizadas, lo que descarta que el alumnado entre con cuentas privadas en otros servicios ([Departament d'Educació i Formació Professional, 2026b, p. 52](https://documents.espai.educacio.gencat.cat/IPCNormativa/DOIGC/GEST_Proteccio_dades.pdf)).
+
+En Galicia, desde diciembre de 2026, los centros públicos y su personal solo pueden utilizar los sistemas de IA que autorice la consejería de educación. La ley prevé un catálogo con esos sistemas. También obliga a informar al alumnado y a las familias de los que se utilicen para enseñar o evaluar, si es posible antes de empezar ([Ley 5/2026, artículo 58](https://www.xunta.gal/dog/Publicados/2026/20261201/AnuncioC3B0-251126-0001_es.html)). Si no consta que un chat está autorizado, la actividad se hace sin él.
+
+En las demás comunidades conviene preguntar a la dirección si existe una norma propia. Esta página resume la normativa y no sustituye las instrucciones de cada Administración educativa.
 
 ## Entrenamiento con las conversaciones
 
@@ -90,8 +94,6 @@ Antes de utilizar una herramienta con el alumnado, todas las respuestas debería
 
 {{figura:antesdeusar|Las seis preguntas. Si alguna respuesta es «no», la herramienta todavía no se utiliza.}}
 
-Esta página resume la normativa y no sustituye las instrucciones de cada Administración educativa.
-
 ## Referencias
 
 ::: referencias
@@ -108,6 +110,8 @@ Google. (2026a). *Usar las aplicaciones de Gemini con una cuenta de trabajo o de
 Google. (2026b). *Centro de Privacidad de las Aplicaciones de Gemini*. Ayuda de Aplicaciones de Gemini. <https://support.google.com/gemini/answer/13594961?hl=es>
 
 Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado. (2026). *Orientaciones sobre el uso de herramientas digitales en el ámbito educativo desde la perspectiva de la protección de datos* (versión 3.0). <https://intef.es/wp-content/uploads/2026/07/Orientaciones_sobre_el_uso_de_herramientas_digital.pdf>
+
+Ley 5/2026, de 25 de noviembre, de educación digital de Galicia. *Diario Oficial de Galicia*, 230, de 1 de diciembre de 2026. <https://www.xunta.gal/dog/Publicados/2026/20261201/AnuncioC3B0-251126-0001_es.html>
 
 Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales. *Boletín Oficial del Estado*, 294. <https://www.boe.es/buscar/act.php?id=BOE-A-2018-16673>
 
