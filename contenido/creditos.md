@@ -31,7 +31,7 @@ Los datos y los enlaces se revisan cada semana de forma automática:
 3. Otro agente, que no ha participado en la propuesta, los acepta o los rechaza.
 4. Los cambios aceptados se publican juntos y aparecen en [Novedades](novedades.html). Juan José de Haro recibe un informe y puede corregirlos.
 
-La guía también crece con lo que va apareciendo. Cada semana, otros agentes buscan en la web y en lo que se comenta en comunidades de docentes usos nuevos de la IA que puedan servir en clase, aunque no se pensaran para la educación. Juan José de Haro elige los que se incorporan. Un agente los escribe con sus fuentes y otro los examina. Las páginas nuevas, además, las lee él antes de publicarse.
+La guía también crece con lo que va apareciendo. Cada semana, otros agentes buscan en la web y en lo que se comenta en comunidades de docentes usos nuevos de la IA que puedan servir en clase, aunque no se pensaran para la educación. También recogen, sin nombres, las preguntas del profesorado que la guía aún no contesta. Juan José de Haro elige los que se incorporan. Un agente los escribe con sus fuentes, otro los lee como un docente que casi no ha usado la IA y un tercero los examina. Las páginas nuevas, además, las lee él antes de publicarse.
 
 ## Licencia
 
