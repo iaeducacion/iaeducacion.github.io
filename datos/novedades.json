@@ -1,6 +1,16 @@
 {
  "novedades": [
   {
+   "version": "1.20",
+   "fecha": "2026-12-30",
+   "cambios": [
+    {
+     "pagina": "pensamiento-critico",
+     "texto": "Una actividad para llevar la contraria a la IA cuando acierta, ver si cede y explicar por qué el argumento era falso."
+    }
+   ]
+  },
+  {
    "version": "1.19",
    "fecha": "2026-12-30",
    "cambios": [
